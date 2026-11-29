@@ -1,0 +1,10 @@
+---
+import DiscoveryDetail from "../../components/catalog/DiscoveryDetail.astro";
+import { getDiscoveryCategory } from "../../../lib/discovery-catalog";
+export async function getStaticPaths() {
+  const category = getDiscoveryCategory("apis");
+  return (category?.items ?? []).map((entry) => ({ params: { slug: entry.slug }, props: { category: category!, entry } }));
+}
+const { category, entry } = Astro.props;
+---
+<DiscoveryDetail category={category} entry={entry} />
