@@ -1,0 +1,9 @@
+---
+import WebsiteLayout from "../../../layouts/WebsiteLayout.astro";
+import {getAllDiscoveryEntries} from "../../../lib/discovery-catalog";
+const entries=getAllDiscoveryEntries(),capabilities=[...new Set(entries.flatMap(entry=>entry.capabilities))].sort();
+---
+<WebsiteLayout title="AI capabilities explorer" description="Explore AI capabilities and browse public catalog entries that declare them." path="explore/capabilities/">
+<section class="border-b border-border bg-muted/25"><div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12"><p class="text-xs font-semibold uppercase tracking-[.2em] text-primary">CAPABILITY INDEX</p><h1 class="mt-4 text-4xl font-bold tracking-tight md:text-6xl">Explore capabilities<span class="text-primary">.</span></h1><p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">Browse declared capabilities across models, tools, skills, frameworks and workflows.</p></div></section>
+<section class="mx-auto max-w-7xl px-6 py-12 md:px-10 lg:px-12"><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{capabilities.map(capability=><article class="rounded-xl border border-border bg-card p-4"><h2 class="font-semibold">{capability}</h2><p class="mt-2 text-xs text-muted-foreground">{entries.filter(entry=>entry.capabilities.includes(capability)).map(entry=>entry.name).slice(0,5).join(" · ")}</p></article>)}</div></section>
+</WebsiteLayout>
