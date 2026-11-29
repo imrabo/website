@@ -70,12 +70,10 @@ const SOURCES = {
   connector: {
     repository: "imrabo/connectors",
     registryUrl: "https://raw.githubusercontent.com/imrabo/connectors/main/registry.json",
-    collection: "connectors" as const,
   },
   "sub-agent": {
     repository: "imrabo/sub-agents",
     registryUrl: "https://raw.githubusercontent.com/imrabo/sub-agents/main/registry.json",
-    collection: "agents" as const,
   },
 };
 
@@ -108,15 +106,12 @@ function cleanList(value: unknown): string[] {
 
 function safeManifestPath(kind: CatalogKind, entry: RegistryEntry): string | undefined {
   if (!entry.manifest) return undefined;
-  const expectedPrefix = kind === "connector" ? "connectors/" : "agents/";
-  const expectedSuffix = kind === "connector" ? "/connector.json" : "/agent.json";
+  const isValidId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id);
+  const expectedPath = kind === "connector"
+    ? `connectors/${entry.id}/connector.json`
+    : `agents/${entry.id}/agent.json`;
 
-  if (
-    !entry.manifest.startsWith(expectedPrefix) ||
-    !entry.manifest.endsWith(expectedSuffix) ||
-    entry.manifest.includes("..") ||
-    entry.manifest.startsWith("/")
-  ) {
+  if (!isValidId || entry.manifest !== expectedPath) {
     return undefined;
   }
 
@@ -165,6 +160,9 @@ async function loadConnectors(): Promise<CatalogEntry[]> {
 
       const manifestUrl = `https://raw.githubusercontent.com/${SOURCES.connector.repository}/main/${manifestPath}`;
       const manifest = await fetchJson<ConnectorManifest>(manifestUrl);
+      if (manifest.id !== entry.id || !["mcp", "api", "builtin"].includes(manifest.type ?? "")) {
+        throw new Error(`Invalid connector manifest for registry entry: ${entry.id}`);
+      }
       const category = cleanText(entry.category, "Other");
       const tools = Array.isArray(manifest.tools) ? manifest.tools : [];
 
@@ -207,6 +205,9 @@ async function loadSubAgents(): Promise<CatalogEntry[]> {
 
       const manifestUrl = `https://raw.githubusercontent.com/${SOURCES["sub-agent"].repository}/main/${manifestPath}`;
       const manifest = await fetchJson<AgentManifest>(manifestUrl);
+      if (manifest.id !== entry.id || manifest.type !== "sub-agent") {
+        throw new Error(`Invalid sub-agent manifest for registry entry: ${entry.id}`);
+      }
       const category = cleanText(entry.category, "Other");
       const dependencies = Array.isArray(manifest.dependencies?.connectors)
         ? manifest.dependencies.connectors
