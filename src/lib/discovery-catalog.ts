@@ -67,7 +67,7 @@ const relationships: Record<string, string[]> = {
   "gpt": ["gpt-4o", "openai", "openai-api"],
   "claude": ["claude-sonnet", "anthropic", "anthropic-api"],
   "gemini": ["gemini-pro", "google", "gemini-api"],
-  "llama": ["llama", "meta", "ollama", "llama-cpp"],
+
   "mistral": ["mistral-large", "mistral", "ollama", "vllm"],
   "deepseek": ["deepseek-v3", "deepseek", "ollama", "vllm"],
   "web-research": ["gpt-4o", "gemini-pro", "research-agent", "research-workflow"],
