@@ -10,6 +10,10 @@ interface Props {
 const { kind, entries } = Astro.props;
 const singular = kind === "connector" ? "connector" : "sub-agent";
 const label = kind === "connector" ? "Connectors" : "Sub-agents";
+const sourceRepository = kind === "connector" ? "imrabo/connectors" : "imrabo/sub-agents";
+const sourceUrl = kind === "connector"
+  ? "https://github.com/imrabo/connectors"
+  : "https://github.com/imrabo/sub-agents";
 const categories = [...new Set(entries.map((entry) => entry.category))].sort();
 const featured = entries.filter((entry) => entry.featured);
 ---
@@ -22,8 +26,11 @@ const featured = entries.filter((entry) => entry.featured);
     </h2>
     <p class="mt-4 text-base leading-8 text-muted-foreground">
       {kind === "connector"
-        ? "Browse published integrations, review the capabilities and authentication methods, and understand what each connection provides before you connect it."
-        : "Explore published specialist agents, their capabilities, supported models and connector requirements before launching them in your ImRabo workspace."}
+        ? "Browse published integrations, review their capabilities and authentication methods, and understand what each connection provides before you connect it."
+        : "Explore specialist agents, their declared capabilities, supported model mode and connector dependencies before launching them in your ImRabo workspace."}
+    </p>
+    <p class="mt-3 text-xs text-muted-foreground">
+      Source: <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">{sourceRepository} ↗</a>
     </p>
   </section>
 
@@ -49,7 +56,7 @@ const featured = entries.filter((entry) => entry.featured);
           <span class="sr-only">Search {label.toLowerCase()}</span>
           <input
             type="search"
-            placeholder={`Search ${label.toLowerCase()} by name, capability or tag…`}
+            placeholder={`Search ${label.toLowerCase()} by name, capability or description…`}
             class="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             data-search
           />
@@ -65,19 +72,15 @@ const featured = entries.filter((entry) => entry.featured);
 
       {featured.length > 0 && (
         <section>
-          <div class="mb-5 flex items-end justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">EDITORIAL PICK</p>
-              <h3 class="mt-2 text-xl font-bold text-foreground">Featured {label.toLowerCase()}</h3>
-            </div>
+          <div class="mb-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">EDITORIAL PICK</p>
+            <h3 class="mt-2 text-xl font-bold text-foreground">Featured {label.toLowerCase()}</h3>
           </div>
           <div class="grid gap-4 md:grid-cols-2">
             {featured.map((entry) => (
               <a href={siteUrl(catalogHref(kind, entry.slug).replace(/^\//, ""))} class="group rounded-xl border border-primary/25 bg-primary/[0.035] p-6 transition hover:border-primary/50 hover:bg-primary/[0.06]">
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card text-2xl">
-                    {entry.logo ? <img src={entry.logo} alt="" class="h-full w-full object-contain p-2" loading="lazy" /> : entry.icon}
-                  </div>
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-2xl">{entry.icon}</div>
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
                       <h4 class="font-semibold text-foreground group-hover:text-primary">{entry.name}</h4>
@@ -108,33 +111,33 @@ const featured = entries.filter((entry) => entry.featured);
               class="catalog-card flex h-full flex-col rounded-xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
               data-name={entry.name.toLowerCase()}
               data-category={entry.category}
-              data-search-text={[entry.description, entry.category, entry.publisher, ...(entry.capabilities ?? []), ...(entry.tags ?? [])].join(" ").toLowerCase()}
+              data-search-text={[entry.description, entry.category, entry.publisher, ...entry.capabilities, ...entry.requiredConnectors].join(" ").toLowerCase()}
             >
               <a href={siteUrl(catalogHref(kind, entry.slug).replace(/^\//, ""))} class="group flex flex-1 flex-col">
                 <div class="flex items-start gap-3">
-                  <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted text-xl">
-                    {entry.logo ? <img src={entry.logo} alt="" class="h-full w-full object-contain p-2" loading="lazy" /> : entry.icon}
-                  </div>
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-xl">{entry.icon}</div>
                   <div class="min-w-0 flex-1">
                     <h4 class="font-semibold text-foreground group-hover:text-primary">{entry.name}</h4>
                     <p class="mt-1 text-xs text-muted-foreground">{entry.category}</p>
                   </div>
-                  <span class:list={[
-                    "rounded-full px-2 py-1 text-[10px] font-semibold uppercase tracking-wide",
-                    entry.status === "published" ? "bg-primary/10 text-primary" : entry.status === "beta" ? "bg-amber-500/10 text-amber-600" : "bg-muted text-muted-foreground",
-                  ]}>
-                    {entry.status === "coming-soon" ? "Coming soon" : entry.status === "published" ? "Published" : "Beta"}
+                  <span class="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                    Published
                   </span>
                 </div>
                 <p class="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">{entry.description}</p>
-                {entry.capabilities && entry.capabilities.length > 0 && (
+                {entry.capabilities.length > 0 && (
                   <div class="mt-4 flex flex-wrap gap-1.5">
                     {entry.capabilities.slice(0, 3).map((capability) => (
                       <span class="rounded-md border border-border bg-muted/50 px-2 py-1 text-[10px] text-muted-foreground">{capability}</span>
                     ))}
                   </div>
                 )}
-                <div class="mt-auto flex items-center justify-between border-t border-border pt-4 mt-5">
+                {entry.requiredConnectors.length > 0 && (
+                  <p class="mt-3 text-xs text-muted-foreground">
+                    Requires: {entry.requiredConnectors.length} connector{entry.requiredConnectors.length === 1 ? "" : "s"}
+                  </p>
+                )}
+                <div class="mt-auto mt-5 flex items-center justify-between border-t border-border pt-4">
                   <span class="text-xs text-muted-foreground">By {entry.publisher}</span>
                   <span class="text-sm font-semibold text-primary">Details →</span>
                 </div>
@@ -150,13 +153,13 @@ const featured = entries.filter((entry) => entry.featured);
   ) : (
     <section class="rounded-xl border border-dashed border-border bg-muted/20 px-6 py-14 text-center">
       <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card text-2xl text-primary">{kind === "connector" ? "↔" : "✳"}</div>
-      <p class="mt-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground">CATALOG IS READY FOR LISTINGS</p>
-      <h3 class="mt-3 text-2xl font-bold text-foreground">No {label.toLowerCase()} published yet.</h3>
+      <p class="mt-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground">PUBLIC CATALOG</p>
+      <h3 class="mt-3 text-2xl font-bold text-foreground">No {label.toLowerCase()} are currently listed.</h3>
       <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
-        This directory is connected to the public catalog in the website repository. Add an approved entry to <code class="rounded bg-muted px-1.5 py-0.5">data/{kind === "connector" ? "connectors" : "sub-agents"}.json</code> to publish it here.
+        The directory is connected to the public <code class="rounded bg-muted px-1.5 py-0.5">{sourceRepository}</code> registry. When an approved item is added there, it will appear after the next website build.
       </p>
-      <a href="https://github.com/imrabo/website" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-        Open website repository ↗
+      <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+        Open source catalog ↗
       </a>
     </section>
   )}
