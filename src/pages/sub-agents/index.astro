@@ -1,0 +1,20 @@
+---
+import CatalogDirectory from "../../components/catalog/CatalogDirectory.astro";
+import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
+import { getCatalog } from "../../lib/public-catalog";
+
+const entries = await getCatalog("sub-agent");
+const description = "Discover public ImRabo sub-agents, their specialist capabilities, supported models and connector requirements.";
+---
+<WebsiteLayout title="Sub-agents" description={description} path="sub-agents/">
+  <section class="border-b border-border bg-muted/25">
+    <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">SPECIALIST AI TEAMMATES</p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-foreground md:text-6xl">Sub-agents<span class="text-primary">.</span></h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">{description}</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16 lg:px-12">
+    <CatalogDirectory kind="sub-agent" entries={entries} />
+  </section>
+</WebsiteLayout>
