@@ -1,6 +1,6 @@
 ---
 import DiscoveryDetail from "../../components/catalog/DiscoveryDetail.astro";
-import { getDiscoveryCategory } from "../../../lib/discovery-catalog";
+import { getDiscoveryCategory } from "../../lib/discovery-catalog";
 export async function getStaticPaths() {
  const category=getDiscoveryCategory("datasets");
  return (category?.items ?? []).map(entry=>({params:{slug:entry.slug},props:{category:category!,entry}}));
