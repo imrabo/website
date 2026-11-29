@@ -191,7 +191,7 @@ async function loadConnectors(): Promise<CatalogEntry[]> {
         details: cleanText(manifest.description, cleanText(entry.description)),
       } satisfies CatalogEntry;
     }),
-  ).then((items) => items.filter((item): item is CatalogEntry => item !== null));
+  ).then((items) => items.filter((item) => item !== null) as CatalogEntry[]);
 }
 
 async function loadSubAgents(): Promise<CatalogEntry[]> {
@@ -245,7 +245,7 @@ async function loadSubAgents(): Promise<CatalogEntry[]> {
         details: cleanText(entry.description, cleanText(manifest.description)),
       } satisfies CatalogEntry;
     }),
-  ).then((items) => items.filter((item): item is CatalogEntry => item !== null));
+  ).then((items) => items.filter((item) => item !== null) as CatalogEntry[]);
 }
 
 export async function getCatalog(kind: CatalogKind): Promise<CatalogEntry[]> {
