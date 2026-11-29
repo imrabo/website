@@ -121,9 +121,9 @@ const featured = entries.filter((entry) => entry.featured);
                   </div>
                   <span class:list={[
                     "rounded-full px-2 py-1 text-[10px] font-semibold uppercase tracking-wide",
-                    entry.status === "available" ? "bg-emerald-500/10 text-emerald-600" : entry.status === "beta" ? "bg-amber-500/10 text-amber-600" : "bg-muted text-muted-foreground",
+                    entry.status === "published" ? "bg-primary/10 text-primary" : entry.status === "beta" ? "bg-amber-500/10 text-amber-600" : "bg-muted text-muted-foreground",
                   ]}>
-                    {entry.status === "coming-soon" ? "Coming soon" : entry.status}
+                    {entry.status === "coming-soon" ? "Coming soon" : entry.status === "published" ? "Published" : "Beta"}
                   </span>
                 </div>
                 <p class="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">{entry.description}</p>
