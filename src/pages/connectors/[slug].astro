@@ -2,6 +2,7 @@
 import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
 import { getCatalog, catalogHref } from "../../lib/public-catalog";
 import { siteUrl } from "../../lib/urls";
+import MarketplaceNavigation from "../../components/layout/MarketplaceNavigation.astro";
 
 export async function getStaticPaths() {
   const entries = await getCatalog("connector");
@@ -12,6 +13,7 @@ const { entry } = Astro.props;
 const description = entry.description;
 ---
 <WebsiteLayout title={entry.name} description={description} path={catalogHref("connector", entry.slug).replace(/^\//, "")}>
+  <MarketplaceNavigation />
   <section class="border-b border-border bg-muted/25">
     <div class="mx-auto max-w-5xl px-6 py-10 md:px-10 md:py-14">
       <a href={siteUrl("connectors/")} class="text-sm font-medium text-primary hover:underline">← All connectors</a>
@@ -31,16 +33,17 @@ const description = entry.description;
   <section class="mx-auto grid max-w-5xl gap-8 px-6 py-12 md:grid-cols-[minmax(0,1fr)_280px] md:px-10 md:py-16">
     <div class="space-y-9">
       {entry.details && <section><h2 class="text-xl font-bold text-foreground">Overview</h2><p class="mt-3 whitespace-pre-line text-sm leading-8 text-muted-foreground">{entry.details}</p></section>}
-      {entry.capabilities?.length ? <section><h2 class="text-xl font-bold text-foreground">Capabilities</h2><ul class="mt-4 grid gap-3 sm:grid-cols-2">{entry.capabilities.map((item) => <li class="rounded-lg border border-border bg-card p-4 text-sm text-foreground">{item}</li>)}</ul></section> : null}
+      {entry.capabilities?.length ? <section><h2 class="text-xl font-bold text-foreground">Available tools</h2><ul class="mt-4 grid gap-3 sm:grid-cols-2">{entry.capabilities.map((item) => <li class="rounded-lg border border-border bg-card p-4 text-sm text-foreground">{item}</li>)}</ul></section> : null}
       {entry.authMethods?.length ? <section><h2 class="text-xl font-bold text-foreground">Authentication methods</h2><div class="mt-4 flex flex-wrap gap-2">{entry.authMethods.map((item) => <span class="rounded-full border border-border bg-muted px-3 py-1.5 text-xs text-muted-foreground">{item}</span>)}</div></section> : null}
       {entry.tags?.length ? <section><h2 class="text-xl font-bold text-foreground">Tags</h2><div class="mt-4 flex flex-wrap gap-2">{entry.tags.map((item) => <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">{item}</span>)}</div></section> : null}
     </div>
     <aside class="h-fit rounded-xl border border-border bg-card p-5">
       <h2 class="font-semibold text-foreground">Connector information</h2>
       <dl class="mt-4 space-y-4 text-sm">
-        <div><dt class="text-xs text-muted-foreground">Status</dt><dd class="mt-1 font-medium capitalize text-foreground">{entry.status?.replace("-", " ")}</dd></div>
+        <div><dt class="text-xs text-muted-foreground">Catalog status</dt><dd class="mt-1 font-medium capitalize text-foreground">{entry.status?.replace("-", " ")}</dd></div>
         <div><dt class="text-xs text-muted-foreground">Publisher</dt><dd class="mt-1 font-medium text-foreground">{entry.publisher}</dd></div>
         {entry.version && <div><dt class="text-xs text-muted-foreground">Version</dt><dd class="mt-1 font-medium text-foreground">{entry.version}</dd></div>}
+        {entry.executionType && <div><dt class="text-xs text-muted-foreground">Execution type</dt><dd class="mt-1 font-medium text-foreground">{entry.executionType}</dd></div>}
       </dl>
       <div class="mt-6 flex flex-col gap-2">
         {entry.documentation && <a href={entry.documentation} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground hover:bg-primary/90">Documentation ↗</a>}
