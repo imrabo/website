@@ -92,4 +92,5 @@ export const getDiscoveryCategory=(slug:string)=>categories.find(category=>categ
 export const getDiscoveryEntry=(kind:DiscoveryKind,slug:string)=>byKind.get(kind)?.items.find(entry=>entry.slug===slug);
 export const getAllDiscoveryEntries=()=>categories.flatMap(category=>category.items);
 export const getDiscoveryKind=(slug:string)=>categories.find(category=>category.slug===slug)?.kind;
-export const getDiscoveryEntryById=(id:string)=>categories.flatMap(category=>category.items).find(entry=>entry.id===id);\nexport const getDiscoveryCategoryForEntry=(id:string)=>categories.find(category=>category.items.some(entry=>entry.id===id));
+export const getDiscoveryEntryById=(id:string)=>categories.flatMap(category=>category.items).find(entry=>entry.id===id);
+export const getDiscoveryCategoryForEntry=(id:string)=>categories.find(category=>category.items.some(entry=>entry.id===id));
