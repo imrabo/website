@@ -37,6 +37,8 @@ interface ConnectorManifest {
   description?: string;
   version?: string;
   type?: string;
+  transport?: string;
+  endpoint?: string;
   enabled?: boolean;
   auth?: { type?: string };
   authentication?: { type?: string };
@@ -160,7 +162,14 @@ async function loadConnectors(): Promise<CatalogEntry[]> {
 
       const manifestUrl = `https://raw.githubusercontent.com/${SOURCES.connector.repository}/main/${manifestPath}`;
       const manifest = await fetchJson<ConnectorManifest>(manifestUrl);
-      if (manifest.id !== entry.id || !["mcp", "api", "builtin"].includes(manifest.type ?? "")) {
+      const executionType = manifest.type ?? (
+        manifest.transport === "streamableHttp" &&
+        typeof manifest.endpoint === "string" &&
+        manifest.endpoint.startsWith("https://")
+          ? "mcp"
+          : ""
+      );
+      if (manifest.id !== entry.id || !["mcp", "api", "builtin"].includes(executionType)) {
         throw new Error(`Invalid connector manifest for registry entry: ${entry.id}`);
       }
       const category = cleanText(entry.category, "Other");
@@ -176,7 +185,7 @@ async function loadConnectors(): Promise<CatalogEntry[]> {
         repository: `https://github.com/${SOURCES.connector.repository}/blob/main/${manifestPath}`,
         version: cleanText(entry.version, cleanText(manifest.version)),
         status: manifest.enabled === false ? "coming-soon" : "published",
-        executionType: cleanText(manifest.type, "connector").toUpperCase(),
+        executionType: executionType.toUpperCase(),
         capabilities: tools
           .map((tool) => {
             const name = cleanText(tool.name);
