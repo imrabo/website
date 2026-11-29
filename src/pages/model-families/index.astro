@@ -1,0 +1,6 @@
+---
+import DiscoveryDirectory from "../../components/catalog/DiscoveryDirectory.astro";
+import { getDiscoveryCategory } from "../../lib/discovery-catalog";
+const category = getDiscoveryCategory("model-families")!;
+---
+<DiscoveryDirectory category={category} />
