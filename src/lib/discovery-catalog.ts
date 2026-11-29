@@ -56,9 +56,40 @@ const categories:DiscoveryCategory[]=[
 {slug:"skills",title:"Skills",description:"Reusable instruction packages that give agents repeatable specialist procedures and domain knowledge.",route:"/skills/",kind:"skill",icon:"graduation-cap",items:skillItems},
 ...generic.map(([slug,title,description,kind,icon,rows])=>({slug,title,description,route:`/${slug}/`,kind:kind as DiscoveryKind,icon,items:rows.map(([id,name,cat,desc,tags])=>make(kind as DiscoveryKind,id,name,desc,cat,"External project",[...tags],[...tags],{verification:"Check official documentation",listingType:"Editorial discovery record"}))}))
 ];
+
+const relationships: Record<string, string[]> = {
+  "gpt-4o": ["gpt", "openai", "prompt-optimizer", "web-research"],
+  "claude-sonnet": ["claude", "anthropic", "code-review", "technical-writing"],
+  "gemini-pro": ["gemini", "google", "web-research", "data-analysis"],
+  "llama": ["llama", "meta", "ollama", "llama-cpp"],
+  "mistral-large": ["mistral", "mistral-large", "ollama", "vllm"],
+  "deepseek-v3": ["deepseek", "deepseek", "ollama", "vllm", "code-review"],
+  "gpt": ["gpt-4o", "openai", "openai-api"],
+  "claude": ["claude-sonnet", "anthropic", "anthropic-api"],
+  "gemini": ["gemini-pro", "google", "gemini-api"],
+  "llama": ["llama", "meta", "ollama", "llama-cpp"],
+  "mistral": ["mistral-large", "mistral", "ollama", "vllm"],
+  "deepseek": ["deepseek-v3", "deepseek", "ollama", "vllm"],
+  "web-research": ["gpt-4o", "gemini-pro", "research-agent", "research-workflow"],
+  "code-review": ["claude-sonnet", "deepseek-v3", "coding-agent", "code-review-workflow"],
+  "technical-writing": ["claude-sonnet", "documentation-agent", "research-brief"],
+  "data-analysis": ["gemini-pro", "data-agent", "csv-analyzer"],
+  "seo-audit": ["website-url-extractor", "research-agent"],
+  "prompt-engineering": ["prompt-optimizer", "gpt-4o", "claude-sonnet"],
+  "ollama": ["llama", "mistral-large", "deepseek-v3"],
+  "vllm": ["mistral-large", "deepseek-v3"],
+  "llama-cpp": ["llama"],
+};
+for (const category of categories) {
+  for (const entry of category.items) {
+    entry.related = [...new Set(relationships[entry.id] ?? [])];
+  }
+}
+
 const byKind=new Map<DiscoveryKind,DiscoveryCategory>(categories.map(category=>[category.kind,category]));
 export const getDiscoveryCategories=()=>categories;
 export const getDiscoveryCategory=(slug:string)=>categories.find(category=>category.slug===slug);
 export const getDiscoveryEntry=(kind:DiscoveryKind,slug:string)=>byKind.get(kind)?.items.find(entry=>entry.slug===slug);
 export const getAllDiscoveryEntries=()=>categories.flatMap(category=>category.items);
 export const getDiscoveryKind=(slug:string)=>categories.find(category=>category.slug===slug)?.kind;
+export const getDiscoveryEntryById=(id:string)=>categories.flatMap(category=>category.items).find(entry=>entry.id===id);
