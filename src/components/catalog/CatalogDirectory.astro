@@ -1,0 +1,197 @@
+---
+import { catalogHref, type CatalogEntry, type CatalogKind } from "../../lib/public-catalog";
+import { siteUrl } from "../../lib/urls";
+
+interface Props {
+  kind: CatalogKind;
+  entries: CatalogEntry[];
+}
+
+const { kind, entries } = Astro.props;
+const singular = kind === "connector" ? "connector" : "sub-agent";
+const label = kind === "connector" ? "Connectors" : "Sub-agents";
+const sourceRepository = kind === "connector" ? "imrabo/connectors" : "imrabo/sub-agents";
+const sourceUrl = kind === "connector"
+  ? "https://github.com/imrabo/connectors"
+  : "https://github.com/imrabo/sub-agents";
+const categories = [...new Set(entries.map((entry) => entry.category))].sort();
+const featured = entries.filter((entry) => entry.featured);
+---
+
+<div class="space-y-10" data-catalog-directory>
+  <section class="max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">IMRABO PUBLIC DIRECTORY</p>
+    <h2 class="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+      {kind === "connector" ? "Connect the tools you already use." : "Specialized AI teammates for real work."}
+    </h2>
+    <p class="mt-4 text-base leading-8 text-muted-foreground">
+      {kind === "connector"
+        ? "Browse published integrations, review their capabilities and authentication methods, and understand what each connection provides before you connect it."
+        : "Explore specialist agents, their declared capabilities, supported model mode and connector dependencies before launching them in your ImRabo workspace."}
+    </p>
+    <p class="mt-3 text-xs text-muted-foreground">
+      Source: <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">{sourceRepository} ↗</a>
+    </p>
+  </section>
+
+  <section class="grid gap-3 sm:grid-cols-3" aria-label="Directory summary">
+    <div class="rounded-xl border border-border bg-card p-5">
+      <p class="text-sm text-muted-foreground">Published {label.toLowerCase()}</p>
+      <p class="mt-2 text-3xl font-bold tabular-nums text-foreground">{entries.length}</p>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-5">
+      <p class="text-sm text-muted-foreground">Categories</p>
+      <p class="mt-2 text-3xl font-bold tabular-nums text-foreground">{categories.length}</p>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-5">
+      <p class="text-sm text-muted-foreground">Featured</p>
+      <p class="mt-2 text-3xl font-bold tabular-nums text-foreground">{featured.length}</p>
+    </div>
+  </section>
+
+  {entries.length > 0 ? (
+    <>
+      <section class="flex flex-col gap-4 rounded-xl border border-border bg-muted/20 p-4 md:flex-row md:items-center">
+        <label class="min-w-0 flex-1">
+          <span class="sr-only">Search {label.toLowerCase()}</span>
+          <input
+            type="search"
+            placeholder={`Search ${label.toLowerCase()} by name, capability or description…`}
+            class="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            data-search
+          />
+        </label>
+        <label class="w-full md:w-56">
+          <span class="sr-only">Filter by category</span>
+          <select data-category class="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-primary">
+            <option value="">All categories</option>
+            {categories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </label>
+      </section>
+
+      {featured.length > 0 && (
+        <section>
+          <div class="mb-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">EDITORIAL PICK</p>
+            <h3 class="mt-2 text-xl font-bold text-foreground">Featured {label.toLowerCase()}</h3>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            {featured.map((entry) => (
+              <a href={siteUrl(catalogHref(kind, entry.slug).replace(/^\//, ""))} class="group rounded-xl border border-primary/25 bg-primary/[0.035] p-6 transition hover:border-primary/50 hover:bg-primary/[0.06]">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-2xl">{entry.icon}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h4 class="font-semibold text-foreground group-hover:text-primary">{entry.name}</h4>
+                      <span class="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">Featured</span>
+                    </div>
+                    <p class="mt-1 text-xs text-muted-foreground">{entry.category} · {entry.publisher}</p>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm leading-7 text-muted-foreground">{entry.description}</p>
+                <p class="mt-5 text-sm font-semibold text-primary">View details <span aria-hidden="true">→</span></p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section>
+        <div class="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">BROWSE DIRECTORY</p>
+            <h3 class="mt-2 text-xl font-bold text-foreground">All {label.toLowerCase()}</h3>
+          </div>
+          <p class="text-sm text-muted-foreground" data-result-count>{entries.length} results</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-card-grid>
+          {entries.map((entry) => (
+            <article
+              class="catalog-card flex h-full flex-col rounded-xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
+              data-name={entry.name.toLowerCase()}
+              data-category={entry.category}
+              data-search-text={[entry.description, entry.category, entry.publisher, ...entry.capabilities, ...entry.requiredConnectors].join(" ").toLowerCase()}
+            >
+              <a href={siteUrl(catalogHref(kind, entry.slug).replace(/^\//, ""))} class="group flex flex-1 flex-col">
+                <div class="flex items-start gap-3">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-xl">{entry.icon}</div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-semibold text-foreground group-hover:text-primary">{entry.name}</h4>
+                    <p class="mt-1 text-xs text-muted-foreground">{entry.category}</p>
+                  </div>
+                  <span class="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                    Published
+                  </span>
+                </div>
+                <p class="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">{entry.description}</p>
+                {entry.capabilities.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {entry.capabilities.slice(0, 3).map((capability) => (
+                      <span class="rounded-md border border-border bg-muted/50 px-2 py-1 text-[10px] text-muted-foreground">{capability}</span>
+                    ))}
+                  </div>
+                )}
+                {entry.requiredConnectors.length > 0 && (
+                  <p class="mt-3 text-xs text-muted-foreground">
+                    Requires: {entry.requiredConnectors.length} connector{entry.requiredConnectors.length === 1 ? "" : "s"}
+                  </p>
+                )}
+                <div class="mt-auto mt-5 flex items-center justify-between border-t border-border pt-4">
+                  <span class="text-xs text-muted-foreground">By {entry.publisher}</span>
+                  <span class="text-sm font-semibold text-primary">Details →</span>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p class="hidden rounded-xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground" data-empty>
+          No {singular}s match these filters. Try another search or category.
+        </p>
+      </section>
+    </>
+  ) : (
+    <section class="rounded-xl border border-dashed border-border bg-muted/20 px-6 py-14 text-center">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card text-2xl text-primary">{kind === "connector" ? "↔" : "✳"}</div>
+      <p class="mt-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground">PUBLIC CATALOG</p>
+      <h3 class="mt-3 text-2xl font-bold text-foreground">No {label.toLowerCase()} are currently listed.</h3>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
+        The directory is connected to the public <code class="rounded bg-muted px-1.5 py-0.5">{sourceRepository}</code> registry. When an approved item is added there, it will appear after the next website build.
+      </p>
+      <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+        Open source catalog ↗
+      </a>
+    </section>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-catalog-directory]").forEach((directory) => {
+    const search = directory.querySelector<HTMLInputElement>("[data-search]");
+    const category = directory.querySelector<HTMLSelectElement>("[data-category]");
+    const cards = Array.from(directory.querySelectorAll<HTMLElement>(".catalog-card"));
+    const empty = directory.querySelector<HTMLElement>("[data-empty]");
+    const resultCount = directory.querySelector<HTMLElement>("[data-result-count]");
+
+    const filter = () => {
+      const query = search?.value.trim().toLowerCase() ?? "";
+      const selectedCategory = category?.value ?? "";
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesQuery = (card.dataset.searchText ?? "").includes(query) ||
+          (card.dataset.name ?? "").includes(query);
+        const matchesCategory = !selectedCategory || card.dataset.category === selectedCategory;
+        const show = matchesQuery && matchesCategory;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (empty) empty.classList.toggle("hidden", visible > 0);
+      if (resultCount) resultCount.textContent = `${visible} result${visible === 1 ? "" : "s"}`;
+    };
+
+    search?.addEventListener("input", filter);
+    category?.addEventListener("change", filter);
+  });
+</script>

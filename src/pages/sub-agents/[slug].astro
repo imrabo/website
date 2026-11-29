@@ -1,0 +1,62 @@
+---
+import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
+import MarketplaceNavigation from "../../components/layout/MarketplaceNavigation.astro";
+import { getCatalog, catalogHref } from "../../lib/public-catalog";
+import { siteUrl } from "../../lib/urls";
+
+export async function getStaticPaths() {
+  const entries = await getCatalog("sub-agent");
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const description = entry.description;
+---
+<WebsiteLayout title={entry.name} description={description} path={catalogHref("sub-agent", entry.slug).replace(/^\//, "")}>
+  <MarketplaceNavigation />
+  <section class="border-b border-border bg-muted/25">
+    <div class="mx-auto max-w-5xl px-6 py-10 md:px-10 md:py-14">
+      <a href={siteUrl("sub-agents/")} class="text-sm font-medium text-primary hover:underline">← All sub-agents</a>
+      <div class="mt-8 flex items-start gap-5">
+        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-3xl">{entry.icon}</div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary">{entry.category}</p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-5xl">{entry.name}</h1>
+          <p class="mt-2 text-sm text-muted-foreground">Published by {entry.publisher}{entry.version ? ` · v${entry.version}` : ""}</p>
+        </div>
+      </div>
+      <p class="mt-7 max-w-3xl text-lg leading-8 text-muted-foreground">{entry.description}</p>
+    </div>
+  </section>
+  <section class="mx-auto grid max-w-5xl gap-8 px-6 py-12 md:grid-cols-[minmax(0,1fr)_280px] md:px-10 md:py-16">
+    <div class="space-y-9">
+      <section>
+        <h2 class="text-xl font-bold text-foreground">Overview</h2>
+        <p class="mt-3 whitespace-pre-line text-sm leading-8 text-muted-foreground">{entry.details}</p>
+      </section>
+      {entry.capabilities.length > 0 && <section>
+        <h2 class="text-xl font-bold text-foreground">Capabilities</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">{entry.capabilities.map((item) => <li class="rounded-lg border border-border bg-card p-4 text-sm text-foreground">{item}</li>)}</ul>
+      </section>}
+      {entry.supportedModels.length > 0 && <section>
+        <h2 class="text-xl font-bold text-foreground">Model configuration</h2>
+        <div class="mt-4 flex flex-wrap gap-2">{entry.supportedModels.map((item) => <span class="rounded-full border border-border bg-muted px-3 py-1.5 text-xs text-muted-foreground">{item}</span>)}</div>
+      </section>}
+      {entry.requiredConnectors.length > 0 && <section>
+        <h2 class="text-xl font-bold text-foreground">Connector dependencies</h2>
+        <ul class="mt-4 space-y-2">{entry.requiredConnectors.map((item) => <li class="rounded-lg border border-border bg-card p-4 text-sm text-foreground">{item}</li>)}</ul>
+      </section>}
+    </div>
+    <aside class="h-fit rounded-xl border border-border bg-card p-5">
+      <h2 class="font-semibold text-foreground">Sub-agent information</h2>
+      <dl class="mt-4 space-y-4 text-sm">
+        <div><dt class="text-xs text-muted-foreground">Catalog status</dt><dd class="mt-1 font-medium text-foreground">Published</dd></div>
+        <div><dt class="text-xs text-muted-foreground">Publisher</dt><dd class="mt-1 font-medium text-foreground">{entry.publisher}</dd></div>
+        {entry.version && <div><dt class="text-xs text-muted-foreground">Version</dt><dd class="mt-1 font-medium text-foreground">{entry.version}</dd></div>}
+        {entry.supportedModels.includes("Uses workspace model") && <div><dt class="text-xs text-muted-foreground">Model</dt><dd class="mt-1 font-medium text-foreground">Uses workspace model</dd></div>}
+      </dl>
+      {entry.repository && <a href={entry.repository} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-accent">View source manifest ↗</a>}
+      <p class="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">Public listing metadata only. Agent instructions, workspace configuration and private execution data are excluded from this page.</p>
+    </aside>
+  </section>
+</WebsiteLayout>
