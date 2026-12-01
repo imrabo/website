@@ -8,12 +8,6 @@ const isActive = (href: string) => {
   return currentPath === target || currentPath.startsWith(target + "/");
 };
 const getHref = (item: { href: string; external?: boolean }) => item.external ? item.href : siteUrl(item.href);
-const applicationLinks = [
-  { label: "Open workspace", href: "https://workspace.imrabo.strix.website" },
-  { label: "Open console", href: "https://console.imrabo.strix.website" },
-  { label: "Download apps", href: siteUrl("download/") },
-  { label: "Desktop app", href: siteUrl("download/desktop/") },
-];
 ---
 <header class="sticky top-0 z-50 border-b border-border/80 bg-background/85 text-foreground backdrop-blur-xl">
   <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-5 px-6 md:px-10 lg:px-12">
@@ -33,7 +27,7 @@ const applicationLinks = [
 <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden border-b border-border bg-background px-6 py-5 lg:hidden md:px-10" data-mobile-nav inert>
   <div class="mx-auto flex max-w-7xl flex-col gap-1">
     {navigation.map((item) => item.items ? <div class="py-2"><p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{item.label}</p><div class="flex flex-col gap-1">{item.items.map((child) => <a href={siteUrl(child.href)} aria-current={isActive(child.href) ? "page" : undefined} class:list={["rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground", isActive(child.href) ? "bg-primary/10 text-primary" : "text-muted-foreground"]}>{child.label}</a>)}</div></div> : <a href={getHref(item)} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} class="rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{item.label}</a>)}
-    <div class="mt-3 border-t border-border pt-4"><a href={siteUrl("docs/getting-started/")} class="inline-flex w-full items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background">Get started →</a></div>
+    <div class="mt-3 border-t border-border pt-4"><a href="https://workspace.imrabo.strix.website" class="inline-flex w-full items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background">Open workspace →</a></div>
   </div>
 </nav>
 <script>
