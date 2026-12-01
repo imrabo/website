@@ -6,5 +6,5 @@ export function siteUrl(path = "") {
 }
 
 export function absoluteUrl(path = "") {
-  return new URL(siteUrl(path), "https://ImRabogithub.io").toString();
+  return new URL(siteUrl(path), "https://imrabo.strix.website").toString();
 }
