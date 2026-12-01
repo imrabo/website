@@ -6,13 +6,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   output: "static",
-  site: "https://imrabo.github.io",
-  // GitHub Pages project sites are hosted under /<repository-name>/.
-  // Vite/Astro uses this base when generating stylesheet and asset URLs.
-  base: "/website/",
-
+  site: "https://imrabo.strix.website",
+  base: "/",
   integrations: [react(), mdx(), sitemap()],
-
   vite: {
     plugins: [tailwindcss()],
   },
