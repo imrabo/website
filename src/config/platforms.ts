@@ -7,8 +7,8 @@ export const platforms = [
   },
   {
     name: "Mobile",
-    status: "Android APK available",
-    description: "Download the latest Android application build from the official ImRabo release.",
+    status: "Android preview",
+    description: "Try the latest published Android preview APK from the official ImRabo release.",
     href: "/download/",
   },
   {
