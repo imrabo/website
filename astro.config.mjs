@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   output: "static",
   site: "https://imrabo.strix.website",
-  base: "/",
+  base: "/website/",
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
