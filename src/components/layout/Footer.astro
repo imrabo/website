@@ -20,7 +20,6 @@ const footerGroups = [
       <a href={siteUrl("contact/")} class="inline-flex min-w-36 justify-center rounded-full bg-[#292b2e] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#35383c]">Contact sales</a>
     </div>
   </section>
-  <div class="site-footer-mark" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-t border-white/10 px-6 py-12 sm:grid-cols-2 md:px-10 lg:grid-cols-[1.5fr_repeat(5,1fr)] lg:gap-12 lg:px-12 lg:py-16">
     <div class="max-w-sm">
       <a href={siteUrl("")} class="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white" aria-label="ImRabo homepage"><img src={siteUrl("mascot-face-only.png")} alt="" aria-hidden="true" class="h-10 w-10 object-contain"/>ImRabo<span class="text-[#7898b8]">.</span></a>
@@ -30,4 +29,5 @@ const footerGroups = [
     {footerGroups.map((group) => <div class="site-footer-links"><h2 class="mb-5 text-xs font-bold uppercase tracking-[.16em] text-white">{group.title}</h2><nav aria-label={group.title + " links"} class="flex flex-col gap-3">{group.links.map((link) => <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} class="w-fit text-sm transition-colors">{link.label}{link.external && <span class="ml-1 text-xs" aria-hidden="true">↗</span>}</a>)}</nav></div>)}
   </div>
   <div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-xs text-[#929ba5] md:flex-row md:items-center md:justify-between md:px-10 lg:px-12"><p>© {currentYear} ImRabo. Built for connected work.</p><div class="flex flex-wrap items-center gap-5"><a href={siteUrl("privacy/")} class="hover:text-white">Privacy</a><a href={siteUrl("terms/")} class="hover:text-white">Terms</a><a href="https://github.com/imrabo" target="_blank" rel="noopener noreferrer" class="hover:text-white">Open development ↗</a></div></div></div>
+  <div class="site-footer-wordmark" aria-label="ImRabo">IMRABO</div>
 </footer>
