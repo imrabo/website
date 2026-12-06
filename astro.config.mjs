@@ -7,7 +7,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   output: "static",
   site: "https://imrabo.strix.website",
-  base: "/website/",
+  // The website is deployed at the domain root, not under /website/.
+  // An incorrect base path prefixes generated CSS, JS and asset URLs.
+  base: "/",
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
