@@ -61,8 +61,8 @@
 .dark body { background: var(--imrabo-matte); }
 .dark .hero-grid { opacity: .12; }
 .dark .feature-panel { box-shadow: inset 0 1px 0 rgb(255 255 255 / .035); }
-.dark .bg-\\[\\#090b12\\] { background-color: #0b0c0e; }
-.dark .bg-violet-600\\/20, .dark .bg-blue-600\\/20, .dark .bg-cyan-500\\/10 { opacity: .12; }
+.dark [class~="bg-[#090b12]"] { background-color: #0b0c0e; }
+.dark [class~="bg-violet-600/20"], .dark [class~="bg-blue-600/20"], .dark [class~="bg-cyan-500/10"] { opacity: .12; }
 .pricing-plan-card { background: var(--imrabo-panel); border: 1px solid rgb(255 255 255 / .035); border-radius: 1.35rem; }
 .pricing-switch { background: #191a1c; border: 1px solid rgb(255 255 255 / .06); border-radius: 999px; padding: 4px; }
 .pricing-switch button[aria-pressed="true"] { background: #0b0c0e; color: #fff; box-shadow: inset 0 0 0 1.5px #d5d9de; }
