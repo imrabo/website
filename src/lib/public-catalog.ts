@@ -152,7 +152,15 @@ function authLabel(type?: string): string {
 }
 
 async function loadConnectors(): Promise<CatalogEntry[]> {
-  const registry = await fetchJson<ConnectorRegistry>(SOURCES.connector.registryUrl);
+  let registry: ConnectorRegistry;
+  try {
+    registry = await fetchJson<ConnectorRegistry>(SOURCES.connector.registryUrl);
+  } catch (error) {
+    // These registries live in private repositories. A public static-site build
+    // has no credentials to read them, so keep the rest of the site buildable.
+    console.warn("Connector catalog is unavailable during static generation:", error);
+    return [];
+  }
   const entries = Array.isArray(registry.connectors) ? registry.connectors : [];
 
   return Promise.all(
@@ -204,7 +212,14 @@ async function loadConnectors(): Promise<CatalogEntry[]> {
 }
 
 async function loadSubAgents(): Promise<CatalogEntry[]> {
-  const registry = await fetchJson<AgentRegistry>(SOURCES["sub-agent"].registryUrl);
+  let registry: AgentRegistry;
+  try {
+    registry = await fetchJson<AgentRegistry>(SOURCES["sub-agent"].registryUrl);
+  } catch (error) {
+    // Sub-agent registry is private; do not let its absence block static pages.
+    console.warn("Sub-agent catalog is unavailable during static generation:", error);
+    return [];
+  }
   const entries = Array.isArray(registry.agents) ? registry.agents : [];
 
   return Promise.all(
