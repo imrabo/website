@@ -52,6 +52,7 @@ const getHref = (item: { href: string; external?: boolean }) => item.external ? 
         </summary>
         <div class="grid grid-cols-1 gap-1 px-2 pb-2 sm:grid-cols-2">
           {item.items.map((child) => <a href={getHref(child)} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} aria-current={!child.external && isActive(child.href) ? "page" : undefined} class:list={["rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground", !child.external && isActive(child.href) ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground"]}>{child.label}{child.external && <span class="ml-1" aria-hidden="true">↗</span>}</a>)}
+        </div>
       </details>
     ) : <a href={getHref(item)} aria-current={!item.external && isActive(item.href) ? "page" : undefined} class:list={["rounded-lg border border-border px-4 py-3 text-sm font-semibold transition-colors hover:bg-accent", item.label === "Enterprise" ? "text-primary" : !item.external && isActive(item.href) ? "bg-primary/10 text-primary" : "text-foreground"]}>{item.label}</a>)}
     <a href="https://workspace.imrabo.strix.website" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background">Open workspace <span aria-hidden="true">↗</span></a>
