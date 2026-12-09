@@ -1,5 +1,3 @@
-import type { APIContext } from "astro";
-
 const GITHUB_API = "https://api.github.com";
 const HEADERS = {
   Accept: "application/vnd.github+json",
