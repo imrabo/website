@@ -1,4 +1,6 @@
 ---
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
 interface MenuLink {
   label: string;
   href: string;
@@ -61,7 +63,7 @@ const {
               class="shrink-0 text-sm text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary"
               aria-hidden="true"
             >
-              {link.external ? "↗" : "→"}
+              {link.external ? <ArrowUpRight class="h-4 w-4" aria-hidden="true" /> : <ArrowRight class="h-4 w-4" aria-hidden="true" />}
             </span>
           </a>
         ))}
