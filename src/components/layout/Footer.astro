@@ -10,24 +10,24 @@ const footerGroups = [
   { title: "Company", links: [{ label: "About", href: siteUrl("about/") }, { label: "Contact", href: siteUrl("contact/") }, { label: "Privacy", href: siteUrl("privacy/") }, { label: "Terms", href: siteUrl("terms/") }] },
 ];
 ---
-<footer class="site-footer-hero border-t border-white/10">
-  <section class="relative z-10 px-6 pb-8 pt-20 text-center md:pt-24">
-    <p class="font-mono text-[10px] font-semibold uppercase tracking-[.24em] text-[#7898b8]">IMRABO · YOUR AI WORKSPACE</p>
-    <h2 class="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">Meet your first agent.</h2>
-    <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/60 md:text-base">An AI teammate to help you think, build and get work done — with your models, tools and workflows connected.</p>
-    <div class="mt-7 flex flex-wrap justify-center gap-3">
-      <a href={siteUrl("docs/getting-started/")} class="inline-flex min-w-44 justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-[#101214] transition hover:bg-[#dce7f1]">Get started for free</a>
-      <a href={siteUrl("contact/")} class="inline-flex min-w-36 justify-center rounded-full bg-[#292b2e] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#35383c]">Contact sales</a>
+<footer class="site-footer-hero border-t border-border">
+  <section class="relative z-10 mx-auto max-w-[760px] px-6 pb-10 pt-16 text-left md:pt-20">
+    <p class="font-mono text-[10px] font-medium uppercase tracking-[.12em] text-muted-foreground">IMRABO · YOUR AI WORKSPACE</p>
+    <h2 class="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl">Meet your first agent.</h2>
+    <p class="mt-3 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">An AI teammate to help you think, build and get work done — with your models, tools and workflows connected.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={siteUrl("docs/getting-started/")} class="inline-flex min-w-44 justify-center rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition hover:opacity-85">Get started for free</a>
+      <a href={siteUrl("contact/")} class="inline-flex min-w-36 justify-center rounded-md border border-border bg-background px-5 py-3 text-sm font-medium text-foreground transition hover:bg-accent">Contact sales</a>
     </div>
   </section>
-  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-t border-white/10 px-6 py-12 sm:grid-cols-2 md:px-10 lg:grid-cols-[1.5fr_repeat(5,1fr)] lg:gap-12 lg:px-12 lg:py-16">
+  <div class="mx-auto grid max-w-[1120px] grid-cols-1 gap-10 border-t border-border px-6 py-10 sm:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8 lg:px-6 lg:py-12">
     <div class="max-w-sm">
-      <a href={siteUrl("")} class="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white" aria-label="ImRabo homepage"><img src={siteUrl("mascot-face-only.png")} alt="" aria-hidden="true" class="h-10 w-10 object-contain"/>ImRabo<span class="text-[#7898b8]">.</span></a>
-      <p class="mt-5 text-sm leading-7 text-[#929ba5]">One connected ecosystem for AI assistants, agents, tools and the workflows that bring them together.</p>
-      <div class="mt-7 flex flex-wrap items-center gap-4">{socialLinks.map((social) => <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} class="text-sm font-medium text-[#929ba5] transition-colors hover:text-white">{social.label}</a>)}</div>
+      <a href={siteUrl("")} class="inline-flex items-center gap-3 text-xl font-semibold tracking-tight text-foreground" aria-label="ImRabo homepage"><img src={siteUrl("mascot-face-only.png")} alt="" aria-hidden="true" class="h-8 w-8 object-contain"/>ImRabo<span class="text-[#7898b8]">.</span></a>
+      <p class="mt-4 text-sm leading-7 text-muted-foreground">One connected ecosystem for AI assistants, agents, tools and the workflows that bring them together.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-4">{socialLinks.map((social) => <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">{social.label}</a>)}</div>
     </div>
-    {footerGroups.map((group) => <div class="site-footer-links"><h2 class="mb-5 text-xs font-bold uppercase tracking-[.16em] text-white">{group.title}</h2><nav aria-label={group.title + " links"} class="flex flex-col gap-3">{group.links.map((link) => <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} class="w-fit text-sm transition-colors">{link.label}{link.external && <span class="ml-1 text-xs" aria-hidden="true">↗</span>}</a>)}</nav></div>)}
+    {footerGroups.map((group) => <div class="site-footer-links"><h2 class="mb-5 text-xs font-semibold uppercase tracking-[.12em] text-foreground">{group.title}</h2><nav aria-label={group.title + " links"} class="flex flex-col gap-3">{group.links.map((link) => <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} class="w-fit text-sm transition-colors">{link.label}{link.external && <span class="ml-1 text-xs" aria-hidden="true">↗</span>}</a>)}</nav></div>)}
   </div>
-  <div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-xs text-[#929ba5] md:flex-row md:items-center md:justify-between md:px-10 lg:px-12"><p>© {currentYear} ImRabo. Built for connected work.</p><div class="flex flex-wrap items-center gap-5"><a href={siteUrl("privacy/")} class="hover:text-white">Privacy</a><a href={siteUrl("terms/")} class="hover:text-white">Terms</a><a href="https://github.com/imrabo" target="_blank" rel="noopener noreferrer" class="hover:text-white">Open development ↗</a></div></div></div>
+  <div class="border-t border-border"><div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:px-10 lg:px-12"><p>© {currentYear} ImRabo. Built for connected work.</p><div class="flex flex-wrap items-center gap-5"><a href={siteUrl("privacy/")} class="hover:text-foreground">Privacy</a><a href={siteUrl("terms/")} class="hover:text-white">Terms</a><a href="https://github.com/imrabo" target="_blank" rel="noopener noreferrer" class="hover:text-white">Open development ↗</a></div></div></div>
   <div class="site-footer-wordmark" aria-label="ImRabo">IMRABO</div>
 </footer>
