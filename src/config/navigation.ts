@@ -1,5 +1,5 @@
 export const navigation = [
-  { label: "Product", href: "/products/", external: false },
+  { label: "Product", href: "/apps/", external: false },
   {
     label: "Developers",
     items: [
