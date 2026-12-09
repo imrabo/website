@@ -1,6 +1,7 @@
 ---
 import { navigation } from "../../config/navigation";
 import { siteUrl } from "../../lib/urls";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
@@ -67,9 +68,7 @@ const getHref = (item: { href: string; external?: boolean }) =>
         {item.label}
 
         {item.external ? (
-          <span class="text-xs text-muted-foreground" aria-hidden="true">
-            ↗
-          </span>
+          <ArrowUpRight class="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
         ) : isActive(item.href) ? (
           <span
             class="h-1.5 w-1.5 rounded-full bg-primary"
@@ -86,9 +85,7 @@ const getHref = (item: { href: string; external?: boolean }) =>
       class="inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
     >
       Get started
-      <span class="ml-2" aria-hidden="true">
-        →
-      </span>
+      <ArrowRight class="ml-2 h-4 w-4" aria-hidden="true" />
     </a>
   </div>
 </nav>
