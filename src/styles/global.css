@@ -317,7 +317,7 @@
   background: var(--foreground);
   color: var(--background);
 }
-.pricing-page .pricing-plan-card .border-white\/10 { border-color: var(--border); }
+.pricing-page .pricing-plan-card a.bg-white { color: var(--background) !important; }\n.pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] { color: var(--primary-foreground) !important; }\n.pricing-page .pricing-plan-card .border-white\\/10 { border-color: var(--border); }
 .pricing-page .pricing-plan-card .bg-\[\#527da8\] { background: var(--primary); color: var(--primary-foreground); }
 .pricing-page .pricing-switch {
   background: var(--background);
