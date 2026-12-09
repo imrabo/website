@@ -45,13 +45,17 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
   --font-heading: "Inter Variable", Inter, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --container-7xl: var(--imrabo-content-width);
+  --container-6xl: 960px;
+  --container-5xl: 800px;
+  --container-3xl: 760px;
 }
 
 /* Editorial neutral palette. The dark mode remains a first-class theme. */
 :root {
   color-scheme: light;
-  --radius: .5rem;
+  --radius: .375rem;
   --background: #ffffff;
   --foreground: #171717;
   --card: #ffffff;
@@ -188,14 +192,14 @@
 /* Small labels and mono metadata replace oversized decorative treatments. */
 .eyebrow {
   color: var(--muted-foreground);
-  font-family: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: .7rem;
   font-weight: 500;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 .font-mono, code, pre, kbd, samp {
-  font-family: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 .prose, .article-prose, .docs-prose {
   max-width: 72ch;
@@ -245,22 +249,151 @@
   text-align: left;
 }
 
-/* Calm down generic cards and panels without removing their semantic grouping. */
-.rounded-3xl { border-radius: .75rem; }
-.rounded-2xl { border-radius: .625rem; }
-.rounded-xl { border-radius: .5rem; }
-.shadow-2xl, .shadow-xl { box-shadow: 0 12px 36px rgb(0 0 0 / .08); }
-.feature-panel { isolation: isolate; box-shadow: none; }
-.feature-panel::after { content: none; }
+/* Editorial surfaces are opt-in; preserve bespoke product demos and interaction states. */
+.feature-panel {
+  isolation: isolate;
+  box-shadow: none;
+  border-radius: .5rem;
+}
+.feature-panel > h3,
+.feature-panel > p,
+.feature-panel > div:not(.workspace-visual) {
+  color: var(--foreground);
+}
+.feature-panel > p { color: var(--muted-foreground); }
+.feature-panel > a { color: var(--primary); }
+.feature-panel > span { color: var(--primary); }
+.feature-panel .text-white { color: var(--foreground) !important; }
+.feature-panel .text-sky-300, .feature-panel .text-violet-300 { color: var(--primary) !important; }
+.feature-panel .workspace-visual .text-white { color: #f5f5f5 !important; }
+.feature-panel .workspace-visual {
+  color: #f5f5f5;
+  background: #171717;
+  border-color: rgb(255 255 255 / .12);
+}
 .hero-grid { background-image: none; }
-.pricing-plan-card { background: #171717; border: 1px solid rgb(255 255 255 / .12); border-radius: .75rem; }
-.pricing-switch { background: #1a1a1a; border: 1px solid rgb(255 255 255 / .14); border-radius: 999px; padding: 4px; }
-.pricing-switch button[aria-pressed="true"] { background: #fff; color: #171717; box-shadow: none; }
-.dark .pricing-plan-card { background: #171717; }
-.dark .pricing-switch button[aria-pressed="true"] { background: #f5f5f5; color: #111; }
-.agent-orbit, .workspace-visual { animation: none; }
-.mascot-float { animation: none; }
 
+/* Homepage hero: editorial copy, with the interactive workspace preview retaining its product palette. */
+.editorial-home-hero {
+  background: var(--background);
+  color: var(--foreground);
+}
+.editorial-home-hero > .pointer-events-none { display: none; }
+.editorial-home-hero .hero-copy .text-white { color: var(--foreground) !important; }
+.editorial-home-hero .hero-copy .text-white\/80,
+.editorial-home-hero .hero-copy .text-white\/65,
+.editorial-home-hero .hero-copy .text-white\/60,
+.editorial-home-hero .hero-copy .text-white\/55,
+.editorial-home-hero .hero-copy .text-white\/45 {
+  color: var(--muted-foreground) !important;
+}
+.editorial-home-hero .hero-copy .border-white\/15,
+.editorial-home-hero .hero-copy .border-white\/20 {
+  border-color: var(--border) !important;
+}
+.editorial-home-hero .hero-copy .bg-white\/\[0\.06\],
+.editorial-home-hero .hero-copy .bg-white\/\[0\.04\],
+.editorial-home-hero .hero-copy .bg-white\/10 {
+  background: var(--muted) !important;
+}
+.editorial-home-hero .hero-copy a.bg-white {
+  background: var(--foreground);
+  color: var(--background);
+}
+.editorial-home-hero .hero-copy a.border-white\/20 {
+  color: var(--foreground);
+}
+.editorial-home-hero .hero-copy .text-emerald-400 { color: #0f766e; }
+
+/* Pricing uses neutral surfaces in both themes; no hard-coded dark cards. */
+.pricing-page .pricing-hero {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.pricing-page .pricing-hero .text-white { color: var(--foreground) !important; }
+.pricing-page .pricing-hero [class*="text-[#"] { color: var(--muted-foreground) !important; }
+.pricing-page .pricing-plan-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+.pricing-page .pricing-plan-card .text-white { color: var(--foreground) !important; }
+.pricing-page .pricing-plan-card [class*="text-[#"] { color: var(--muted-foreground) !important; }
+.pricing-page .pricing-plan-card .bg-white {
+  background: var(--foreground);
+  color: var(--background);
+}
+.pricing-page .pricing-plan-card a.bg-white { color: var(--background) !important; }
+.pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] { color: var(--primary-foreground) !important; }
+.pricing-page .pricing-plan-card .border-white\\/10 { border-color: var(--border); }
+.pricing-page .pricing-plan-card .bg-\[\#527da8\] { background: var(--primary); color: var(--primary-foreground); }
+.pricing-page .pricing-switch {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  padding: 3px;
+}
+.pricing-page .pricing-switch button { color: var(--muted-foreground); border-radius: .25rem; }
+.pricing-page .pricing-switch button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: none;
+}
+.pricing-page .pricing-hero .pricing-note {
+  color: var(--muted-foreground);
+}
+.pricing-page .pricing-byok {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  border-radius: .5rem;
+}
+.pricing-page .pricing-byok strong { color: var(--foreground); }
+.pricing-page .pricing-cta {
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+.pricing-page .pricing-cta p { color: var(--muted-foreground); }
+.pricing-page .pricing-cta a { background: var(--foreground); color: var(--background); }
+
+/* Catalog and directory patterns shared by all generated discovery routes. */
+.catalog-page,
+.discovery-page {
+  color: var(--foreground);
+}
+.catalog-page :is(article, a.group),
+.discovery-page :is(article, a.group) {
+  border-radius: .5rem;
+  box-shadow: none;
+}
+.catalog-page :is(h1, h2, h3),
+.discovery-page :is(h1, h2, h3) {
+  letter-spacing: -.03em;
+}
+
+/* Reading layouts share a narrower measure and restrained section spacing. */
+.docs-layout article,
+.marketplace-content,
+.reading-container {
+  max-width: var(--imrabo-reading-width);
+}
+.docs-layout article { line-height: 1.8; }
+.docs-layout article :is(h1,h2,h3,h4) { color: var(--foreground); }
+.docs-layout article :is(p,li) { color: var(--muted-foreground); }
+.docs-layout article a { color: var(--primary); }
+.docs-layout article pre {
+  border-radius: .375rem;
+  box-shadow: none;
+}
+
+/* Keep the native app preview dark: it is a product illustration, not site chrome. */
+[data-workspace-demo] {
+  color: #f5f5f5;
+  background: #101114;
+}
 /* Product pages can retain a dark product demo, but surrounding chrome stays editorial. */
 .site-header a[aria-current="page"] { color: var(--foreground); }
 .site-header a[aria-current="page"]::after { background: var(--foreground); }
@@ -278,4 +411,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* High-contrast exceptions for the pricing plan action and recommendation label. */
+.pricing-page .pricing-plan-card a.bg-white {
+  color: var(--background) !important;
+}
+.pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] {
+  color: var(--primary-foreground) !important;
 }
