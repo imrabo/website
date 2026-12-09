@@ -1,33 +1,55 @@
 ---
 title: Installation
-description: Installation guidance and verification steps for ImRabo developer tools.
+description: Install published ImRabo Desktop packages or the Android preview and verify release files.
 order: 2
 category: Getting Started
 draft: false
 ---
 
-## Install the CLI
+## Windows x64
 
-The ImRabo CLI package is published at [npm](https://www.npmjs.com/package/@imrabo/cli). Check the package page for the latest installation command and supported runtime version before installing.
+1. Open the [ImRabo Desktop v0.1.19 release](https://github.com/imrabo/desktop/releases/tag/v0.1.19).
+2. Download `ImRabo_0.1.19_x64-setup.exe`.
+3. Download `SHA256SUMS.txt` from the same release.
+4. Verify the installer against the published checksum before running it.
+5. Run the installer and follow the Windows prompts.
 
-```bash
-npm view @imrabo/cli version
-npm view @imrabo/cli engines
-```
+## Linux x86_64
 
-If the package metadata confirms a global CLI installation, use the command documented by that package. Do not assume command names or runtime requirements from this website.
+The release publishes three package formats:
 
-## Verify the installation
+- **AppImage:** `ImRabo_0.1.19_amd64.AppImage`
+- **DEB:** `ImRabo_0.1.19_amd64.deb`
+- **RPM:** `ImRabo-0.1.19-1.x86_64.rpm`
 
-After installation, run the version or help command documented in the package README.
+Choose the format intended for your distribution. Download `SHA256SUMS-linux.txt` from the same release and verify the package before installing. For AppImage, mark the file executable before launching. Install DEB or RPM packages using your distribution's package manager.
+
+These artifacts target x86_64. Their publication does not establish compatibility with every distribution, desktop environment or runtime dependency set. Check the release notes and test on your target system.
+
+## Android preview
+
+1. Open the [android-build-17 release](https://github.com/imrabo/app/releases/tag/android-build-17).
+2. Download `app-release.apk`.
+3. Review the release page and SHA-256 digest.
+4. Install the APK using Android's package installer. Android may require you to permit installation from the app used to download it.
+
+This is a preview release. Do not treat it as a stable store build.
+
+## macOS and iOS
+
+No public macOS desktop package or iOS App Store release was listed in the reviewed official release records.
+
+## Upgrade and uninstall
+
+Use the operating system's normal installer/package manager workflow and follow the instructions provided by the relevant release. Back up any important local data before reinstalling or removing an application. The public documentation does not currently define a universal cross-platform backup or restore procedure.
+
+## CLI
+
+The [ImRabo CLI npm package](https://www.npmjs.com/package/@imrabo/cli) is published separately. Check its package metadata and README for the current Node.js engine range, install command and supported CLI commands before installing it.
 
 ## Troubleshooting
 
-- Confirm Node.js meets the package's declared engine range.
-- Confirm the package manager completed without dependency errors.
-- Review the package README and issue tracker for known problems.
-- Include the CLI version and operating system when reporting a reproducible issue.
-
-## Security
-
-Install packages from the official npm listing and review package ownership, release history and repository links before using them in production.
+- Confirm that you downloaded the correct architecture and package format.
+- Verify the downloaded file against the checksum file published with that release.
+- Review the release notes and open a reproducible issue in the relevant repository.
+- Include the application version, operating system and error output. Never include API keys, passwords or access tokens in a public issue.
