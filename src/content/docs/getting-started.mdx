@@ -1,26 +1,32 @@
 ---
 title: Getting started
-description: Understand the ImRabo project and find the correct starting point.
+description: Choose a published ImRabo application and understand current setup boundaries.
 order: 1
 category: Getting Started
 draft: false
 ---
 
-## Before you begin
+## What ImRabo is
 
-Start by identifying which ImRabo component you intend to use. The website, CLI package and any future platform applications may have different setup requirements.
+ImRabo is a connected AI workspace for supported model providers, project context, agent workflows and tools. It is not itself a foundational AI model provider.
 
-## Choose a starting point
+## Choose an application
 
-- **Product overview:** review the [features page](/web/features/).
-- **Platform availability:** review [platforms](/web/platforms/).
-- **CLI package:** consult the [published npm package](https://www.npmjs.com/package/@imrabo/cli) and its current README.
-- **Source code:** browse the [ImRabo GitHub organization](https://github.com/imrabo).
+- **Desktop:** Windows x64 and Linux x86_64 packages are published in [ImRabo Desktop releases](https://github.com/imrabo/desktop/releases). The current reviewed release is [v0.1.19](https://github.com/imrabo/desktop/releases/tag/v0.1.19).
+- **Android:** an [Android preview APK](https://github.com/imrabo/app/releases/tag/android-build-17) is published. It is a pre-release build.
+- **Web:** the workspace link is available from the [platform page](/web/platforms/web/). Verify access and feature availability before relying on it; web feature parity has not been established here.
+- **CLI:** the [npm package](https://www.npmjs.com/package/@imrabo/cli) is published. Follow its current package README and engine requirements.
 
-## Check compatibility
+## Configure a model provider
 
-Before installing a package, verify its current version, Node.js requirements, supported operating systems and configuration instructions in the package documentation.
+The applications support local provider configuration and Bring Your Own Key workflows. Configure provider credentials inside the application. Do not paste secrets into public issues, source files or website forms. Provider API consumption is billed by the provider separately from any ImRabo subscription.
 
-## Important
+## Understand local and cloud resources
 
-This guide does not imply that every planned ImRabo capability is currently released. Treat the published package and repository documentation as authoritative for implementation details.
+The application repositories describe local-first data stores. The current backend does not expose complete customer APIs for provider configurations, model profiles, MCP servers or memory documents, and the connectors router does not yet provide connector CRUD endpoints. Do not assume these local resources synchronize to an ImRabo cloud account.
+
+The backend currently uses numeric workspace, agent and conversation IDs while team IDs are MongoDB ObjectId strings. These identifiers are not interchangeable.
+
+## Get help
+
+Use the [documentation](/web/docs/), the relevant [GitHub repository](https://github.com/imrabo), and the [platform availability page](/web/platforms/). Report reproducible problems with the application version, operating system and steps to reproduce.
