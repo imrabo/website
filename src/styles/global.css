@@ -427,3 +427,58 @@
 .pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] {
   color: var(--primary-foreground) !important;
 }
+
+
+/* ImRabo editorial product pages: all surrounding UI follows the global theme. */
+.product-editorial-page {
+  --editorial-surface: var(--card);
+  --editorial-surface-muted: var(--muted);
+  --editorial-line: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+.product-editorial-page [class*="bg-[#"],
+.product-editorial-page [class*="bg-black"],
+.product-editorial-page [class*="bg-white/["] {
+  background-color: var(--editorial-surface) !important;
+}
+.product-editorial-page [class*="bg-[#090a0b"] {
+  background-color: var(--editorial-surface-muted) !important;
+}
+.product-editorial-page [class~="bg-white"] {
+  background-color: var(--foreground) !important;
+}
+.product-editorial-page [class~="text-black"] {
+  color: var(--background) !important;
+}
+.product-editorial-page [class~="text-white"] {
+  color: var(--foreground) !important;
+}
+.product-editorial-page [class*="text-white/"] {
+  color: var(--muted-foreground) !important;
+}
+.product-editorial-page [class*="border-white"] {
+  border-color: var(--editorial-line) !important;
+}
+.product-editorial-page [class*="text-sky-300"],
+.product-editorial-page [class*="text-violet-300"],
+.product-editorial-page [class*="text-orange-300"],
+.product-editorial-page [class*="text-emerald-300"] {
+  color: var(--primary) !important;
+}
+.product-editorial-page a.bg-white:hover {
+  background-color: color-mix(in srgb, var(--foreground) 88%, var(--background)) !important;
+}
+.product-editorial-page figure,
+.product-editorial-page article {
+  color: var(--foreground);
+}
+.product-editorial-page img {
+  color: var(--muted-foreground);
+}
+.product-editorial-page :is(a, button):focus-visible {
+  outline-color: var(--ring);
+}
+.dark .product-editorial-page {
+  color-scheme: dark;
+}
