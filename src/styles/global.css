@@ -412,3 +412,11 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* High-contrast exceptions for the pricing plan action and recommendation label. */
+.pricing-page .pricing-plan-card a.bg-white {
+  color: var(--background) !important;
+}
+.pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] {
+  color: var(--primary-foreground) !important;
+}
