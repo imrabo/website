@@ -5,5 +5,4 @@ export const site = {
   base: "/",
   github: "https://github.com/imrabo",
   npm: "https://www.npmjs.com/package/@imrabo/cli",
-  contactEmail: "hello@ImRabocom", // Verify and replace only after confirming a monitored inbox.
-};
+} as const;
