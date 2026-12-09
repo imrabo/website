@@ -3,7 +3,6 @@ import WebsiteLayout from "../layouts/WebsiteLayout.astro";
 import { platforms } from "../config/platforms";
 import { pricingPlans } from "../config/pricing";
 import { siteUrl } from "../lib/urls";
-import InteractiveWorkspaceDemo from "../components/home/InteractiveWorkspaceDemo.astro";
 ---
 <WebsiteLayout title="ImRabo — A connected AI workspace" description="ImRabo brings AI conversations, project context, agents and connected tool configuration into one workspace across supported applications." path="">
   <section class="editorial-home-hero relative isolate overflow-hidden border-b border-border bg-background text-foreground">
@@ -26,7 +25,14 @@ import InteractiveWorkspaceDemo from "../components/home/InteractiveWorkspaceDem
       </div>
       <div class="relative mx-auto flex w-full items-center justify-center lg:min-h-[590px]">
         <div class="absolute -inset-8 rounded-full bg-sky-500/[.06] blur-3xl"></div>
-        <InteractiveWorkspaceDemo />
+        <figure class="relative w-full max-w-[620px] rounded-2xl border border-border bg-card p-3 shadow-xl">
+          <img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/HomeScreen.jpeg" alt="Screenshot of the ImRabo Android application home screen" class="max-h-[430px] w-full rounded-xl object-contain" loading="eager"/>
+          <figcaption class="px-2 pb-2 pt-3 text-xs leading-5 text-muted-foreground">Actual application screenshot from the public Flutter app repository. This is a captured mobile screen, not a live web workspace session.</figcaption>
+          <div class="mt-2 grid grid-cols-2 gap-3">
+            <img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/AIProviderConfigScreen.jpeg" alt="ImRabo AI provider configuration screen" class="max-h-36 w-full rounded-lg border border-border object-contain" loading="lazy"/>
+            <img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/AgentConfigScreen.png" alt="ImRabo agent configuration screen" class="max-h-36 w-full rounded-lg border border-border object-contain" loading="lazy"/>
+          </div>
+        </figure>
       </div>
     </div>
     <div class="mx-auto max-w-7xl px-6 pb-10 md:px-10 lg:px-12"><div class="flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><span>One workspace for the way you work with AI.</span><a href="#ecosystem" class="inline-flex items-center gap-2 font-semibold text-muted-foreground hover:text-foreground">Discover the product ↓</a></div></div>
