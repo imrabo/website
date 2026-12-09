@@ -32,6 +32,15 @@ const capabilities = [
   },
   {
     number: "04",
+    title: "Memory and local context",
+    status: "Local SQLite implementation",
+    description: "The Flutter application includes a local memory data source with operations to list, search, save, update and delete memory records. This confirms local memory functionality in the application source; it does not establish cloud memory synchronization, automatic retention behavior or cross-device availability.",
+    evidence: "Application memory data source and SQLite schema",
+    href: "https://github.com/imrabo/app",
+    action: "Inspect memory implementation",
+  },
+  {
+    number: "05",
     title: "Agents and sub-agents",
     status: "Application capability; remote scope limited",
     description: "The application includes agent and sub-agent workflows. The authenticated backend facade documents agent-related endpoints, but that does not establish that every advertised delegation, hosted execution or team entitlement is available.",
@@ -40,7 +49,7 @@ const capabilities = [
     action: "Inspect application",
   },
   {
-    number: "05",
+    number: "06",
     title: "Connectors and MCP",
     status: "Local/catalog-backed; backend CRUD pending",
     description: "The website publishes connector and sub-agent directories from their canonical GitHub registries. The application README says the backend connectors router does not yet define connector CRUD endpoints and that MCP server configuration remains local/catalog-backed. Directory publication is not the same as an integrated runtime connection.",
@@ -49,7 +58,7 @@ const capabilities = [
     action: "View connector registry",
   },
   {
-    number: "06",
+    number: "07",
     title: "Desktop and local data",
     status: "Released desktop application",
     description: "ImRabo Desktop is built with React, TypeScript, Vite and Tauri. The application repositories describe local-first storage. Storage paths, backups, permissions and portability should be evaluated in the application rather than inferred from this marketing page.",
