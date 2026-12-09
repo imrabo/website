@@ -1,6 +1,101 @@
 ---
-import DiscoveryDirectory from "../../components/catalog/DiscoveryDirectory.astro";
-import { getDiscoveryCategory } from "../../lib/discovery-catalog";
-const category = getDiscoveryCategory("apps")!;
+import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
 ---
-<DiscoveryDirectory category={category} />
+
+<WebsiteLayout
+  title="ImRabo applications — Desktop and Android"
+  description="Download ImRabo for Windows, Linux and Android. See the current release status and choose the application for your device."
+  path="products/"
+>
+  <div class="space-y-0">
+    <section class="relative isolate overflow-hidden border-b border-border bg-background">
+      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div class="absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-blue-600/15 blur-[110px]"></div>
+        <div class="absolute -right-32 top-0 h-[34rem] w-[34rem] rounded-full bg-violet-600/15 blur-[120px]"></div>
+      </div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_.9fr] lg:px-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-primary">IMRABO APPLICATIONS</p>
+          <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-.045em] text-foreground md:text-7xl">Your AI workspace.<span class="mt-2 block text-muted-foreground">On your devices.</span></h1>
+          <p class="mt-7 max-w-xl text-base leading-8 text-muted-foreground md:text-lg">Take ImRabo with you on desktop and mobile. Choose your platform below and download the latest published application build.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#desktop" class="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition hover:opacity-85">Download desktop</a>
+            <a href="#mobile" class="inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground transition hover:bg-accent">Get the mobile app</a>
+          </div>
+          <p class="mt-6 text-xs leading-6 text-muted-foreground">Windows and Linux desktop builds are published. Android is currently a preview release. No public macOS or iOS installer is listed.</p>
+        </div>
+        <div class="relative mx-auto w-full max-w-xl">
+          <div class="absolute inset-8 rounded-full bg-primary/10 blur-3xl"></div>
+          <div class="relative grid grid-cols-[1.2fr_.8fr] items-center gap-3">
+            <figure class="overflow-hidden rounded-[2rem] border border-border bg-card p-3 shadow-2xl">
+              <img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/HomeScreen.jpeg" alt="ImRabo mobile application home screen" class="w-full rounded-[1.35rem] object-contain" loading="eager"/>
+              <figcaption class="px-2 pb-1 pt-3 text-center text-xs text-muted-foreground">ImRabo mobile</figcaption>
+            </figure>
+            <figure class="translate-y-10 overflow-hidden rounded-[1.5rem] border border-border bg-card p-2 shadow-xl">
+              <img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/AgentConfigScreen.png" alt="ImRabo agent configuration interface" class="w-full rounded-[1rem] object-contain" loading="lazy"/>
+              <figcaption class="px-1 pb-2 pt-2 text-center text-xs text-muted-foreground">Agent configuration</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="desktop" class="scroll-mt-24 border-b border-border bg-muted/20 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-6 md:px-10 lg:px-12">
+        <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.2em] text-primary">01 / DESKTOP APPLICATION</p>
+            <h2 class="mt-5 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Work from your desktop.</h2>
+            <p class="mt-5 max-w-md text-sm leading-7 text-muted-foreground">Install ImRabo Desktop on Windows or Linux. Select the package format that matches your system.</p>
+            <p class="mt-5 text-sm font-medium text-foreground">Latest published release: v0.1.19</p>
+            <a href="https://github.com/imrabo/desktop/releases/tag/v0.1.19" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-semibold text-primary hover:underline">Release notes and checksums ↗</a>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="rounded-2xl border border-border bg-card p-6">
+              <div class="flex items-center justify-between"><h3 class="text-xl font-semibold text-foreground">Windows</h3><span class="text-xs text-muted-foreground">x64</span></div>
+              <p class="mt-3 text-sm leading-6 text-muted-foreground">Windows installer (.exe)</p>
+              <a href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo_0.1.19_x64-setup.exe" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background hover:opacity-85">Download for Windows</a>
+            </article>
+            <article class="rounded-2xl border border-border bg-card p-6">
+              <div class="flex items-center justify-between"><h3 class="text-xl font-semibold text-foreground">Linux</h3><span class="text-xs text-muted-foreground">x86_64</span></div>
+              <p class="mt-3 text-sm leading-6 text-muted-foreground">AppImage, DEB and RPM packages.</p>
+              <div class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-primary">
+                <a href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo_0.1.19_amd64.AppImage">AppImage ↗</a>
+                <a href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo_0.1.19_amd64.deb">DEB ↗</a>
+                <a href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo-0.1.19-1.x86_64.rpm">RPM ↗</a>
+              </div>
+            </article>
+            <p class="text-xs leading-6 text-muted-foreground sm:col-span-2">Linux packages are published for x86_64 only; distribution compatibility can vary. Verify downloaded files using the checksum files attached to the official release. No public macOS package is listed in this release.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mobile" class="scroll-mt-24 py-20 md:py-28">
+      <div class="mx-auto grid max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-[1fr_.8fr] lg:items-center lg:px-12">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-primary">02 / MOBILE APPLICATION</p>
+          <h2 class="mt-5 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">ImRabo in your pocket.</h2>
+          <p class="mt-5 text-sm leading-7 text-muted-foreground">Try the Android application preview. It is distributed directly through the official ImRabo application release and is not yet a stable Play Store release.</p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="https://github.com/imrabo/app/releases/download/android-build-17/app-release.apk" class="inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background hover:opacity-85">Download Android APK <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/imrabo/app/releases/tag/android-build-17" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary hover:underline">View preview release ↗</a>
+          </div>
+          <p class="mt-5 text-xs leading-6 text-muted-foreground">Preview build: android-build-17 · Published 3 December 2026 · 58.4 MiB. Android may require permission to install apps from your browser. Review the release page and digest before installing.</p>
+          <p class="mt-4 text-xs leading-6 text-muted-foreground">No public iOS App Store release is currently listed.</p>
+        </div>
+        <div class="mx-auto max-w-sm rounded-[2.4rem] border border-border bg-card p-3 shadow-xl">
+          <img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/AIProviderConfigScreen.jpeg" alt="ImRabo Android provider configuration screen" class="w-full rounded-[1.8rem] object-contain" loading="lazy"/>
+          <p class="px-3 pb-2 pt-3 text-center text-xs text-muted-foreground">A look inside the ImRabo application</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-border bg-muted/20 py-12">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between md:px-10 lg:px-12">
+        <p>Download only from official ImRabo release pages.</p>
+        <a href="https://github.com/imrabo" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline">ImRabo on GitHub ↗</a>
+      </div>
+    </section>
+  </div>
+</WebsiteLayout>
