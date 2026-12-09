@@ -45,7 +45,11 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
   --font-heading: "Inter Variable", Inter, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;\n  --container-7xl: var(--imrabo-content-width);\n  --container-6xl: 960px;\n  --container-5xl: 800px;\n  --container-3xl: 760px;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --container-7xl: var(--imrabo-content-width);
+  --container-6xl: 960px;
+  --container-5xl: 800px;
+  --container-3xl: 760px;
 }
 
 /* Editorial neutral palette. The dark mode remains a first-class theme. */
@@ -258,7 +262,10 @@
 }
 .feature-panel > p { color: var(--muted-foreground); }
 .feature-panel > a { color: var(--primary); }
-.feature-panel > span { color: var(--primary); }\n.feature-panel .text-white { color: var(--foreground) !important; }\n.feature-panel .text-sky-300, .feature-panel .text-violet-300 { color: var(--primary) !important; }\n.feature-panel .workspace-visual .text-white { color: #f5f5f5 !important; }
+.feature-panel > span { color: var(--primary); }
+.feature-panel .text-white { color: var(--foreground) !important; }
+.feature-panel .text-sky-300, .feature-panel .text-violet-300 { color: var(--primary) !important; }
+.feature-panel .workspace-visual .text-white { color: #f5f5f5 !important; }
 .feature-panel .workspace-visual {
   color: #f5f5f5;
   background: #171717;
@@ -317,7 +324,9 @@
   background: var(--foreground);
   color: var(--background);
 }
-.pricing-page .pricing-plan-card a.bg-white { color: var(--background) !important; }\n.pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] { color: var(--primary-foreground) !important; }\n.pricing-page .pricing-plan-card .border-white\\/10 { border-color: var(--border); }
+.pricing-page .pricing-plan-card a.bg-white { color: var(--background) !important; }
+.pricing-page .pricing-plan-card .bg-\\[\\#527da8\\] { color: var(--primary-foreground) !important; }
+.pricing-page .pricing-plan-card .border-white\\/10 { border-color: var(--border); }
 .pricing-page .pricing-plan-card .bg-\[\#527da8\] { background: var(--primary); color: var(--primary-foreground); }
 .pricing-page .pricing-switch {
   background: var(--background);
