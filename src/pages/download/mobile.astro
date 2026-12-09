@@ -1,0 +1,73 @@
+---
+import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
+import { getApplicationReleases, formatAssetSize, formatReleaseDate, findAsset } from "../../lib/releases";
+
+const { android } = await getApplicationReleases();
+const apk = findAsset(android, ".apk");
+---
+
+<WebsiteLayout title="ImRabo Mobile — Android Releases" description="Download the latest ImRabo Android release, review release details and installation guidance, and follow future mobile builds." path="download/mobile/">
+  <main>
+    <section class="border-b border-border bg-muted/30">
+      <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
+        <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">IMRABO MOBILE · ANDROID</p>
+        <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">Your workspace, in your pocket<span class="text-primary">.</span></h1>
+        <p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">A dedicated home for ImRabo mobile releases. Find the current Android build, inspect its release notes and assets, and follow the installation steps.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-[1.1fr_.9fr] md:px-10 lg:px-12">
+      <article class="rounded-2xl border border-border bg-card p-7 md:p-9">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">LATEST ANDROID BUILD</p>
+        <h2 class="mt-4 text-2xl font-bold text-foreground">{android?.name ?? "Release currently unavailable"}</h2>
+        {android ? (
+          <>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Version / tag</p><p class="mt-1 font-semibold text-foreground">{android.tag}</p></div>
+              <div class="rounded-xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Published</p><p class="mt-1 font-semibold text-foreground">{formatReleaseDate(android.publishedAt)}</p></div>
+              <div class="rounded-xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">Release channel</p><p class="mt-1 font-semibold text-foreground">{android.prerelease ? "Preview / prerelease" : "Stable"}</p></div>
+              <div class="rounded-xl bg-muted/50 p-4"><p class="text-xs text-muted-foreground">APK size</p><p class="mt-1 font-semibold text-foreground">{apk ? formatAssetSize(apk.size) : "APK asset unavailable"}</p></div>
+            </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              {apk && <a href={apk.downloadUrl} class="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-85">Download Android APK</a>}
+              <a href={android.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-muted">Release notes and assets</a>
+            </div>
+            {android.prerelease && <p class="mt-5 text-sm leading-6 text-muted-foreground">This build is published as a prerelease. Treat it as a preview build, not a stable Play Store release. Back up important local data before installing or updating.</p>}
+          </>
+        ) : (
+          <p class="mt-5 text-sm leading-7 text-muted-foreground">No published Android release is currently available. Check the <a class="font-semibold text-primary hover:underline" href="https://github.com/imrabo/app/releases">official Android release history</a>.</p>
+        )}
+      </article>
+
+      <aside class="rounded-2xl border border-border bg-muted/30 p-7">
+        <h2 class="text-xl font-semibold text-foreground">Platform availability</h2>
+        <div class="mt-6 space-y-5">
+          <div><p class="font-semibold text-foreground">Android</p><p class="mt-1 text-sm leading-6 text-muted-foreground">APK distribution through GitHub Releases.</p></div>
+          <div class="border-t border-border pt-5"><p class="font-semibold text-foreground">Google Play</p><p class="mt-1 text-sm leading-6 text-muted-foreground">A Play Store listing is not linked as a release source here.</p></div>
+          <div class="border-t border-border pt-5"><p class="font-semibold text-foreground">iOS</p><p class="mt-1 text-sm leading-6 text-muted-foreground">No public iOS release link is currently listed.</p></div>
+        </div>
+        <a href="https://github.com/imrabo/app/releases" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex text-sm font-semibold text-primary hover:underline">Browse all mobile releases <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-14 md:px-10 lg:px-12">
+      <div class="rounded-2xl border border-border bg-card p-7 md:p-9">
+        <h2 class="text-2xl font-bold text-foreground">Install the Android APK</h2>
+        <ol class="mt-6 list-decimal space-y-3 pl-5 text-sm leading-7 text-muted-foreground">
+          <li>Download the APK from the latest release above.</li>
+          <li>Open the downloaded APK on your Android device. Android may ask you to allow your browser or file manager to install apps from that source.</li>
+          <li>Review the Android permission prompt and continue only if you trust the source and understand the permissions requested.</li>
+          <li>Launch ImRabo after installation. When updating, use a compatible package signed by the same publisher; otherwise Android may reject the update.</li>
+        </ol>
+        <p class="mt-5 text-sm leading-7 text-muted-foreground">For security, download only from the official ImRabo GitHub release linked above. Availability, compatibility and installation prompts may vary by Android version and device manufacturer.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-16 md:px-10 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-7">
+        <a href="/download/" class="text-sm font-semibold text-primary hover:underline"><span aria-hidden="true">←</span> All downloads</a>
+        <a href="/apps/#mobile" class="text-sm font-semibold text-primary hover:underline">Explore ImRabo mobile <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+</WebsiteLayout>
