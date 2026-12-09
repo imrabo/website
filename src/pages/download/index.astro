@@ -31,7 +31,7 @@ const hasWindows = Boolean(findAsset(desktop, ".exe"));
               <p class="mt-1 text-xs text-muted-foreground">Published {formatReleaseDate(android.publishedAt)} · {formatAssetSize(androidApk.size)} · Preview</p>
             </div>
             <a href={androidApk.downloadUrl} class="mt-6 inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-85">Download Android APK</a>
-            <a href={android.url} target="_blank" rel="noopener noreferrer" class="mt-4 text-center text-sm font-semibold text-primary hover:underline">Release notes and assets <span aria-hidden="true">→</span></a>
+            <a href="/download/mobile/" class="mt-4 text-center text-sm font-semibold text-primary hover:underline">Mobile release details <span aria-hidden="true">→</span></a>\n            <a href={android.url} target="_blank" rel="noopener noreferrer" class="mt-2 text-center text-sm font-semibold text-primary hover:underline">GitHub release notes and assets <span aria-hidden="true">→</span></a>
           </>
         ) : (
           <p class="mt-7 rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">No Android APK release is currently available. Check the <a class="font-semibold text-primary hover:underline" href="https://github.com/imrabo/app/releases">Android release history</a>.</p>
