@@ -45,7 +45,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
   --font-heading: "Inter Variable", Inter, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;\n  --container-7xl: var(--imrabo-content-width);\n  --container-6xl: 960px;\n  --container-5xl: 800px;\n  --container-3xl: 760px;
 }
 
 /* Editorial neutral palette. The dark mode remains a first-class theme. */
@@ -258,7 +258,7 @@
 }
 .feature-panel > p { color: var(--muted-foreground); }
 .feature-panel > a { color: var(--primary); }
-.feature-panel > span { color: var(--primary); }
+.feature-panel > span { color: var(--primary); }\n.feature-panel .text-white { color: var(--foreground) !important; }\n.feature-panel .text-sky-300, .feature-panel .text-violet-300 { color: var(--primary) !important; }\n.feature-panel .workspace-visual .text-white { color: #f5f5f5 !important; }
 .feature-panel .workspace-visual {
   color: #f5f5f5;
   background: #171717;
