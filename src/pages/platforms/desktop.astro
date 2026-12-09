@@ -2,45 +2,16 @@
 import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
 import { siteUrl } from "../../lib/urls";
 ---
-
-<WebsiteLayout
-  title="Desktop Platform"
-  description="Download the official ImRabo desktop application for Windows."
-  path="platforms/desktop/"
->
+<WebsiteLayout title="ImRabo Desktop — Windows and Linux" description="ImRabo Desktop v0.1.19 is published for Windows x64 and Linux x86_64." path="platforms/desktop/">
   <div class="space-y-14">
-    <section class="border-b border-border bg-muted/30">
-      <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
-        <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">
-          PLATFORM / DESKTOP
-        </p>
-        <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">
-          ImRabo on desktop<span class="text-primary">.</span>
-        </h1>
-        <p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
-          The Windows desktop application is available as an official signed-release
-          installer published through the ImRabo Desktop GitHub Releases page.
-        </p>
-        <a
-          href={siteUrl("download/desktop/")}
-          class="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-85"
-        >
-          Download ImRabo Desktop <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
+    <section class="border-b border-border bg-muted/30"><div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12"><p class="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">PLATFORM / DESKTOP</p><h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">ImRabo on desktop<span class="text-primary">.</span></h1><p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">The official v0.1.19 release publishes a Windows x64 installer and Linux x86_64 packages.</p><a href={siteUrl("download/desktop/")} class="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background">View desktop downloads →</a></div></section>
     <section class="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-3 md:px-10 lg:px-12">
       {[
-        ["Windows", "Available", "Official Windows installer (.exe)."],
-        ["macOS", "Not available", "A public macOS installer has not been published."],
-        ["Linux", "Not available", "A public Linux installer has not been published."],
-      ].map(([name, status, description]) => (
-        <article class="rounded-xl border border-border bg-card p-6">
-          <h2 class="text-lg font-semibold text-foreground">{name}</h2>
-          <p class="mt-2 text-sm font-medium text-primary">{status}</p>
-          <p class="mt-3 text-sm leading-6 text-muted-foreground">{description}</p>
-        </article>
-      ))}
+        ["Windows","Published · x64","NSIS installer (.exe). Verify the download with the SHA256SUMS.txt file in the release."],
+        ["Linux","Published · x86_64","AppImage, DEB and RPM packages are available. Distribution compatibility is not guaranteed across all Linux systems."],
+        ["macOS","No public package listed","A macOS installer is not present in the reviewed public desktop release."],
+      ].map(([name,status,description])=><article class="rounded-xl border border-border bg-card p-6"><h2 class="text-lg font-semibold text-foreground">{name}</h2><p class="mt-2 text-sm font-medium text-primary">{status}</p><p class="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></article>)}
     </section>
+    <section class="mx-auto max-w-7xl px-6 md:px-10 lg:px-12"><p class="text-sm leading-7 text-muted-foreground">Release version and package availability can change. Check the official release before installing. Published packages are evidence of release availability, not a certification that every target distribution has been tested.</p><a href="https://github.com/imrabo/desktop/releases/tag/v0.1.19" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex text-sm font-semibold text-primary hover:underline">Open v0.1.19 release ↗</a></section>
   </div>
 </WebsiteLayout>
