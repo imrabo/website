@@ -11,12 +11,14 @@ export const platforms = [
     status: "Android preview",
     description: "An Android preview APK is published through the official ImRabo application releases. Treat it as a preview, not a stable store release.",
     href: "/download/",
+    external: false,
   },
   {
     name: "Desktop",
     status: "Windows and Linux packages published",
     description: "The desktop repository publishes Windows x64 and Linux x86_64 packages. Linux distribution compatibility varies by package and target system.",
     href: "/download/desktop/",
+    external: false,
   },
   {
     name: "CLI",
