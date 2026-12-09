@@ -14,7 +14,7 @@ export const navigation = [
       { label: "GitHub", href: "https://github.com/imrabo", external: true },
     ],
   },
-  { label: "Enterprise", href: "/pricing/#enterprise", external: false },
+  { label: "Enterprise", href: "/enterprise/", external: false },
   {
     label: "Explore",
     items: [
