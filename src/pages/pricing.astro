@@ -12,7 +12,7 @@ import { pricingPlans, commercialPolicies, illustrativeRevenueTargets } from "..
         <p data-currency-note class="pricing-note mt-3 text-center text-[11px] text-muted-foreground">Monthly pricing · India</p>
         <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-pricing-cards>
           {pricingPlans.map((plan) => (
-            <article data-plan-card data-plan-key={plan.key} class:list={["pricing-plan-card relative flex flex-col p-6 md:p-7", plan.key === "solo" ? "ring-1 ring-[#7898b8]/60" : ""]}>
+            <article id={plan.key === "enterprise" ? "enterprise" : undefined} data-plan-card data-plan-key={plan.key} class:list={["pricing-plan-card relative flex flex-col p-6 md:p-7", plan.key === "solo" ? "ring-1 ring-[#7898b8]/60" : ""]}>
               {plan.key === "solo" && <span class="absolute -top-3 left-6 rounded-full bg-[#527da8] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Recommended</span>}
               <p class="text-xs font-medium text-[#8da6bf]">{plan.eyebrow}</p><h2 class="mt-3 text-xl font-semibold text-white">{plan.name}</h2>
               <div class="mt-5 flex min-h-12 items-baseline gap-2"><span class="text-3xl font-semibold tracking-tight text-white" data-plan-price data-inr={plan.monthlyInr} data-usd={plan.monthlyUsd}>{plan.monthlyInr}</span><span class="text-xs text-[#929ba5]" data-plan-cadence>{plan.key === "free" || plan.key === "enterprise" ? "" : "/month"}</span></div>
