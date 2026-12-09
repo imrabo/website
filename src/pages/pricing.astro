@@ -1,58 +1,52 @@
 ---
 import WebsiteLayout from "../layouts/WebsiteLayout.astro";
 import { siteUrl } from "../lib/urls";
-import { pricingPlans, commercialPolicies } from "../config/pricing";
 ---
-<WebsiteLayout title="ImRabo Pricing — Free, Solo, Team and Enterprise" description="Compare ImRabo plans, BYOK and current platform scope. Confirm availability and commercial terms with the project before purchase." path="pricing/">
-  <div class="pricing-page space-y-16 pb-20">
-    <section class="pricing-hero border-b border-border px-5 pb-16 pt-16 text-foreground md:pb-20 md:pt-20">
+<WebsiteLayout title="ImRabo Pricing — Free, ₹499, ₹1,499 and Custom" description="Start with ImRabo Free, then choose the ₹499, ₹1,499 or custom enterprise plan. BYOK provider charges are separate." path="pricing/">
+  <div class="pricing-page pb-20">
+    <section class="border-b border-border px-5 pb-12 pt-16 md:pb-16 md:pt-20">
       <div class="mx-auto max-w-6xl">
-        <div class="text-center"><p class="font-mono text-[10px] font-semibold uppercase tracking-[.24em] text-[#7898b8]">IMRABO PLANS</p><h1 class="mt-4 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Simple pricing. Your AI, your way.</h1><p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">Start with local-first application features and your own API keys. Paid workspace, synchronization and collaboration entitlements are subject to verified service availability and agreement.</p><a href={siteUrl("contact/")} class="mt-6 inline-flex rounded-md border border-border bg-background px-5 py-3 text-sm font-medium text-foreground transition hover:bg-accent">Ask about plan availability</a></div>
-        <div class="mt-10 flex justify-center"><div class="pricing-switch inline-flex" role="group" aria-label="Choose pricing currency"><button type="button" data-currency-tab="inr" aria-pressed="true" class="rounded-full px-6 py-2 text-xs font-semibold text-white transition">India (INR)</button><button type="button" data-currency-tab="usd" aria-pressed="false" class="rounded-full px-6 py-2 text-xs font-semibold text-[#8f98a2] transition">International (USD)</button></div></div>
-        <p data-currency-note class="pricing-note mt-3 text-center text-[11px] text-muted-foreground">Monthly indicative pricing · India</p>
-        <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-pricing-cards>
-          {pricingPlans.map((plan) => (
-            <article id={plan.key === "enterprise" ? "enterprise" : undefined} data-plan-card data-plan-key={plan.key} class:list={["pricing-plan-card relative flex flex-col p-6 md:p-7", plan.key === "solo" ? "ring-1 ring-[#7898b8]/60" : ""]}>
-              {plan.key === "solo" && <span class="absolute -top-3 left-6 rounded-full bg-[#527da8] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Recommended</span>}
-              <p class="text-xs font-medium text-[#8da6bf]">{plan.eyebrow}</p><h2 class="mt-3 text-xl font-semibold text-white">{plan.name}</h2>
-              <div class="mt-5 flex min-h-12 items-baseline gap-2"><span class="text-3xl font-semibold tracking-tight text-white" data-plan-price data-inr={plan.monthlyInr} data-usd={plan.monthlyUsd}>{plan.monthlyInr}</span><span class="text-xs text-[#929ba5]">{plan.key === "free" || plan.key === "enterprise" ? "" : "/month"}</span></div>
-              <p class="mt-1 min-h-5 text-xs text-[#929ba5]">{plan.cadence}</p><p class="mt-4 min-h-[52px] text-sm leading-6 text-[#a0a7af]">{plan.audience}</p>
-              <a href={siteUrl("contact/")} class="mt-5 inline-flex w-full justify-center rounded-full bg-white px-4 py-3 text-sm font-medium text-[#111315] transition hover:bg-[#dce7f1]">{plan.key === "free" ? "Get started" : "Enquire about this plan"}</a>
-              <p class="mt-7 text-xs font-semibold text-white">Proposed plan scope:</p><ul class="mt-3 flex-1 space-y-2.5 text-sm leading-6 text-[#929ba5]">{plan.features.map((feature) => <li class="flex gap-2.5"><span class="text-[#7898b8]">•</span><span>{feature}</span></li>)}</ul>
-              <p class="mt-6 border-t border-white/10 pt-4 text-xs leading-5 text-[#858e98]">{plan.note}</p>
-            </article>
-          ))}
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[.24em] text-[#7898b8]">IMRABO PLANS</p>
+          <h1 class="mt-4 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Start free. Scale when you need to.</h1>
+          <p class="mt-4 text-sm leading-7 text-muted-foreground md:text-base">Use ImRabo with your own model-provider API keys. Move to a paid plan when you need additional workspace capabilities or an organization-level arrangement.</p>
         </div>
-        <div class="pricing-byok mt-5 p-5 text-sm leading-6 md:px-7"><strong class="text-white">Bring your own API key.</strong> Provider inference charges are separate from any ImRabo subscription. Use each provider's terms and pricing for actual model usage costs.</div>
-        <p class="mt-4 text-center text-[11px] leading-5 text-[#737d87]">Displayed amounts are proposed launch pricing from the website configuration, not confirmation that checkout, renewals or every listed entitlement are currently enabled. Taxes and payment charges may apply.</p>
+        <article class="mx-auto mt-10 max-w-4xl rounded-2xl border border-border bg-card p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-[#7898b8]">START HERE · FREE FOREVER</p>
+            <div class="mt-2 flex flex-wrap items-baseline gap-3"><h2 class="text-2xl font-semibold text-foreground">ImRabo Free</h2><span class="text-2xl font-semibold text-foreground">₹0</span></div>
+            <p class="mt-3 text-sm leading-6 text-muted-foreground">Explore the local-first application with your own API keys. No ImRabo subscription required to get started.</p>
+            <ul class="mt-4 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+              <li>• Local AI provider configurations</li><li>• Bring Your Own API Key (BYOK)</li><li>• Local chat and agent execution</li><li>• Local data storage</li><li>• Basic MCP connectors and agent creation</li><li>• Community support</li>
+            </ul>
+          </div>
+          <a href={siteUrl("docs/")} class="mt-6 inline-flex shrink-0 justify-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-accent md:mt-0">Get started free</a>
+        </article>
+        <div class="mt-14 text-center"><p class="font-mono text-[10px] font-semibold uppercase tracking-[.2em] text-[#7898b8]">PAID PLANS</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-foreground">Choose the capacity you need.</h2><p class="mt-3 text-sm text-muted-foreground">Three straightforward options. Monthly indicative pricing for India.</p></div>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <article class="pricing-plan-card flex flex-col p-6 md:p-7">
+            <p class="text-xs font-medium text-[#8da6bf]">INDIVIDUAL</p><h3 class="mt-3 text-xl font-semibold text-white">Solo</h3><div class="mt-5 flex items-baseline gap-2"><span class="text-4xl font-semibold tracking-tight text-white">₹499</span><span class="text-xs text-[#929ba5]">/month</span></div>
+            <p class="mt-4 min-h-12 text-sm leading-6 text-[#a0a7af]">For individual professionals and developers who want a broader personal workspace.</p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm leading-6 text-[#a0a7af]"><li>• Everything in Free</li><li>• Cloud synchronization</li><li>• Expanded agent configurations and custom sub-agents</li><li>• Connector marketplace access</li><li>• Agent import and export</li><li>• Advanced activity logs</li><li>• Cross-device personal workspace</li><li>• Priority support</li></ul>
+            <a href={siteUrl("contact/")} class="mt-8 inline-flex w-full justify-center rounded-full bg-white px-4 py-3 text-sm font-medium text-[#111315] transition hover:bg-[#dce7f1]">Enquire about Solo</a>
+          </article>
+          <article class="pricing-plan-card relative flex flex-col p-6 ring-1 ring-[#7898b8]/60 md:p-7">
+            <span class="absolute -top-3 left-6 rounded-full bg-[#527da8] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">For teams</span><p class="text-xs font-medium text-[#8da6bf]">COLLABORATION</p><h3 class="mt-3 text-xl font-semibold text-white">Team</h3><div class="mt-5 flex items-baseline gap-2"><span class="text-4xl font-semibold tracking-tight text-white">₹1,499</span><span class="text-xs text-[#929ba5]">/month</span></div>
+            <p class="mt-4 min-h-12 text-sm leading-6 text-[#a0a7af]">For small teams coordinating AI workflows and shared configurations.</p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm leading-6 text-[#a0a7af]"><li>• Everything in Solo</li><li>• Up to 5 members</li><li>• Shared workspace and agents</li><li>• Shared MCP configurations</li><li>• Team-level permissions and roles</li><li>• Team activity and audit logs</li><li>• Shared agent templates</li><li>• Centralized configuration management</li></ul>
+            <a href={siteUrl("contact/")} class="mt-8 inline-flex w-full justify-center rounded-full bg-white px-4 py-3 text-sm font-medium text-[#111315] transition hover:bg-[#dce7f1]">Enquire about Team</a>
+          </article>
+          <article id="custom" class="pricing-plan-card flex flex-col p-6 md:p-7">
+            <p class="text-xs font-medium text-[#8da6bf]">ORGANIZATIONS</p><h3 class="mt-3 text-xl font-semibold text-white">Custom</h3><div class="mt-5 flex min-h-12 items-baseline gap-2"><span class="text-4xl font-semibold tracking-tight text-white">Let’s talk</span></div>
+            <p class="mt-4 min-h-12 text-sm leading-6 text-[#a0a7af]">For enterprise requirements, larger deployments and tailored commercial agreements.</p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm leading-6 text-[#a0a7af]"><li>• Scope based on organization requirements</li><li>• Custom seat and licensing arrangements</li><li>• Deployment and hosting discussion</li><li>• Identity, access and policy requirements</li><li>• Integration planning</li><li>• Audit and governance requirements</li><li>• Support and service terms by agreement</li></ul>
+            <a href={siteUrl("enterprise/")} class="mt-8 inline-flex w-full justify-center rounded-full bg-white px-4 py-3 text-sm font-medium text-[#111315] transition hover:bg-[#dce7f1]">Explore enterprise</a>
+          </article>
+        </div>
+        <div class="pricing-byok mt-7 p-5 text-sm leading-6 md:px-7"><strong class="text-white">Bring your own API key.</strong> Model-provider inference charges are separate from any ImRabo subscription and are billed by the provider under its own pricing and terms.</div>
+        <p class="mt-4 text-center text-[11px] leading-5 text-muted-foreground">Prices shown in INR are indicative monthly prices. Taxes and payment charges may apply. Paid-plan checkout, entitlements and availability must be confirmed with ImRabo before purchase. Listed cloud, synchronization and collaboration features are subject to service availability and agreement.</p>
       </div>
     </section>
-    <section class="mx-auto max-w-6xl px-6 md:px-10"><div class="max-w-3xl"><p class="eyebrow">REGIONAL PRICE DISPLAY</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-foreground">Configured monthly prices</h2><p class="mt-3 text-sm leading-7 text-muted-foreground">These are the amounts currently present in the website configuration. Confirm currency, tax treatment, billing interval and purchase availability with ImRabo before relying on them.</p></div>
-      <div class="mt-7 overflow-x-auto rounded-2xl border border-border bg-card"><table class="w-full min-w-[520px] border-collapse text-left text-sm"><thead><tr class="border-b border-border bg-muted/60"><th class="px-5 py-4 font-semibold text-foreground">Plan</th><th class="px-5 py-4 font-semibold text-foreground">India / month</th><th class="px-5 py-4 font-semibold text-foreground">International / month</th></tr></thead><tbody>
-        <tr class="border-b border-border"><th class="px-5 py-4 font-medium text-foreground">Free</th><td class="px-5 py-4 text-muted-foreground">₹0</td><td class="px-5 py-4 text-muted-foreground">$0</td></tr>
-        <tr class="border-b border-border"><th class="px-5 py-4 font-medium text-foreground">Solo</th><td class="px-5 py-4 text-muted-foreground">₹499</td><td class="px-5 py-4 text-muted-foreground">$6</td></tr>
-        <tr class="border-b border-border"><th class="px-5 py-4 font-medium text-foreground">Team</th><td class="px-5 py-4 text-muted-foreground">₹1,499</td><td class="px-5 py-4 text-muted-foreground">$19</td></tr>
-        <tr><th class="px-5 py-4 font-medium text-foreground">Enterprise</th><td class="px-5 py-4 text-muted-foreground">Custom</td><td class="px-5 py-4 text-muted-foreground">Custom</td></tr>
-      </tbody></table></div>
-    </section>
-    <section class="mx-auto max-w-6xl px-6 md:px-10"><div class="max-w-3xl"><p class="eyebrow">COMMERCIAL POLICY CONFIGURATION</p><h2 class="mt-3 text-3xl font-semibold tracking-tight text-foreground">Items currently described by the website</h2><p class="mt-3 text-sm leading-7 text-muted-foreground">The table records the current website's commercial policy labels. These are not independent proof that an entitlement or billing workflow is deployed.</p></div>
-      <div class="mt-7 overflow-x-auto rounded-2xl border border-border bg-card"><table class="w-full min-w-[520px] border-collapse text-left text-sm"><thead><tr class="border-b border-border bg-muted/60"><th class="px-5 py-4 font-semibold text-foreground">Item</th><th class="px-5 py-4 font-semibold text-foreground">Configured description</th></tr></thead><tbody>{commercialPolicies.map(([item, decision]) => <tr class="border-b border-border last:border-0"><th class="px-5 py-4 font-medium text-foreground">{item}</th><td class="px-5 py-4 leading-6 text-muted-foreground">{decision}</td></tr>)}</tbody></table></div>
-    </section>
-    <section class="mx-auto max-w-6xl px-6 md:px-10"><div class="rounded-xl border border-border bg-muted/30 p-7 md:p-10"><p class="eyebrow">BILLING AND ENTITLEMENT STATUS</p><h2 class="mt-3 text-2xl font-semibold text-foreground">Confirm commercial availability before purchase.</h2><p class="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">The public application repository documents local-first data stores and notes that the backend does not yet expose all customer APIs for providers, model profiles, MCP servers, memory documents or connector CRUD. This website cannot therefore promise that every listed cloud, synchronization or collaboration benefit is available in every client. Ask the project team to confirm the specific entitlement, billing route and supported client for your use case.</p><a href={siteUrl("contact/")} class="mt-6 inline-flex text-sm font-semibold text-primary hover:underline">Contact ImRabo about plans →</a></div></section>
-    <section class="mx-auto max-w-6xl px-6 md:px-10"><div class="pricing-cta rounded-xl px-7 py-12 md:px-12 md:py-16"><p class="eyebrow">START WITH BYOK</p><div class="mt-5 grid gap-8 md:grid-cols-[1fr_auto] md:items-end"><div><h2 class="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Explore the application first.</h2><p class="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">Read the setup guidance and choose a currently published platform release. Verify the features you need before adopting a paid plan.</p></div><a href={siteUrl("docs/")} class="inline-flex w-fit rounded-md bg-foreground px-6 py-3.5 text-sm font-semibold text-background hover:opacity-85">Read documentation</a></div></div></section>
+    <section class="mx-auto max-w-6xl px-6 pt-16 md:px-10"><div class="rounded-xl border border-border bg-muted/30 p-7 md:p-10"><p class="eyebrow">BEFORE YOU CHOOSE</p><h2 class="mt-3 text-2xl font-semibold text-foreground">Understand what is included.</h2><p class="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">ImRabo supports a local-first, BYOK workflow. Provider usage is billed separately. Paid workspace, synchronization, collaboration, hosting and support capabilities depend on the relevant service being available and on the agreed plan. Confirm the exact entitlement and deployment scope before purchase.</p><div class="mt-6 flex flex-wrap gap-4"><a href={siteUrl("docs/")} class="text-sm font-semibold text-primary hover:underline">Read documentation →</a><a href={siteUrl("enterprise/")} class="text-sm font-semibold text-primary hover:underline">Enterprise use cases →</a><a href={siteUrl("contact/")} class="text-sm font-semibold text-primary hover:underline">Contact ImRabo →</a></div></div></section>
   </div>
-  <script>
-    const pricingRoot = document.querySelector("[data-pricing-cards]")?.parentElement;
-    if (pricingRoot) {
-      const currencyTabs = Array.from(pricingRoot.querySelectorAll<HTMLButtonElement>("[data-currency-tab]"));
-      const updateCurrency = (currency: string) => {
-        currencyTabs.forEach((tab) => { const active = tab.dataset.currencyTab === currency; tab.setAttribute("aria-pressed", String(active)); tab.classList.toggle("text-white", active); tab.classList.toggle("text-[#8f98a2]", !active); });
-        pricingRoot.querySelectorAll<HTMLElement>("[data-plan-price]").forEach((price) => { price.textContent = price.getAttribute("data-" + currency) ?? "Contact sales"; });
-        const note = pricingRoot.querySelector<HTMLElement>("[data-currency-note]");
-        if (note) note.textContent = currency === "inr" ? "Monthly indicative pricing · India" : "Monthly indicative pricing · International";
-      };
-      currencyTabs.forEach((tab) => tab.addEventListener("click", () => updateCurrency(tab.dataset.currencyTab ?? "inr")));
-      updateCurrency("inr");
-    }
-  </script>
 </WebsiteLayout>
