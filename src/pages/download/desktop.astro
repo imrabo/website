@@ -2,80 +2,41 @@
 import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
 import { siteUrl } from "../../lib/urls";
 ---
-
-<WebsiteLayout
-  title="Download ImRabo Desktop"
-  description="Download the latest ImRabo Desktop Windows EXE installer and verify its checksum."
-  path="download/desktop/"
->
+<WebsiteLayout title="Download ImRabo Desktop for Windows and Linux" description="Download ImRabo Desktop v0.1.19 for Windows x64 and Linux x86_64 using official GitHub release artifacts." path="download/desktop/">
   <div class="space-y-14">
-    <section class="border-b border-border bg-muted/30">
-      <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
-        <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">IMRABO DESKTOP</p>
-        <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">
-          Download for Windows<span class="text-primary">.</span>
-        </h1>
-        <p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
-          Get the latest stable ImRabo Desktop installer. Releases are built and published
-          from the official ImRabo Desktop repository.
-        </p>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-4xl px-6 md:px-10">
-      <article class="rounded-2xl border border-border bg-card p-7 md:p-10">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs font-semibold uppercase tracking-widest text-primary">LATEST STABLE RELEASE</p>
-          <span class="rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">Windows x64</span>
+    <section class="border-b border-border bg-muted/30"><div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
+      <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">IMRABO DESKTOP · v0.1.19</p>
+      <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">Download for Windows and Linux<span class="text-primary">.</span></h1>
+      <p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">Choose a published package for your system. All downloads below point to the official ImRabo Desktop GitHub release.</p>
+    </div></section>
+    <section class="mx-auto max-w-5xl space-y-6 px-6 md:px-10">
+      <article class="rounded-2xl border border-border bg-card p-7 md:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-3"><p class="text-xs font-semibold uppercase tracking-widest text-primary">WINDOWS</p><span class="rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">x64 · Stable</span></div>
+        <h2 class="mt-4 text-2xl font-bold text-foreground">Windows installer (.exe)</h2>
+        <p class="mt-2 text-sm leading-7 text-muted-foreground">NSIS installer · 18.3 MB · SHA-256 verified against the release asset metadata.</p>
+        <a href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo_0.1.19_x64-setup.exe" class="mt-6 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-85">Download Windows x64 (.exe)</a>
+      </article>
+      <article class="rounded-2xl border border-border bg-card p-7 md:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-3"><p class="text-xs font-semibold uppercase tracking-widest text-primary">LINUX</p><span class="rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">x86_64 · Stable</span></div>
+        <h2 class="mt-4 text-2xl font-bold text-foreground">Linux packages</h2>
+        <p class="mt-2 text-sm leading-7 text-muted-foreground">Choose the package format supported by your distribution. The current public release provides AppImage, Debian/Ubuntu DEB and Fedora/RHEL-family RPM builds for x86_64.</p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-border bg-muted/30 p-4"><h3 class="font-semibold text-foreground">AppImage</h3><p class="mt-1 text-xs leading-5 text-muted-foreground">Portable Linux application image · 93.0 MB</p><a class="mt-4 inline-flex text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo_0.1.19_amd64.AppImage">Download .AppImage →</a></div>
+          <div class="rounded-xl border border-border bg-muted/30 p-4"><h3 class="font-semibold text-foreground">DEB</h3><p class="mt-1 text-xs leading-5 text-muted-foreground">Debian and Ubuntu package · 18.3 MB</p><a class="mt-4 inline-flex text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo_0.1.19_amd64.deb">Download .deb →</a></div>
+          <div class="rounded-xl border border-border bg-muted/30 p-4"><h3 class="font-semibold text-foreground">RPM</h3><p class="mt-1 text-xs leading-5 text-muted-foreground">Fedora and RHEL-family package · 18.3 MB</p><a class="mt-4 inline-flex text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases/download/v0.1.19/ImRabo-0.1.19-1.x86_64.rpm">Download .rpm →</a></div>
         </div>
-        <h2 class="mt-5 text-3xl font-bold text-foreground">ImRabo Desktop v0.1.8</h2>
-        <p class="mt-3 text-sm leading-7 text-muted-foreground">
-          Windows installer · NSIS EXE · 18.2 MB · Published November 30, 2026
-        </p>
-        <a
-          href="https://github.com/imrabo/desktop/releases/download/v0.1.8/ImRabo_0.1.8_x64-setup.exe"
-          class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background transition hover:opacity-85 sm:w-auto"
-        >
-          Download Windows installer (.exe)
-        </a>
-        <div class="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">SHA-256</p>
-            <p class="mt-2 break-all font-mono text-xs leading-6 text-foreground">
-              ea2f948bb3db5ec39ee2d7a54a4676c5d11155217b8d735259ba4f3e50d14b64
-            </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <a href="https://github.com/imrabo/desktop/releases/download/v0.1.8/SHA256SUMS.txt" class="text-sm font-semibold text-primary hover:underline">
-              Download checksum file →
-            </a>
-            <a href="https://github.com/imrabo/desktop/releases/tag/v0.1.8" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary hover:underline">
-              Read v0.1.8 release notes →
-            </a>
-            <a href="https://github.com/imrabo/desktop/releases" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary hover:underline">
-              All desktop releases →
-            </a>
-          </div>
-        </div>
+        <div class="mt-6 border-t border-border pt-5"><p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Linux checksums</p><a class="mt-2 inline-flex text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases/download/v0.1.19/SHA256SUMS-linux.txt">Download SHA256SUMS-linux.txt →</a></div>
       </article>
     </section>
-
-    <section class="mx-auto max-w-4xl px-6 md:px-10">
-      <div class="rounded-2xl border border-border bg-muted/30 p-6 md:p-8">
-        <h2 class="text-lg font-semibold text-foreground">Installation</h2>
-        <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-muted-foreground">
-          <li>Download the Windows installer using the button above.</li>
-          <li>Open the downloaded <code class="rounded bg-background px-1.5 py-0.5">.exe</code> file and follow the installation prompts.</li>
-          <li>Before running an installer, verify its SHA-256 checksum against the published release checksum.</li>
-        </ol>
-        <p class="mt-5 text-sm leading-7 text-muted-foreground">
-          macOS and Linux installers are not currently published. Do not download installers
-          from unofficial mirrors.
-        </p>
-      </div>
-      <a href={siteUrl("download/")} class="mt-7 inline-flex text-sm font-semibold text-primary hover:underline">
-        ← Back to all ImRabo downloads
-      </a>
-    </section>
+    <section class="mx-auto max-w-5xl px-6 md:px-10"><div class="rounded-2xl border border-border bg-muted/30 p-6 md:p-8">
+      <h2 class="text-lg font-semibold text-foreground">Installation and verification</h2>
+      <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-muted-foreground">
+        <li>Select the package format intended for your Linux distribution, or the Windows installer for Windows.</li>
+        <li>Verify downloaded files against the checksum files published in the GitHub release before installing.</li>
+        <li>For AppImage, grant execute permission before launching. DEB and RPM packages should be installed using your distribution's package manager.</li>
+      </ol>
+      <p class="mt-5 text-sm leading-7 text-muted-foreground">Linux packages are published for x86_64 only in this release. Distribution-specific compatibility and runtime dependencies can vary; check the release notes and test on your target distribution. No macOS package is listed in this release.</p>
+      <div class="mt-6 flex flex-wrap gap-4"><a class="text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases/download/v0.1.19/SHA256SUMS.txt">Windows checksum file →</a><a class="text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases/tag/v0.1.19" target="_blank" rel="noopener noreferrer">v0.1.19 release notes →</a><a class="text-sm font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases" target="_blank" rel="noopener noreferrer">All desktop releases →</a></div>
+    </div><a href={siteUrl("download/")} class="mt-7 inline-flex text-sm font-semibold text-primary hover:underline">← Back to all ImRabo downloads</a></section>
   </div>
 </WebsiteLayout>
