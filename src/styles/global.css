@@ -180,6 +180,13 @@
 }
 .site-footer-hero a { color: inherit; }
 .site-footer-hero a:hover { color: var(--primary); }
+/* CTA colors must outrank the broad footer anchor rule and remain readable in both themes. */
+.site-footer-hero a.footer-cta-primary,
+.site-footer-hero a.footer-cta-primary:hover { color: var(--background); }
+.site-footer-hero a.footer-cta-secondary,
+.site-footer-hero a.footer-cta-secondary:hover { color: var(--foreground); }
+.site-footer-hero a.footer-cta-primary:focus-visible,
+.site-footer-hero a.footer-cta-secondary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .site-footer-hero .site-footer-wordmark {
   color: color-mix(in srgb, var(--foreground) 7%, transparent);
   font-size: clamp(4rem, 17vw, 14rem);
