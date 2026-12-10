@@ -1,0 +1,43 @@
+---
+import { locales, localeNames } from "../../lib/i18n";
+---
+<div class="relative inline-flex items-center gap-2">
+  <label for="imrabo-language-{Astro.url.pathname.replace(/[^a-z0-9]/gi, '-')}" class="sr-only" data-i18n="nav.language">Language</label>
+  <select id="imrabo-language-{Astro.url.pathname.replace(/[^a-z0-9]/gi, '-')}" name="language" data-language-selector aria-label="Language" class="h-9 max-w-[145px] cursor-pointer rounded-md border border-border bg-background px-2 text-xs font-medium text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+    {locales.map((locale) => <option value={locale}>{localeNames[locale]}</option>)}
+  </select>
+</div>
+<script>
+  import { locales, defaultLocale, storageKey } from "../../lib/i18n";
+  const selectors = Array.from(document.querySelectorAll<HTMLSelectElement>("[data-language-selector]"));
+  const supported = new Set<string>(locales);
+  const normalize = (value: string | null): string => {
+    if (!value) return defaultLocale;
+    if (supported.has(value)) return value;
+    const normalized = value.toLowerCase();
+    if (normalized.startsWith("zh")) return "zh-CN";
+    const base = normalized.split("-")[0];
+    return supported.has(base) ? base : defaultLocale;
+  };
+  const readInitial = () => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) return normalize(saved);
+      const detected = navigator.languages?.map(normalize).find((locale) => locale !== defaultLocale);
+      return detected ?? defaultLocale;
+    } catch {
+      return defaultLocale;
+    }
+  };
+  const setSelected = (locale: string) => selectors.forEach((select) => { select.value = locale; });
+  const initial = readInitial();
+  setSelected(initial);
+  document.documentElement.lang = initial;
+  selectors.forEach((selector) => selector.addEventListener("change", () => {
+    const locale = normalize(selector.value);
+    document.documentElement.lang = locale;
+    setSelected(locale);
+    try { localStorage.setItem(storageKey, locale); } catch { /* Storage may be disabled. */ }
+    window.dispatchEvent(new CustomEvent("imrabo:localechange", { detail: { locale } }));
+  }));
+</script>
