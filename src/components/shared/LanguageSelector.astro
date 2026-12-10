@@ -1,0 +1,38 @@
+---
+import { locales, localeNames } from "../../lib/i18n";
+---
+<div class="relative inline-flex items-center gap-2">
+  <label for="imrabo-language" class="sr-only" data-i18n="nav.language">Language</label>
+  <select id="imrabo-language" name="language" aria-label="Language" class="h-9 max-w-[145px] cursor-pointer rounded-md border border-border bg-background px-2 text-xs font-medium text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+    {locales.map((locale) => <option value={locale}>{localeNames[locale]}</option>)}
+  </select>
+</div>
+<script>
+  import { locales, defaultLocale, storageKey } from "../../lib/i18n";
+  const selector = document.querySelector<HTMLSelectElement>("#imrabo-language");
+  const supported = new Set<string>(locales);
+  const normalize = (value: string | null): string => {
+    if (!value) return defaultLocale;
+    const normalized = value.toLowerCase();
+    if (supported.has(value)) return value;
+    if (normalized.startsWith("zh")) return "zh-CN";
+    const base = normalized.split("-")[0];
+    return supported.has(base) ? base : defaultLocale;
+  };
+  try {
+    const saved = localStorage.getItem(storageKey);
+    const detected = navigator.languages?.map((language) => normalize(language)).find((locale) => locale !== defaultLocale);
+    const initial = saved ? normalize(saved) : (detected ?? defaultLocale);
+    if (selector) selector.value = initial;
+    document.documentElement.lang = initial;
+  } catch {
+    if (selector) selector.value = defaultLocale;
+    document.documentElement.lang = defaultLocale;
+  }
+  selector?.addEventListener("change", () => {
+    const locale = normalize(selector.value);
+    document.documentElement.lang = locale;
+    try { localStorage.setItem(storageKey, locale); } catch { /* Storage may be disabled. */ }
+    window.dispatchEvent(new CustomEvent("imrabo:localechange", { detail: { locale } }));
+  });
+</script>
