@@ -30,5 +30,4 @@ export const navigation = [
   },
   { label: "Pricing", href: "/pricing/", external: false },
   { label: "Blog", href: "/blog/", external: false },
-  { label: "Blog", href: "/blog/", external: false },
 ];
