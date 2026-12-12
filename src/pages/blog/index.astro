@@ -1,0 +1,71 @@
+---
+import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
+
+const articles = [
+  { slug: "ai-agents-that-do-real-work", category: "AI agents", title: "AI Agents That Do Real Work: From Chatbots to Autonomous Workflows", description: "A practical guide to what AI agents can do, how they use tools, where human approval matters, and how to evaluate them.", image: "/images/blog/ai-agents.jpg", read: "8 min read", date: "2026-12-12", featured: true },
+  { slug: "ai-coding-future-of-software", category: "Engineering", title: "AI Coding and the Future of Software Development", description: "Explore AI-assisted coding, agentic IDE workflows, code review, testing, and the skills developers still need.", image: "/images/blog/ai-coding.jpg", read: "9 min read", date: "2026-12-12" },
+  { slug: "ai-automation-everyday-work", category: "Automation", title: "AI Automation for Everyday Work: Find the Right Tasks to Automate", description: "Learn how to map repetitive work, connect tools, add safeguards, and measure the value of automation.", image: "/images/blog/automation.jpg", read: "7 min read", date: "2026-12-12" },
+  { slug: "chatgpt-claude-gemini-comparison", category: "AI tools", title: "ChatGPT vs Claude vs Gemini: How to Compare AI Models", description: "A fair framework for comparing reasoning, coding, writing, multimodal features, reliability, privacy, and cost.", image: "/images/blog/model-comparison.jpg", read: "10 min read", date: "2026-12-12" },
+  { slug: "ai-security-deepfakes-privacy", category: "Security", title: "AI Security, Deepfakes and Privacy: A Practical Safety Guide", description: "Recognize synthetic media risks, protect personal information, and build safer habits around AI systems.", image: "/images/blog/ai-security.jpg", read: "8 min read", date: "2026-12-12" },
+  { slug: "multimodal-ai-explained", category: "AI research", title: "Multimodal AI Explained: When Models Can See, Hear and Speak", description: "Understand text, image, audio and video capabilities, their practical uses, and their current limitations.", image: "/images/blog/multimodal-ai.jpg", read: "7 min read", date: "2026-12-12" },
+  { slug: "ai-skills-careers", category: "Careers", title: "AI Skills for the Next Generation of Work", description: "A grounded learning roadmap covering AI literacy, verification, automation, data, and technical skills.", image: "/images/blog/ai-careers.jpg", read: "8 min read", date: "2026-12-12" },
+  { slug: "llms-rag-mcp-building-ai-apps", category: "AI engineering", title: "Building AI Applications: LLMs, RAG and MCP Explained", description: "See how models, retrieval, tools, and structured context fit together in production AI applications.", image: "/images/blog/rag-mcp.jpg", read: "11 min read", date: "2026-12-12" },
+  { slug: "ai-healthcare-opportunities-limits", category: "AI in practice", title: "AI in Healthcare: Opportunities, Evidence and Limits", description: "Explore clinical support, medical research, patient-facing tools, privacy, and why human oversight remains essential.", image: "/images/blog/healthcare.jpg", read: "8 min read", date: "2026-12-12" },
+  { slug: "agi-ethics-human-future", category: "Future of AI", title: "AGI, AI Ethics and the Future of Human Collaboration", description: "Separate present-day capabilities from AGI speculation and examine accountability, fairness, and human agency.", image: "/images/blog/agi-future.jpg", read: "9 min read", date: "2026-12-12" },
+];
+
+const categories = ["All", ...new Set(articles.map((article) => article.category))];
+---
+<WebsiteLayout title="AI Journal — Ideas, guides and experiments" description="Practical perspectives on AI agents, engineering, automation, models and the future of AI." path="/blog/">
+  <section class="border-b border-border bg-background">
+    <div class="mx-auto max-w-[1120px] px-5 pb-14 pt-14 sm:px-6 md:pb-20 md:pt-20">
+      <p class="font-mono text-xs uppercase tracking-[.18em] text-primary">IMRABO JOURNAL · AI, WITHOUT THE NOISE</p>
+      <div class="mt-5 grid gap-8 md:grid-cols-[1fr_.72fr] md:items-end">
+        <div><h1 class="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-.055em] text-foreground sm:text-5xl md:text-6xl">Ideas for a world shaped by AI.</h1>
+          <p class="mt-5 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">Clear explanations, practical experiments and thoughtful perspectives on the technology changing how we build and work.</p></div>
+        <div class="rounded-2xl border border-border bg-card p-5"><p class="text-sm font-medium text-foreground">Explore the journal</p><p class="mt-2 text-sm leading-6 text-muted-foreground">Choose a topic or search the library. Each article is designed to help you understand a concept and decide what to try next.</p><div class="mt-4 flex flex-wrap gap-2">{categories.map((category) => <button type="button" class="blog-filter rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-foreground" data-category={category}>{category}</button>)}</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto max-w-[1120px] px-5 py-12 sm:px-6 md:py-16">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-muted-foreground">THE LATEST THINKING</p><h2 class="mt-2 text-2xl font-semibold tracking-tight text-foreground">Read, question, explore.</h2></div><label class="flex w-full max-w-sm items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5"><span class="text-sm text-muted-foreground">⌕</span><input id="blog-search" type="search" placeholder="Search articles..." class="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" aria-label="Search blog articles"/></label></div>
+    <div id="blog-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => <article class:list={["blog-card group overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:shadow-lg", article.featured && "sm:col-span-2 lg:col-span-2"]} data-category={article.category} data-search={(article.title + " " + article.description + " " + article.category).toLowerCase()}>
+        <a href={`/blog/${article.slug}/`} class="block h-full"><div class:list={["overflow-hidden bg-muted", article.featured ? "aspect-[16/7]" : "aspect-[16/10]"]}><img src={article.image} alt="" loading={article.featured ? "eager" : "lazy"} class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]"/></div><div class="p-5 md:p-6"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-semibold uppercase tracking-[.12em] text-primary">{article.category}</span><span class="text-xs text-muted-foreground">{article.read}</span></div><h3 class="mt-3 text-xl font-semibold leading-snug tracking-tight text-foreground">{article.title}</h3><p class="mt-3 text-sm leading-7 text-muted-foreground">{article.description}</p><span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground">Read article <span aria-hidden="true">↗</span></span></div></a></article>)}
+    </div>
+    <p id="blog-empty" class="hidden rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">No articles match that search. Try another phrase or category.</p>
+  </section>
+  <section class="border-y border-border bg-muted/30"><div class="mx-auto max-w-[1120px] px-5 py-12 sm:px-6 md:py-16"><div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center"><div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-primary">STAY CURIOUS</p><h2 class="mt-2 text-2xl font-semibold tracking-tight text-foreground">Better questions make better technology.</h2><p class="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Explore the ImRabo ecosystem to compare models, discover tools and turn ideas into working systems.</p></div><a href="/discover/" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-background transition hover:opacity-85">Explore AI discovery ↗</a></div></div></section>
+</WebsiteLayout>
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>("#blog-search");
+  const cards = [...document.querySelectorAll<HTMLElement>(".blog-card")];
+  const filters = [...document.querySelectorAll<HTMLButtonElement>(".blog-filter")];
+  const empty = document.querySelector<HTMLElement>("#blog-empty");
+  let activeCategory = "All";
+  const applyFilters = () => {
+    const query = searchInput?.value.trim().toLowerCase() ?? "";
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchesCategory = activeCategory === "All" || card.dataset.category === activeCategory;
+      const matchesQuery = (card.dataset.search ?? "").includes(query);
+      card.classList.toggle("hidden", !(matchesCategory && matchesQuery));
+      if (matchesCategory && matchesQuery) visible += 1;
+    });
+    empty?.classList.toggle("hidden", visible > 0);
+  };
+  filters.forEach((filter) => filter.addEventListener("click", () => {
+    activeCategory = filter.dataset.category ?? "All";
+    filters.forEach((button) => {
+      const active = button === filter;
+      button.classList.toggle("bg-foreground", active);
+      button.classList.toggle("text-background", active);
+      button.classList.toggle("border-foreground", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    applyFilters();
+  }));
+  const allFilter = filters.find((filter) => filter.dataset.category === "All");
+  allFilter?.click();
+  searchInput?.addEventListener("input", applyFilters);
+</script>
