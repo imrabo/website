@@ -2,6 +2,7 @@
 import { navigation } from "../../config/navigation";
 import { siteUrl } from "../../lib/urls";
 import ThemeToggle from "../shared/ThemeToggle.astro";
+import LanguageSelector from "../shared/LanguageSelector.astro";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
@@ -35,11 +36,12 @@ const getHref = (item: { href: string; external?: boolean }) => item.external ? 
       ) : <a href={getHref(item)} aria-current={!item.external && isActive(item.href) ? "page" : undefined} class:list={["rounded-md px-3 py-2 text-[13px] font-medium transition-colors hover:bg-accent hover:text-foreground", item.label === "Enterprise" ? "text-primary font-semibold" : !item.external && isActive(item.href) ? "text-primary" : "text-muted-foreground"]}>{item.label}</a>)}
     </nav>
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-      <a href="https://workspace.imrabo.strix.website" class="hidden items-center gap-2 rounded-md border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground transition hover:bg-accent sm:inline-flex">Open workspace <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
+      <div class="hidden sm:block"><LanguageSelector /></div>
+      <a href="https://workspace.imrabo.strix.website" class="hidden items-center gap-2 rounded-md border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground transition hover:bg-accent sm:inline-flex"><span data-i18n="nav.openWorkspace">Open workspace</span> <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
       <button class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-accent sm:w-auto sm:gap-2 sm:px-3 lg:hidden" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu" data-menu-toggle>
         <Menu data-menu-icon-open aria-hidden="true" className="h-5 w-5" />
         <X data-menu-icon-close aria-hidden="true" className="hidden h-5 w-5" />
-        <span class="hidden text-sm font-medium sm:inline" data-menu-label>Menu</span>
+        <span class="hidden text-sm font-medium sm:inline" data-menu-label data-i18n="nav.menu">Menu</span>
       </button>
     </div>
   </div>
@@ -57,10 +59,14 @@ const getHref = (item: { href: string; external?: boolean }) => item.external ? 
         </div>
       </details>
     ) : <a href={getHref(item)} aria-current={!item.external && isActive(item.href) ? "page" : undefined} class:list={["rounded-lg border border-border px-4 py-3 text-sm font-semibold transition-colors hover:bg-accent", item.label === "Enterprise" ? "text-primary" : !item.external && isActive(item.href) ? "bg-primary/10 text-primary" : "text-foreground"]}>{item.label}</a>)}
-    <a href="https://workspace.imrabo.strix.website" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background">Open workspace <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
-    <div class="mt-3 flex items-center justify-between border-t border-border pt-4">
-      <span class="text-sm font-medium text-muted-foreground">Appearance</span>
-      <div class="flex items-center gap-2"><span class="text-xs text-muted-foreground">Theme</span><ThemeToggle/></div>
+    <a href="https://workspace.imrabo.strix.website" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background"><span data-i18n="nav.openWorkspace">Open workspace</span> <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
+    <div class="flex items-center justify-between border-t border-border pt-4">
+      <span class="text-sm font-medium text-muted-foreground" data-i18n="nav.language">Language</span>
+      <LanguageSelector />
+    </div>
+    <div class="mt-1 flex items-center justify-between">
+      <span class="text-sm font-medium text-muted-foreground" data-i18n="nav.appearance">Appearance</span>
+      <div class="flex items-center gap-2"><span class="text-xs text-muted-foreground" data-i18n="nav.theme">Theme</span><ThemeToggle/></div>
     </div>
   </div>
 </nav>
