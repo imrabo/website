@@ -1,98 +1,138 @@
 ---
-import WebsiteLayout from "../layouts/WebsiteLayout.astro";
-import { siteUrl } from "../lib/urls";
-import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpen, Monitor, Smartphone, Apple, Terminal } from "lucide-react";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const tallyFormId = "QoAOGl";
+const tallyUrl = "https://tally.so/r/QoAOGl";
 ---
-<WebsiteLayout title="ImRabo — One AI workspace for your tools, models and work" description="Bring AI models, agents, files, projects and connected tools into one workspace. Explore ImRabo desktop and mobile applications." path="">
-  <main class="product-editorial-page">
-    <section class="relative isolate min-h-[760px] overflow-hidden border-b border-white/10 bg-[#050505]">
-      <div class="pointer-events-none absolute inset-0 -z-10">
-        <div class="absolute left-1/2 top-[-20rem] h-[44rem] w-[60rem] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]"></div>
-        <div class="absolute bottom-[-22rem] left-[-10rem] h-[38rem] w-[38rem] rounded-full bg-cyan-500/10 blur-[140px]"></div>
-        <div class="absolute inset-0 opacity-[.12]" style="background-image:radial-gradient(#9ca3af 1px,transparent 1px);background-size:28px 28px"></div>
-      </div>
-      <div class="mx-auto max-w-7xl px-5 pb-20 pt-24 md:px-10 md:pt-28">
-        <div class="mx-auto max-w-4xl text-center">
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.22em] text-white/60"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> <span data-i18n="home.eyebrow">YOUR AI WORKSPACE</span></p>
-          <h1 class="mt-8 text-5xl font-semibold leading-[.98] tracking-[-.055em] md:text-7xl lg:text-[5.8rem]"><span data-i18n="home.title">One place for</span><br/><span class="text-white/45" data-i18n="home.titleAccent">everything you do with AI.</span></h1>
-          <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-white/55 md:text-lg"><span data-i18n="home.description">Bring your models, tools, files and agent workflows together. Keep your work in context and choose how you connect.</span></p>
-        </div>
 
-        <div class="relative mx-auto mt-16 max-w-3xl">
-          <div class="pointer-events-none absolute -inset-16 rounded-full bg-gradient-to-r from-violet-500/15 via-sky-400/10 to-orange-400/10 blur-3xl"></div>
-          <div class="relative rounded-[1.8rem] border border-white/15 bg-[#111214] p-3 shadow-[0_30px_100px_rgba(0,0,0,.6)] md:p-5">
-            <div class="flex items-center gap-2 border-b border-white/10 px-3 pb-4"><span class="h-2 w-2 rounded-full bg-red-400/80"></span><span class="h-2 w-2 rounded-full bg-yellow-400/80"></span><span class="h-2 w-2 rounded-full bg-green-400/80"></span><span class="ml-3 text-[10px] font-medium uppercase tracking-[.18em] text-white/35">IMRABO WORKSPACE</span></div>
-            <div class="px-3 pb-3 pt-7 md:px-5 md:pt-9">
-              <p class="text-sm font-medium text-white/45"><span data-i18n="home.workspacePrompt">What are we working on?</span></p>
-              <div class="mt-4 flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/50 px-4 py-4 md:px-5">
-                <span class="text-base text-white/35 md:text-lg"><span data-i18n="home.askAnything">Ask anything. Build something useful...</span></span>
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black"><ArrowUpRight size={19} strokeWidth={1.8} aria-hidden="true" /></span>
-              </div>
-              <div class="mt-5 flex flex-wrap items-center gap-2">
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><Paperclip size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.attachFiles">Attach files</span></span>
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><BrainCircuit size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.chooseModel">Choose model</span></span>
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><Bot size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.agent">Agent</span></span>
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.tools">Tools</span></span>
-              </div>
-            </div>
+<BaseLayout
+  title="IMRABO — Early Access Registration"
+  description="Register for early access to IMRABO. Tell us which platforms you use and what you want to build with an AI-powered workspace."
+>
+  <main id="main" class="early-access-shell">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="landing-header">
+      <a class="brand" href="/" aria-label="IMRABO home">
+        <img src="/imrabo-logo.png" alt="IMRABO" />
+        <span>IMRABO</span>
+      </a>
+      <a class="header-link" href="https://imrabo.wtf">Main website <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> EARLY ACCESS PROGRAM</p>
+        <h1>Make your work<br /><span>work smarter.</span></h1>
+        <p class="intro">One connected workspace for AI, agents, tools and the work you do every day. Join the early-access list and help shape what IMRABO becomes.</p>
+        <div class="proof-points">
+          <span><i aria-hidden="true">✓</i> Choose your platforms</span>
+          <span><i aria-hidden="true">✓</i> Share your workflow needs</span>
+          <span><i aria-hidden="true">✓</i> Help shape the roadmap</span>
+        </div>
+        <p class="form-note">About 3 minutes · No payment details required</p>
+      </div>
+
+      <div class="form-panel" id="register">
+        <div class="form-panel-heading">
+          <div>
+            <p class="form-kicker">IMRABO ACCESS</p>
+            <h2>Get early access</h2>
+            <p>Tell us a little about yourself and how you plan to use IMRABO.</p>
           </div>
-          <div class="pointer-events-none absolute -left-16 top-10 hidden -rotate-6 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><BrainCircuit size={14} strokeWidth={1.8} aria-hidden="true" /> Models</div>
-          <div class="pointer-events-none absolute -right-16 top-16 hidden rotate-6 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><Bot size={14} strokeWidth={1.8} aria-hidden="true" /> Agents</div>
-          <div class="pointer-events-none absolute -left-20 bottom-10 hidden rotate-3 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><FolderOpen size={14} strokeWidth={1.8} aria-hidden="true" /> Files & projects</div>
-          <div class="pointer-events-none absolute -right-20 bottom-8 hidden -rotate-3 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> Connected tools</div>
+          <span class="form-count">01 <b>/</b> 02</span>
         </div>
-        <div class="mt-10 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-white/85"><span data-i18n="home.exploreApps">Explore applications</span> <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a><a href={siteUrl("docs/")} class="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"><span data-i18n="home.readDocs">Read the docs</span></a></div>
-        <p class="mt-5 text-center text-[11px] leading-5 text-white/35">A product concept preview. The composer above is illustrative; use the published applications for available functionality.</p>
+        <div class="tally-frame">
+          <iframe
+            data-tally-embed
+            loading="lazy"
+            title="IMRABO Early Access Registration"
+            width="100%"
+            height="760"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+          ></iframe>
+        </div>
+        <noscript>
+          <a class="fallback-link" href={tallyUrl}>Open the IMRABO early-access form</a>
+        </noscript>
+        <p class="privacy-note">By submitting, you agree that IMRABO may use your information to process your early-access request. Marketing updates remain optional.</p>
       </div>
     </section>
 
-    <section class="border-b border-white/10 px-5 py-20 md:px-10 md:py-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="mx-auto max-w-3xl text-center"><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-sky-300">ONE WORKSPACE · TWO WAYS TO WORK</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Your work moves with you.</h2><p class="mt-5 text-sm leading-7 text-white/50 md:text-base">Use the full workspace on desktop or take your AI conversations and tasks with you on mobile.</p></div>
-        <div class="mt-14 grid gap-5 lg:grid-cols-2">
-          <article class="overflow-hidden rounded-[1.7rem] border border-white/10 bg-[#101113]">
-            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-sky-300">01 / DESKTOP APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.desktop">A focused workspace for your computer.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-white/50">Keep your local files, model configuration and project work close. Available for Windows and Linux, with macOS marked as coming soon.</p><a href={siteUrl("platforms/desktop/")} class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore desktop <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
-            <div class="px-4 pb-4 md:px-6 md:pb-6"><div class="overflow-hidden rounded-xl border border-white/10 bg-black"><img src="https://raw.githubusercontent.com/imrabo/desktop/main/public/screenshots/HomePage.png" alt="ImRabo Desktop application interface" class="w-full object-cover object-top" loading="lazy"/></div></div>
-          </article>
-          <article class="overflow-hidden rounded-[1.7rem] border border-white/10 bg-[#101113]">
-            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-orange-300">02 / MOBILE APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.mobile">Your AI workspace. In your pocket.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-white/50">Take conversations and mobile workflows on the go. Android preview is available; iOS is not yet listed as a public release.</p><a href={siteUrl("apps/")} class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore mobile <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
-            <div class="flex justify-center px-6 pb-6"><div class="w-[min(75%,280px)] overflow-hidden rounded-[2rem] border border-white/15 bg-black p-2 shadow-2xl"><img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/HomeScreen.jpeg" alt="ImRabo mobile application home screen" class="w-full rounded-[1.5rem]" loading="lazy"/></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-white/10 bg-[#090a0b] px-5 py-20 md:px-10 md:py-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="max-w-3xl"><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-violet-300">BUILT TO CONNECT YOUR WORK</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">The pieces of your workflow, together.</h2><p class="mt-5 max-w-2xl text-sm leading-7 text-white/50 md:text-base">Bring the building blocks of AI work into one place. Configure what you use, keep context organized and build repeatable ways of working.</p></div>
-        <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["01","Models","Connect supported model providers using your own API keys."],
-            ["02","Agents","Organize focused agent and sub-agent configurations."],
-            ["03","Files & projects","Keep local project information and working context close."],
-            ["04","Tools & MCP","Configure supported tools and MCP connections."],
-            ["05","Conversations","Keep your AI conversations together."],
-            ["06","Workflows","Structure repeatable steps for recurring work."],
-            ["07","Local-first data","Understand and control where supported local data is stored."],
-            ["08","Cross-platform","Choose the published desktop or mobile application."],
-          ].map(([n,t,d])=><article class="rounded-2xl border border-white/10 bg-white/[.035] p-6"><p class="text-xs font-mono text-white/30">{n}</p><h3 class="mt-5 text-xl font-semibold">{t}</h3><p class="mt-3 text-sm leading-6 text-white/45">{d}</p></article>)}
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-white/10 px-5 py-20 md:px-10 md:py-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-emerald-300">SIMPLE PRICING</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl"><span data-i18n="home.startFree">Start free. Grow from there.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-white/50">Choose the plan that matches your workflow. Model-provider usage is billed separately by your provider.</p></div><a href={siteUrl("pricing/")} class="text-sm font-semibold text-white/70 hover:text-white">Full pricing details <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
-        <div class="mt-10 rounded-2xl border border-white/10 bg-[#111214] p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8"><div><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-300">FREE FOREVER</p><div class="mt-2 flex items-baseline gap-3"><h3 class="text-2xl font-semibold">Free</h3><span class="text-2xl font-semibold">₹0</span></div><p class="mt-2 text-sm text-white/45">Local-first essentials, BYOK and local data storage.</p></div><a href={siteUrl("docs/")} class="mt-5 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold hover:bg-white/10 md:mt-0"><span data-i18n="home.getStarted">Get started free</span></a></div>
-        <div class="mt-4 grid gap-4 md:grid-cols-3">
-          <article class="rounded-2xl border border-white/10 bg-[#111214] p-6"><p class="text-xs uppercase tracking-[.18em] text-white/40">INDIVIDUAL</p><h3 class="mt-4 text-xl font-semibold">Solo</h3><p class="mt-3 text-3xl font-semibold">₹499<span class="ml-1 text-xs font-normal text-white/40">/month</span></p><p class="mt-3 text-sm text-white/45">For individual professionals and developers.</p></article>
-          <article class="rounded-2xl border border-white/15 bg-[#15171a] p-6"><p class="text-xs uppercase tracking-[.18em] text-sky-300">COLLABORATION</p><h3 class="mt-4 text-xl font-semibold">Team</h3><p class="mt-3 text-3xl font-semibold">₹1,499<span class="ml-1 text-xs font-normal text-white/40">/month</span></p><p class="mt-3 text-sm text-white/45">For small teams coordinating shared workflows.</p></article>
-          <article class="rounded-2xl border border-white/10 bg-[#111214] p-6"><p class="text-xs uppercase tracking-[.18em] text-white/40">ORGANIZATIONS</p><h3 class="mt-4 text-xl font-semibold">Custom</h3><p class="mt-3 text-3xl font-semibold">Let’s talk</p><p class="mt-3 text-sm text-white/45">For tailored enterprise deployment and licensing.</p></article>
-        </div>
-        <p class="mt-5 text-center text-[11px] leading-5 text-white/30">Indicative India monthly prices. Paid-plan availability and entitlements require confirmation. BYOK provider charges are separate.</p>
-      </div>
-    </section>
-
-    <section class="px-5 py-24 md:px-10 md:py-32"><div class="mx-auto max-w-5xl text-center"><img src={siteUrl("no-bg-mascot-face-only.png")} alt="" class="mx-auto mb-8 h-20 w-20 object-contain" loading="lazy"/><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-white/35">YOUR NEXT WORKFLOW STARTS HERE</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Make room for better work.</h2><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/45">Explore the applications, check the current platform status and get started with ImRabo.</p><div class="mt-8 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black hover:bg-white/85">Explore applications</a><a href={siteUrl("docs/")} class="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10">Read documentation</a></div></div></section>
+    <footer class="landing-footer">
+      <span>© {new Date().getFullYear()} IMRABO</span>
+      <span>Built for the way you work.</span>
+      <a href={tallyUrl} target="_blank" rel="noreferrer">Open form directly <span aria-hidden="true">↗</span></a>
+    </footer>
   </main>
-</WebsiteLayout>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const formId = "QoAOGl";
+    const frame = document.querySelector("[data-tally-embed]");
+    if (!frame) return;
+
+    const parameters = new URLSearchParams(window.location.search);
+    const embedParameters = new URLSearchParams();
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = parameters.get(key);
+      if (value) embedParameters.set(key, value);
+    }
+    embedParameters.set("alignLeft", "1");
+    embedParameters.set("hideTitle", "1");
+    embedParameters.set("transparentBackground", "1");
+    embedParameters.set("dynamicHeight", "1");
+    frame.src = `https://tally.so/embed/${formId}?${embedParameters.toString()}`;
+
+    const scriptUrl = "https://tally.so/widgets/embed.js";
+    if (!document.querySelector(`script[src="${scriptUrl}"]`)) {
+      const script = document.createElement("script");
+      script.src = scriptUrl;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  })();
+</script>
+
+<style>
+  :global(html) { background: #08090d; }
+  :global(body) { margin: 0; background: #08090d !important; color: #f7f7fb; }
+  :global(.site-main) { min-height: 100vh; background: #08090d !important; }
+  .early-access-shell { position: relative; isolation: isolate; min-height: 100vh; overflow: hidden; background: #08090d; color: #f7f7fb; }
+  .ambient { position: absolute; z-index: -1; pointer-events: none; border-radius: 9999px; filter: blur(115px); opacity: .38; }
+  .ambient-one { top: -18rem; left: 5%; width: 42rem; height: 38rem; background: #5523c8; }
+  .ambient-two { right: -17rem; top: 22rem; width: 40rem; height: 40rem; background: #075b86; opacity: .2; }
+  .landing-header { width: min(1240px, calc(100% - 48px)); margin: 0 auto; height: 88px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; font-weight: 750; letter-spacing: .12em; font-size: 14px; }
+  .brand img { width: 30px; height: 30px; object-fit: contain; }
+  .header-link, .landing-footer a { color: rgba(255,255,255,.62); font-size: 12px; text-decoration: none; transition: color .2s; }
+  .header-link:hover, .landing-footer a:hover { color: #fff; }
+  .hero { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 82px 0 76px; display: grid; grid-template-columns: minmax(0, .92fr) minmax(420px, 1.08fr); align-items: start; gap: clamp(44px, 8vw, 112px); }
+  .hero-copy { position: sticky; top: 48px; padding-top: 30px; }
+  .eyebrow, .form-kicker { margin: 0; color: #b7a1ff; font-size: 10px; font-weight: 750; letter-spacing: .2em; }
+  .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 100%; background: #8b70ff; box-shadow: 0 0 16px #8b70ff; vertical-align: 1px; }
+  h1 { margin: 27px 0 0; font-size: clamp(54px, 6.4vw, 84px); line-height: .99; letter-spacing: -.065em; font-weight: 680; }
+  h1 span { color: #a994ff; }
+  .intro { max-width: 490px; margin: 27px 0 0; color: rgba(242,242,250,.62); font-size: 15px; line-height: 1.9; }
+  .proof-points { display: grid; gap: 13px; margin-top: 36px; color: rgba(255,255,255,.75); font-size: 12px; }
+  .proof-points i { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-right: 8px; border: 1px solid rgba(167,144,255,.48); border-radius: 50%; color: #bba9ff; font-style: normal; font-size: 11px; }
+  .form-note { margin-top: 42px; color: rgba(255,255,255,.36); font-size: 11px; }
+  .form-panel { overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 24px; background: rgba(17,18,26,.88); box-shadow: 0 28px 100px rgba(0,0,0,.45); backdrop-filter: blur(18px); }
+  .form-panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding: 27px 30px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .form-kicker { color: #a994ff; font-size: 9px; }
+  h2 { margin: 9px 0 0; font-size: 25px; letter-spacing: -.035em; font-weight: 650; }
+  .form-panel-heading p:last-child { margin: 8px 0 0; color: rgba(255,255,255,.46); font-size: 12px; line-height: 1.6; }
+  .form-count { padding: 6px 9px; border: 1px solid rgba(255,255,255,.12); border-radius: 30px; color: rgba(255,255,255,.7); font-size: 10px; white-space: nowrap; }
+  .form-count b { padding: 0 3px; color: rgba(255,255,255,.3); }
+  .tally-frame { min-height: 600px; padding: 4px 22px 0; }
+  .tally-frame iframe { display: block; min-height: 720px; border: 0; background: transparent; }
+  .fallback-link { display: inline-block; margin: 20px 30px; color: #c4b4ff; font-size: 13px; }
+  .privacy-note { margin: 0; padding: 0 30px 25px; color: rgba(255,255,255,.35); font-size: 10px; line-height: 1.7; }
+  .landing-footer { width: min(1240px, calc(100% - 48px)); min-height: 75px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid rgba(255,255,255,.09); color: rgba(255,255,255,.35); font-size: 11px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0,1fr); gap: 38px; padding-top: 54px; } .hero-copy { position: static; padding-top: 0; } h1 { font-size: clamp(52px, 10vw, 76px); } .intro { max-width: 640px; } .proof-points { grid-template-columns: repeat(3,minmax(0,1fr)); } .form-note { margin-top: 24px; } }
+  @media (max-width: 560px) { .landing-header, .hero, .landing-footer { width: min(100% - 32px, 1240px); } .landing-header { height: 70px; } .hero { padding: 42px 0 48px; } h1 { font-size: 54px; } .intro { font-size: 14px; } .proof-points { grid-template-columns: 1fr; gap: 10px; } .form-panel { border-radius: 18px; } .form-panel-heading { padding: 22px 19px 17px; } .tally-frame { padding: 0 8px; } .tally-frame iframe { min-height: 760px; } .privacy-note { padding: 0 19px 20px; } .landing-footer { min-height: 86px; flex-wrap: wrap; justify-content: space-between; padding: 16px 0; } .landing-footer span:nth-child(2) { display: none; } }
+</style>
