@@ -34,31 +34,21 @@ const tallyUrl = "https://tally.so/r/QoAOGl";
         <p class="form-note">About 3 minutes · No payment details required</p>
       </div>
 
-      <div class="form-panel" id="register">
-        <div class="form-panel-heading">
-          <div>
-            <p class="form-kicker">IMRABO ACCESS</p>
-            <h2>Get early access</h2>
-            <p>Tell us a little about yourself and how you plan to use IMRABO.</p>
-          </div>
-          <span class="form-count">01 <b>/</b> 02</span>
-        </div>
-        <div class="tally-frame">
-          <iframe
-            data-tally-embed
-            loading="lazy"
-            title="IMRABO Early Access Registration"
-            width="100%"
-            height="760"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0"
-          ></iframe>
-        </div>
-        <noscript>
-          <a class="fallback-link" href={tallyUrl}>Open the IMRABO early-access form</a>
-        </noscript>
-        <p class="privacy-note">By submitting, you agree that IMRABO may use your information to process your early-access request. Marketing updates remain optional.</p>
+      <div class="access-invitation">
+        <span class="invitation-orbit" aria-hidden="true"></span>
+        <p class="form-kicker">YOUR NEXT WORKSPACE STARTS HERE</p>
+        <h2>Be part of the early access program.</h2>
+        <p>Share how you work with AI and help shape the tools, workflows, and features IMRABO builds next.</p>
+        <button
+          class="invitation-button"
+          type="button"
+          data-tally-open={tallyFormId}
+          data-tally-emoji-text="👋"
+          data-tally-emoji-animation="wave"
+        >
+          Register for early access <span aria-hidden="true">↗</span>
+        </button>
+        <span class="invitation-note">3 minutes · Free registration · No payment details</span>
       </div>
     </section>
 
@@ -84,29 +74,12 @@ const tallyUrl = "https://tally.so/r/QoAOGl";
 
 <script is:inline>
   (() => {
-    const formId = "QoAOGl";
-    const frame = document.querySelector("[data-tally-embed]");
-    if (!frame) return;
-
-    const parameters = new URLSearchParams(window.location.search);
-    const embedParameters = new URLSearchParams();
-    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
-      const value = parameters.get(key);
-      if (value) embedParameters.set(key, value);
-    }
-    embedParameters.set("alignLeft", "1");
-    embedParameters.set("hideTitle", "1");
-    embedParameters.set("transparentBackground", "1");
-    embedParameters.set("dynamicHeight", "1");
-    frame.src = `https://tally.so/embed/${formId}?${embedParameters.toString()}`;
-
     const scriptUrl = "https://tally.so/widgets/embed.js";
-    if (!document.querySelector(`script[src="${scriptUrl}"]`)) {
-      const script = document.createElement("script");
-      script.src = scriptUrl;
-      script.async = true;
-      document.body.appendChild(script);
-    }
+    if (document.querySelector(`script[src="${scriptUrl}"]`)) return;
+    const script = document.createElement("script");
+    script.src = scriptUrl;
+    script.async = true;
+    document.head.appendChild(script);
   })();
 </script>
 
@@ -123,8 +96,8 @@ const tallyUrl = "https://tally.so/r/QoAOGl";
   .brand img { width: 30px; height: 30px; object-fit: contain; }
   .header-link, .landing-footer a { color: rgba(255,255,255,.62); font-size: 12px; text-decoration: none; transition: color .2s; }
   .header-link:hover, .landing-footer a:hover { color: #fff; }
-  .hero { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 82px 0 76px; display: grid; grid-template-columns: minmax(0, .92fr) minmax(420px, 1.08fr); align-items: start; gap: clamp(44px, 8vw, 112px); }
-  .hero-copy { position: sticky; top: 48px; padding-top: 30px; }
+  .hero { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 112px 0 120px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 44px; }
+  .hero-copy { position: relative; max-width: 760px; padding-top: 30px; }
   .eyebrow, .form-kicker { margin: 0; color: #b7a1ff; font-size: 10px; font-weight: 750; letter-spacing: .2em; }
   .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 100%; background: #8b70ff; box-shadow: 0 0 16px #8b70ff; vertical-align: 1px; }
   h1 { margin: 27px 0 0; font-size: clamp(54px, 6.4vw, 84px); line-height: .99; letter-spacing: -.065em; font-weight: 680; }
@@ -133,23 +106,20 @@ const tallyUrl = "https://tally.so/r/QoAOGl";
   .proof-points { display: grid; gap: 13px; margin-top: 36px; color: rgba(255,255,255,.75); font-size: 12px; }
   .proof-points i { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-right: 8px; border: 1px solid rgba(167,144,255,.48); border-radius: 50%; color: #bba9ff; font-style: normal; font-size: 11px; }
   .form-note { margin-top: 42px; color: rgba(255,255,255,.36); font-size: 11px; }
-  .form-panel { overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 24px; background: rgba(17,18,26,.88); box-shadow: 0 28px 100px rgba(0,0,0,.45); backdrop-filter: blur(18px); }
-  .form-panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding: 27px 30px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
-  .form-kicker { color: #a994ff; font-size: 9px; }
-  h2 { margin: 9px 0 0; font-size: 25px; letter-spacing: -.035em; font-weight: 650; }
-  .form-panel-heading p:last-child { margin: 8px 0 0; color: rgba(255,255,255,.46); font-size: 12px; line-height: 1.6; }
-  .form-count { padding: 6px 9px; border: 1px solid rgba(255,255,255,.12); border-radius: 30px; color: rgba(255,255,255,.7); font-size: 10px; white-space: nowrap; }
-  .form-count b { padding: 0 3px; color: rgba(255,255,255,.3); }
-  .tally-frame { min-height: 600px; padding: 4px 22px 0; }
-  .tally-frame iframe { display: block; min-height: 720px; border: 0; background: transparent; }
-  .fallback-link { display: inline-block; margin: 20px 30px; color: #c4b4ff; font-size: 13px; }
-  .privacy-note { margin: 0; padding: 0 30px 25px; color: rgba(255,255,255,.35); font-size: 10px; line-height: 1.7; }
+  .access-invitation { position: relative; overflow: hidden; max-width: 580px; margin: 4px 0 0; padding: 34px; border: 1px solid rgba(255,255,255,.13); border-radius: 24px; background: linear-gradient(145deg, rgba(31,26,53,.88), rgba(15,17,27,.9)); box-shadow: 0 28px 90px rgba(0,0,0,.3); }
+  .invitation-orbit { position: absolute; top: -105px; right: -85px; width: 230px; height: 230px; border: 1px solid rgba(169,148,255,.22); border-radius: 50%; box-shadow: 0 0 0 24px rgba(169,148,255,.035), 0 0 0 52px rgba(169,148,255,.025); pointer-events: none; }
+  .form-kicker { color: #a994ff; font-size: 9px; font-weight: 750; letter-spacing: .2em; }
+  .access-invitation h2 { position: relative; max-width: 420px; margin: 14px 0 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.15; letter-spacing: -.04em; font-weight: 650; }
+  .access-invitation p:not(.form-kicker) { position: relative; max-width: 450px; margin: 13px 0 0; color: rgba(255,255,255,.58); font-size: 13px; line-height: 1.8; }
+  .invitation-button { position: relative; display: inline-flex; align-items: center; gap: 22px; min-height: 48px; margin-top: 25px; padding: 0 19px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: linear-gradient(135deg, #8f72ff, #6848df); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(104,72,223,.25); }
+  .invitation-button:hover { filter: brightness(1.1); }
+  .invitation-note { display: block; margin-top: 16px; color: rgba(255,255,255,.35); font-size: 10px; }
   .floating-access-button { position: fixed; z-index: 50; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 11px; min-height: 54px; padding: 0 21px 0 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: linear-gradient(135deg, #8f72ff, #6848df); color: #fff; box-shadow: 0 12px 38px rgba(104,72,223,.42), inset 0 1px 0 rgba(255,255,255,.22); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .01em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
   .floating-access-button:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 16px 44px rgba(104,72,223,.52), inset 0 1px 0 rgba(255,255,255,.22); }
   .floating-access-button:focus-visible { outline: 3px solid #d7ccff; outline-offset: 4px; }
   .floating-access-icon { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 15px; }
   @media (prefers-reduced-motion: reduce) { .floating-access-button { transition: none; } .floating-access-button:hover { transform: none; } }
   .landing-footer { width: min(1240px, calc(100% - 48px)); min-height: 75px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid rgba(255,255,255,.09); color: rgba(255,255,255,.35); font-size: 11px; }
-  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0,1fr); gap: 38px; padding-top: 54px; } .hero-copy { position: static; padding-top: 0; } h1 { font-size: clamp(52px, 10vw, 76px); } .intro { max-width: 640px; } .proof-points { grid-template-columns: repeat(3,minmax(0,1fr)); } .form-note { margin-top: 24px; } }
-  @media (max-width: 560px) { .landing-header, .hero, .landing-footer { width: min(100% - 32px, 1240px); } .landing-header { height: 70px; } .hero { padding: 42px 0 48px; } h1 { font-size: 54px; } .intro { font-size: 14px; } .proof-points { grid-template-columns: 1fr; gap: 10px; } .form-panel { border-radius: 18px; } .form-panel-heading { padding: 22px 19px 17px; } .tally-frame { padding: 0 8px; } .tally-frame iframe { min-height: 760px; } .privacy-note { padding: 0 19px 20px; } .landing-footer { min-height: 86px; flex-wrap: wrap; justify-content: space-between; padding: 16px 0; } .landing-footer span:nth-child(2) { display: none; } }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0,1fr); gap: 38px; padding-top: 70px; } .hero-copy { position: relative; padding-top: 0; } h1 { font-size: clamp(52px, 10vw, 76px); } .intro { max-width: 640px; } .proof-points { grid-template-columns: repeat(3,minmax(0,1fr)); } .form-note { margin-top: 24px; } }
+  @media (max-width: 560px) { .landing-header, .hero, .landing-footer { width: min(100% - 32px, 1240px); } .landing-header { height: 70px; } .hero { padding: 42px 0 48px; } h1 { font-size: 54px; } .intro { font-size: 14px; } .proof-points { grid-template-columns: 1fr; gap: 10px; } .access-invitation { padding: 25px 21px; border-radius: 18px; } .landing-footer { min-height: 86px; flex-wrap: wrap; justify-content: space-between; padding: 16px 0; } .landing-footer span:nth-child(2) { display: none; } }
 </style>
