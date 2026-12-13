@@ -12,6 +12,25 @@ const articles = [
   {slug:"ai-healthcare-opportunities-limits",title:"AI in Healthcare: Opportunities, Evidence and Limits",category:"AI in practice",description:"Explore clinical support, medical research, patient-facing tools, privacy, and why human oversight remains essential.",image:"/images/blog/healthcare.jpg",read:"8 min read",date:"12 December 2026",intro:"AI is being studied and deployed across healthcare, from research and administrative workflows to clinical decision support. Its value depends on evidence, integration into care, safety monitoring and whether it improves outcomes for patients and clinicians.",sections:[["Where AI can assist","Potential applications include medical image analysis, documentation support, literature search, operational forecasting and patient communication. The level of evidence and regulatory status differs substantially across applications."],["Why clinical context matters","A model may perform well on a benchmark but fail when patient populations, equipment, workflows or data quality differ. Clinical tools must be evaluated in the settings where they will be used and monitored after deployment."],["Privacy and accountability","Health information is sensitive. Systems should use appropriate legal and security controls, limit access and make clear who is responsible for decisions. Patients and clinicians need understandable information about a tool's role and limitations."],["Keep human care central","AI output should not replace professional diagnosis or individualized treatment decisions. Clinical judgment, patient preferences and the broader context of care remain essential."]],takeaway:"Treat healthcare AI as a clinical technology requiring evidence, governance and oversight—not as a substitute for qualified medical care.",question:"Which healthcare workflow do you think benefits most from carefully validated AI assistance?"},
   {slug:"agi-ethics-human-future",title:"AGI, AI Ethics and the Future of Human Collaboration",category:"Future of AI",description:"Separate present-day capabilities from AGI speculation and examine accountability, fairness, and human agency.",image:"/images/blog/agi-future.jpg",read:"9 min read",date:"12 December 2026",intro:"Artificial general intelligence is often discussed as though it had one agreed definition and a clear arrival date. Neither is true. Current AI systems can be highly capable in selected domains while remaining brittle, dependent on tools and limited by their training and operating conditions.",sections:[["What people mean by AGI","Definitions vary. Some emphasize broad competence across intellectual tasks; others require reliable learning, autonomy or performance comparable to humans across domains. Claims about progress should state the definition and evidence being used."],["Capability is not the same as reliability","A system may solve difficult tasks and still fail unexpectedly on simple variations. Assess capability across diverse tasks, robustness, calibration, long-horizon behavior and the ability to recover from errors."],["Ethical questions now","Bias, privacy, labor impacts, transparency, concentration of power, copyright and accountability are already practical governance issues. They do not need hypothetical superintelligence to matter."],["Human collaboration and accountability","Organizations should decide which decisions may be delegated, who reviews outcomes and how people can appeal or override automated results. Human oversight must be meaningful, with enough information and authority to intervene."]],takeaway:"Discuss AGI with clear definitions and evidence. In the meantime, govern the AI systems already affecting people, organizations and public life.",question:"Which present-day AI governance issue deserves the most attention: accountability, bias, privacy, labor or transparency?"}
 ];
+export function getStaticPaths() {
+  const slugs = [
+    "ai-agents-that-do-real-work",
+    "ai-coding-future-of-software",
+    "ai-automation-everyday-work",
+    "chatgpt-claude-gemini-comparison",
+    "ai-security-deepfakes-privacy",
+    "multimodal-ai-explained",
+    "ai-skills-careers",
+    "llms-rag-mcp-building-ai-apps",
+    "ai-healthcare-opportunities-limits",
+    "agi-ethics-human-future",
+  ];
+
+  return slugs.map((slug) => ({
+    params: { slug },
+  }));
+}
+
 const article = articles.find((item) => item.slug === Astro.params.slug);
 if (!article) throw new Error("Article not found");
 const related = articles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0,2);
