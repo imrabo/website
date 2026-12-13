@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const formUrl = "https://tally.so/r/QoAOGl?transparentBackground=1";
+---
+
+<BaseLayout
+  title="Imrabo Early Access Registration"
+  description="Register for early access to IMRABO."
+>
+  <main class="tally-page" aria-label="IMRABO Early Access Registration">
+    <iframe
+      data-tally-src={formUrl}
+      width="100%"
+      height="100%"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      title="Imrabo Early Access Registration"
+    ></iframe>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const scriptUrl = "https://tally.so/widgets/embed.js";
+    if (!document.querySelector(`script[src="${scriptUrl}"]`)) {
+      const script = document.createElement("script");
+      script.src = scriptUrl;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+  })();
+</script>
+
+<style>
+  :global(html),
+  :global(body) {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  :global(body) {
+    background: transparent;
+  }
+
+  :global(.site-main) {
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .tally-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100vh;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .tally-page iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+</style>
