@@ -539,3 +539,71 @@
 @media (prefers-reduced-motion: reduce) {
   .brand-cta { transition: none; }
 }
+
+
+/* ImRabo global brand tokens v2.0. */
+:root {
+  --imrabo-cobalt: #1646E5;
+  --imrabo-ink: #0B0D12;
+  --imrabo-stone: #F7F6F3;
+  --imrabo-frame: #EAE6DF;
+  --imrabo-pink: #FF6BB5;
+  --font-display: "Inter", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --shadow-tactile: 4px 4px 0px #0B0D12;
+  --shadow-tactile-active: 2px 2px 0px #0B0D12;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+}
+
+/* Shared primitives for product, marketing and developer-facing pages. */
+.brand-display {
+  color: var(--imrabo-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.brand-mono, .brand-meta, .brand-token, .brand-status, .brand-version, .brand-url-anchor {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.brand-token, .brand-status, .brand-version {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .45rem .7rem;
+  border: 1px solid var(--imrabo-ink);
+  font-size: .6875rem;
+  text-transform: uppercase;
+}
+.brand-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--imrabo-ink);
+  border-radius: 13px;
+  background: var(--imrabo-stone);
+  color: var(--imrabo-ink);
+  box-shadow: var(--shadow-tactile);
+  padding: .75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.brand-cta:hover { color: var(--imrabo-ink); }
+.brand-cta:active { transform: translate(2px, 2px); box-shadow: var(--shadow-tactile-active); }
+.brand-url-anchor { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand-beta, .brand-preview { background: var(--imrabo-pink); color: var(--imrabo-ink); }
+.brand-frame-surface { background: var(--imrabo-frame); }
+.brand-divider { font-family: var(--font-mono); letter-spacing: .04em; }
+.brand-divider::before { content: "//"; display: inline-block; margin-inline: .45em; color: var(--imrabo-cobalt); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cta { transition: none; }
+}
