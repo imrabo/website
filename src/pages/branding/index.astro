@@ -1,0 +1,333 @@
+---
+import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
+import { siteUrl } from "../../lib/urls";
+---
+
+<WebsiteLayout
+  title="ImRabo Brand System — Visual Identity & Typography"
+  description="The ImRabo visual identity, color palette, typography, interface language and reusable brand treatments."
+  path="branding/"
+>
+  <main class="brand-page">
+    <div class="brand-frame" aria-hidden="true">
+      <span class="brand-cross brand-cross-tl">+</span>
+      <span class="brand-cross brand-cross-tr">+</span>
+      <span class="brand-cross brand-cross-bl">+</span>
+      <span class="brand-cross brand-cross-br">+</span>
+    </div>
+
+    <section class="brand-hero">
+      <div class="brand-hero-top">
+        <a class="brand-lockup" href={siteUrl("")} aria-label="ImRabo home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src={siteUrl("no-bg-mascot-face-only.png")} alt="" />
+          </span>
+          <span class="brand-wordmark">ImRabo<sup>.wtf</sup></span>
+        </a>
+        <span class="brand-token">[ IMRABO // BRAND STYLING &amp; TYPOGRAPHY ]</span>
+      </div>
+
+      <div class="brand-hero-copy">
+        <p class="brand-kicker">CONNECTED AI WORKSPACE</p>
+        <h1>THE CONNECTED AI WORKSPACE FOR DEVELOPERS.</h1>
+        <p class="brand-meta">LOCAL-FIRST // BYOK // MCP // DESKTOP &amp; CLI</p>
+      </div>
+
+      <div class="brand-hero-foot">
+        <span>[ BRAND SYSTEM // 01 ]</span>
+        <span>IMRABO.WTF <span class="brand-arrow">→</span></span>
+      </div>
+    </section>
+
+    <section class="brand-section brand-palette" aria-labelledby="palette-title">
+      <div class="brand-section-heading">
+        <div>
+          <p class="brand-index">01 // COLOR SYSTEM</p>
+          <h2 id="palette-title">[ BRAND PALETTE ]</h2>
+        </div>
+        <p class="brand-section-note">FOUR COLORS. ONE DISTINCT LANGUAGE.</p>
+      </div>
+      <div class="brand-swatch-grid">
+        <article class="brand-swatch brand-swatch-cobalt">
+          <div class="brand-swatch-color"><span>01</span><span>PRIMARY</span></div>
+          <div class="brand-swatch-caption"><strong>COBALT BLUE</strong><code>#1646E5</code></div>
+        </article>
+        <article class="brand-swatch brand-swatch-ink">
+          <div class="brand-swatch-color"><span>02</span><span>STRUCTURE</span></div>
+          <div class="brand-swatch-caption"><strong>VOID INK</strong><code>#0B0D12</code></div>
+        </article>
+        <article class="brand-swatch brand-swatch-stone">
+          <div class="brand-swatch-color"><span>03</span><span>CANVAS</span></div>
+          <div class="brand-swatch-caption"><strong>WARM STONE</strong><code>#F7F6F3</code></div>
+        </article>
+        <article class="brand-swatch brand-swatch-pink">
+          <div class="brand-swatch-color"><span>04</span><span>PREVIEW</span></div>
+          <div class="brand-swatch-caption"><strong>PREVIEW PINK</strong><code>#FF6BB5</code></div>
+        </article>
+      </div>
+      <p class="brand-footnote"><span>●</span> PREVIEW PINK IS RESERVED FOR BETA AND PREVIEW STATES. IT IS NOT A PRIMARY SURFACE COLOR.</p>
+    </section>
+
+    <section class="brand-section brand-type" aria-labelledby="type-title">
+      <div class="brand-section-heading">
+        <div>
+          <p class="brand-index">02 // TYPE SYSTEM</p>
+          <h2 id="type-title">[ TYPOGRAPHY // SPECIMENS ]</h2>
+        </div>
+        <p class="brand-section-note">GEOMETRIC DISPLAY // MONOSPACED UTILITY</p>
+      </div>
+
+      <div class="brand-type-display">
+        <div class="brand-type-label"><span>DISPLAY // BOLD SANS</span><span>800 / -0.02EM</span></div>
+        <p class="brand-display-sample">THE CONNECTED AI WORKSPACE FOR DEVELOPERS.</p>
+      </div>
+      <div class="brand-type-subtitle">
+        <div class="brand-type-label"><span>SUBTITLE // SPACED UI SANS</span><span>500 / +0.08EM</span></div>
+        <p>LOCAL-FIRST // BYOK // MCP // DESKTOP &amp; CLI</p>
+      </div>
+      <div class="brand-type-tokens">
+        <div class="brand-type-label"><span>STATUS // MONOSPACE</span><span>600 / +0.06EM</span></div>
+        <div class="brand-token-row">
+          <span class="brand-pill">[ IMRABO // v0.1.19 ]</span>
+          <span class="brand-pill brand-pill-dark"><i></i>[ STATUS // LOCAL-FIRST ]</span>
+          <span class="brand-pill">[ BUILD // SHIP // AUTOMATE ]</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-section brand-components" aria-labelledby="components-title">
+      <div class="brand-section-heading">
+        <div>
+          <p class="brand-index">03 // COMPONENT LANGUAGE</p>
+          <h2 id="components-title">[ SIGNATURE INTERFACE TREATMENTS ]</h2>
+        </div>
+        <p class="brand-section-note">FUNCTIONAL DETAILS. TACTILE FEEDBACK.</p>
+      </div>
+      <div class="brand-component-grid">
+        <article class="brand-component-card">
+          <p class="brand-component-index">A // STATUS CONTAINER</p>
+          <div class="brand-status-card">
+            <span class="brand-status-pill"><i></i> LOCAL-FIRST</span>
+            <span class="brand-status-pill">BYOK ENABLED</span>
+            <span class="brand-status-pill brand-status-pink">PREVIEW</span>
+          </div>
+          <p class="brand-component-description">Dark status pills grouped in a single, thin-bordered container.</p>
+        </article>
+        <article class="brand-component-card">
+          <p class="brand-component-index">B // TACTILE CTA</p>
+          <a class="brand-cta" href={siteUrl("apps/")}>[ BUILD // SHIP // AUTOMATE ] <span>↗</span></a>
+          <p class="brand-component-description">Warm stone fill, 2px ink border and a hard 4px offset shadow.</p>
+        </article>
+        <article class="brand-component-card">
+          <p class="brand-component-index">C // URL ANCHOR</p>
+          <a class="brand-url" href="https://imrabo.wtf" target="_blank" rel="noopener noreferrer"><span>[ imrabo.wtf ]</span><strong>→]</strong></a>
+          <p class="brand-component-description">Bracketed lowercase URL with a directional anchor on the opposite edge.</p>
+        </article>
+        <article class="brand-component-card">
+          <p class="brand-component-index">D // DIVIDER LANGUAGE</p>
+          <div class="brand-divider-sample"><span>IMRABO</span><b>//</b><span>v0.1.19</span><b>//</b><span>LOCAL-FIRST</span></div>
+          <p class="brand-component-description">Double slashes separate related metadata and capability labels.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="brand-section brand-motifs" aria-labelledby="motifs-title">
+      <div class="brand-section-heading">
+        <div>
+          <p class="brand-index">04 // MOTIFS &amp; ICONOGRAPHY</p>
+          <h2 id="motifs-title">[ BRAND MOTIFS &amp; UI FRAME ]</h2>
+        </div>
+        <p class="brand-section-note">BLUEPRINT PRECISION // DEVELOPER TOOLING</p>
+      </div>
+      <div class="brand-motif-grid">
+        <div class="brand-blueprint">
+          <span class="brand-blueprint-label">UI WINDOW // 001</span>
+          <div class="brand-window">
+            <div class="brand-window-bar"><span></span><span></span><span></span><b>IMRABO // WORKSPACE</b></div>
+            <div class="brand-window-content">
+              <div class="brand-window-mark"><img src={siteUrl("no-bg-mascot-face-only.png")} alt="ImRabo rabbit mascot mark" /></div>
+              <div class="brand-window-lines"><i></i><i></i><i></i><i></i></div>
+              <span class="brand-window-tag">[ CONNECTED AI WORKSPACE ]</span>
+            </div>
+          </div>
+          <div class="brand-window-url"><span>[ imrabo.wtf ]</span><strong>→]</strong></div>
+        </div>
+        <div class="brand-motif-notes">
+          <div class="brand-note"><span>+</span><div><strong>CROSSHAIR MARKS</strong><p>Small plus signs mark key intersections in the layout grid.</p></div></div>
+          <div class="brand-note"><span>•••</span><div><strong>DOT MATRIX</strong><p>Sparse dot clusters add texture without competing with the content.</p></div></div>
+          <div class="brand-note"><span>//</span><div><strong>STRUCTURAL DIVIDERS</strong><p>Hairline rules and double slashes create a clear information rhythm.</p></div></div>
+          <div class="brand-note"><span>▰</span><div><strong>GEOMETRIC BLOCKS</strong><p>Sharp cobalt panels and square markers provide architectural contrast.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-section brand-rules" aria-labelledby="rules-title">
+      <div class="brand-section-heading">
+        <div>
+          <p class="brand-index">05 // APPLICATION RULES</p>
+          <h2 id="rules-title">[ SYSTEM RULES ]</h2>
+        </div>
+        <p class="brand-section-note">CONSISTENCY OVER DECORATION.</p>
+      </div>
+      <div class="brand-rules-grid">
+        <article><span>01</span><h3>TYPE WITH INTENT</h3><p>Use heavy geometric sans for display headlines, clean UI sans for supporting copy and monospace for metadata and controls.</p></article>
+        <article><span>02</span><h3>SLASHES FOR SEPARATION</h3><p>Use double slashes for related metadata, capability groups and status pairs instead of decorative bullets or middots.</p></article>
+        <article><span>03</span><h3>BRACKETS FOR ACTIONS</h3><p>Enclose pills, version tags, buttons and URL anchors in square brackets with one space inside each side.</p></article>
+        <article><span>04</span><h3>KEEP ACCENTS DISCIPLINED</h3><p>Cobalt is the structural accent. Pink is reserved for preview and beta states. Ink defines text, borders and shadows.</p></article>
+      </div>
+    </section>
+
+    <footer class="brand-page-footer">
+      <div>
+        <a class="brand-lockup" href={siteUrl("")} aria-label="ImRabo home">
+          <span class="brand-mark" aria-hidden="true"><img src={siteUrl("no-bg-mascot-face-only.png")} alt="" /></span>
+          <span class="brand-wordmark">ImRabo<sup>.wtf</sup></span>
+        </a>
+        <p>CONNECTED AI WORKSPACE // BRAND SYSTEM</p>
+      </div>
+      <a class="brand-footer-link" href={siteUrl("")}>[ imrabo.wtf ] <span>→]</span></a>
+    </footer>
+  </main>
+</WebsiteLayout>
+
+<style>
+  .brand-page {
+    --brand-stone: #F7F6F3;
+    --brand-ink: #0B0D12;
+    --brand-cobalt: #1646E5;
+    --brand-pink: #FF6BB5;
+    position: relative;
+    overflow: hidden;
+    background: var(--brand-stone);
+    color: var(--brand-ink);
+    font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  }
+  .brand-page * { box-sizing: border-box; }
+  .brand-page a { color: inherit; }
+  .brand-page a:hover { color: var(--brand-cobalt); }
+  .brand-frame { position: absolute; z-index: 2; inset: 14px; border: 1px solid rgb(11 13 18 / .34); pointer-events: none; }
+  .brand-cross { position: absolute; display: grid; width: 16px; height: 16px; place-items: center; background: var(--brand-stone); color: var(--brand-ink); font: 500 15px/1 ui-monospace, monospace; }
+  .brand-cross-tl { top: -8px; left: -8px; } .brand-cross-tr { top: -8px; right: -8px; }
+  .brand-cross-bl { bottom: -8px; left: -8px; } .brand-cross-br { right: -8px; bottom: -8px; }
+  .brand-hero { position: relative; min-height: 620px; padding: clamp(38px, 7vw, 88px) clamp(32px, 8vw, 112px) 34px; background: var(--brand-stone); }
+  .brand-hero::after { position: absolute; right: 8%; bottom: 15%; width: 96px; height: 64px; content: ""; opacity: .24; background-image: radial-gradient(var(--brand-ink) 1px, transparent 1px); background-size: 10px 10px; }
+  .brand-hero-top, .brand-section-heading, .brand-hero-foot, .brand-page-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand-lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { display: grid; width: 48px; height: 48px; place-items: center; overflow: hidden; border-radius: 13px; background: var(--brand-cobalt); }
+  .brand-mark img { width: 84%; height: 84%; object-fit: contain; filter: brightness(0) invert(1); }
+  .brand-wordmark { font-size: 27px; font-weight: 800; letter-spacing: -.07em; line-height: 1; }
+  .brand-wordmark sup { position: relative; top: -.55em; margin-left: 2px; font-family: ui-monospace, monospace; font-size: .34em; font-weight: 500; letter-spacing: .08em; }
+  .brand-token, .brand-kicker, .brand-meta, .brand-hero-foot, .brand-index, .brand-section-note, .brand-type-label, .brand-component-index, .brand-footnote, .brand-window-bar b, .brand-window-tag, .brand-window-url, .brand-page-footer p, .brand-footer-link { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10px; font-weight: 600; letter-spacing: .09em; }
+  .brand-token { border: 1px solid var(--brand-ink); padding: 10px 13px; }
+  .brand-hero-copy { max-width: 1040px; margin: clamp(88px, 13vw, 170px) auto 100px; }
+  .brand-kicker { margin: 0 0 22px; letter-spacing: .24em; }
+  .brand-hero h1 { max-width: 1040px; margin: 0; font-size: clamp(50px, 8.5vw, 122px); font-weight: 850; line-height: .94; letter-spacing: -.075em; }
+  .brand-meta { margin-top: 30px; font-size: clamp(10px, 1.2vw, 13px); letter-spacing: .16em; }
+  .brand-hero-foot { padding-top: 22px; border-top: 1px solid rgb(11 13 18 / .4); }
+  .brand-arrow { color: var(--brand-cobalt); font-size: 18px; }
+  .brand-section { position: relative; padding: clamp(56px, 7vw, 92px) clamp(32px, 8vw, 112px); border-top: 1px solid var(--brand-ink); }
+  .brand-section-heading { align-items: end; margin-bottom: 36px; }
+  .brand-index { margin: 0 0 11px; color: var(--brand-cobalt); }
+  .brand-section h2 { margin: 0; font-size: clamp(22px, 3vw, 34px); font-weight: 850; letter-spacing: -.055em; }
+  .brand-section-note { margin: 0; text-align: right; color: rgb(11 13 18 / .6); }
+  .brand-swatch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .brand-swatch { min-width: 0; border: 1px solid var(--brand-ink); background: white; }
+  .brand-swatch-color { display: flex; min-height: 170px; align-items: flex-start; justify-content: space-between; padding: 14px; font: 600 10px ui-monospace, monospace; letter-spacing: .08em; }
+  .brand-swatch-color span:last-child { writing-mode: vertical-rl; }
+  .brand-swatch-cobalt .brand-swatch-color { background: var(--brand-cobalt); color: white; }
+  .brand-swatch-ink .brand-swatch-color { background: var(--brand-ink); color: white; }
+  .brand-swatch-stone .brand-swatch-color { background: var(--brand-stone); color: var(--brand-ink); }
+  .brand-swatch-pink .brand-swatch-color { background: var(--brand-pink); color: var(--brand-ink); }
+  .brand-swatch-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 13px 14px; border-top: 1px solid var(--brand-ink); font-size: 11px; }
+  .brand-swatch-caption strong { font-weight: 750; letter-spacing: .04em; }
+  .brand-swatch-caption code { font: 600 11px ui-monospace, monospace; }
+  .brand-footnote { margin: 20px 0 0; color: rgb(11 13 18 / .68); }
+  .brand-footnote span { color: var(--brand-pink); }
+  .brand-type { background: var(--brand-cobalt); color: white; }
+  .brand-type .brand-index, .brand-type .brand-section-note { color: rgb(255 255 255 / .7); }
+  .brand-type .brand-type-label { display: flex; justify-content: space-between; gap: 12px; color: rgb(255 255 255 / .65); }
+  .brand-type-display, .brand-type-subtitle, .brand-type-tokens { padding: 24px 0; border-top: 1px solid rgb(255 255 255 / .38); }
+  .brand-display-sample { max-width: 1000px; margin: 36px 0 10px; font-size: clamp(42px, 7.8vw, 106px); font-weight: 850; line-height: .96; letter-spacing: -.07em; }
+  .brand-type-subtitle > p { margin: 28px 0 5px; font-size: clamp(15px, 2.2vw, 23px); font-weight: 550; letter-spacing: .12em; }
+  .brand-token-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .brand-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 9px 12px; border: 1px solid var(--brand-ink); background: var(--brand-stone); color: var(--brand-ink); font: 650 10px ui-monospace, monospace; letter-spacing: .07em; }
+  .brand-pill-dark { background: var(--brand-ink); color: white; }
+  .brand-pill i, .brand-status-pill i { width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: #48d597; }
+  .brand-component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--brand-ink); border-left: 1px solid var(--brand-ink); }
+  .brand-component-card { display: flex; min-height: 220px; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(20px, 3vw, 34px); border-right: 1px solid var(--brand-ink); border-bottom: 1px solid var(--brand-ink); }
+  .brand-component-index { width: 100%; margin: 0 0 30px; color: var(--brand-cobalt); }
+  .brand-status-card { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid rgb(11 13 18 / .45); }
+  .brand-status-pill { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; background: var(--brand-ink); color: white; font: 600 9px ui-monospace, monospace; letter-spacing: .06em; }
+  .brand-status-pill.brand-status-pink { background: var(--brand-pink); color: var(--brand-ink); }
+  .brand-cta { display: inline-flex; align-items: center; gap: 22px; padding: 16px 18px; border: 2px solid var(--brand-ink); border-radius: 14px; background: var(--brand-stone); box-shadow: 4px 4px 0 var(--brand-ink); font: 700 10px ui-monospace, monospace; letter-spacing: .06em; text-decoration: none; transition: transform .14s ease, box-shadow .14s ease; }
+  .brand-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--brand-ink); }
+  .brand-cta span, .brand-url strong, .brand-window-url strong { color: var(--brand-cobalt); font-size: 17px; }
+  .brand-url, .brand-window-url { display: flex; width: min(100%, 390px); justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--brand-ink); font: 650 11px ui-monospace, monospace; letter-spacing: .04em; }
+  .brand-component-description { max-width: 380px; margin: 22px 0 0; color: rgb(11 13 18 / .65); font-size: 12px; line-height: 1.7; }
+  .brand-divider-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; font: 650 11px ui-monospace, monospace; }
+  .brand-divider-sample b { color: var(--brand-cobalt); }
+  .brand-motifs { background: var(--brand-ink); color: var(--brand-stone); }
+  .brand-motifs .brand-section-note { color: rgb(247 246 243 / .55); }
+  .brand-motifs .brand-index { color: var(--brand-pink); }
+  .brand-motif-grid { display: grid; grid-template-columns: 1.15fr .85fr; border: 1px solid rgb(247 246 243 / .42); }
+  .brand-blueprint { min-width: 0; padding: clamp(20px, 4vw, 42px); background-color: var(--brand-cobalt); background-image: radial-gradient(rgb(255 255 255 / .23) .7px, transparent .7px); background-size: 11px 11px; }
+  .brand-blueprint-label { display: inline-block; margin-bottom: 28px; color: white; font: 600 9px ui-monospace, monospace; letter-spacing: .1em; }
+  .brand-window { overflow: hidden; border: 1.5px solid var(--brand-ink); background: var(--brand-stone); box-shadow: 8px 8px 0 var(--brand-ink); color: var(--brand-ink); }
+  .brand-window-bar { display: flex; height: 40px; align-items: center; gap: 7px; padding: 0 13px; border-bottom: 1px solid var(--brand-ink); }
+  .brand-window-bar > span { width: 7px; height: 7px; border: 1px solid var(--brand-ink); border-radius: 50%; }
+  .brand-window-bar b { margin-left: 8px; font-size: 8px; }
+  .brand-window-content { position: relative; display: grid; min-height: 230px; place-items: center; padding: 28px; }
+  .brand-window-mark { display: grid; width: 90px; height: 90px; place-items: center; border: 1px solid var(--brand-ink); border-radius: 23px; background: var(--brand-cobalt); }
+  .brand-window-mark img { width: 82%; height: 82%; object-fit: contain; filter: brightness(0) invert(1); }
+  .brand-window-lines { position: absolute; top: 32px; right: 24px; display: grid; gap: 6px; }
+  .brand-window-lines i { display: block; width: 38px; height: 3px; background: rgb(11 13 18 / .22); }
+  .brand-window-lines i:nth-child(2) { width: 28px; } .brand-window-lines i:nth-child(3) { width: 34px; } .brand-window-lines i:nth-child(4) { width: 21px; }
+  .brand-window-tag { position: absolute; bottom: 18px; font-size: 8px; }
+  .brand-window-url { width: 100%; border-color: rgb(255 255 255 / .4); color: white; }
+  .brand-window-url strong { color: white; }
+  .brand-motif-notes { display: grid; align-content: center; gap: 0; padding: 16px clamp(18px, 3vw, 34px); }
+  .brand-note { display: flex; gap: 17px; padding: 20px 0; border-bottom: 1px solid rgb(247 246 243 / .2); }
+  .brand-note:last-child { border-bottom: 0; }
+  .brand-note > span { width: 30px; flex: 0 0 30px; color: var(--brand-pink); font: 650 13px ui-monospace, monospace; }
+  .brand-note strong { font: 650 10px ui-monospace, monospace; letter-spacing: .08em; }
+  .brand-note p { margin: 7px 0 0; color: rgb(247 246 243 / .62); font-size: 12px; line-height: 1.7; }
+  .brand-rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--brand-ink); border-left: 1px solid var(--brand-ink); }
+  .brand-rules-grid article { min-height: 210px; padding: 22px; border-right: 1px solid var(--brand-ink); border-bottom: 1px solid var(--brand-ink); }
+  .brand-rules-grid article > span { color: var(--brand-cobalt); font: 650 10px ui-monospace, monospace; }
+  .brand-rules-grid h3 { margin: 28px 0 10px; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  .brand-rules-grid p { margin: 0; color: rgb(11 13 18 / .67); font-size: 12px; line-height: 1.75; }
+  .brand-page-footer { min-height: 150px; padding: 30px clamp(32px, 8vw, 112px); border-top: 1px solid var(--brand-ink); background: var(--brand-cobalt); color: white; }
+  .brand-page-footer .brand-mark { background: var(--brand-stone); }
+  .brand-page-footer .brand-mark img { filter: none; }
+  .brand-page-footer .brand-wordmark sup { color: white; }
+  .brand-page-footer p { margin: 9px 0 0 60px; font-size: 8px; color: rgb(255 255 255 / .72); }
+  .brand-footer-link { display: inline-flex; min-width: 145px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / .7); text-decoration: none; }
+  .brand-footer-link span { font-size: 16px; }
+  @media (max-width: 850px) {
+    .brand-hero { min-height: 560px; }
+    .brand-hero-top { align-items: flex-start; flex-direction: column; }
+    .brand-hero-copy { margin-top: 110px; }
+    .brand-swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brand-motif-grid { grid-template-columns: 1fr; }
+    .brand-rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .brand-frame { inset: 8px; }
+    .brand-hero { min-height: 540px; padding: 38px 26px 28px; }
+    .brand-token { font-size: 8px; }
+    .brand-hero-copy { margin-top: 100px; margin-bottom: 72px; }
+    .brand-hero h1 { font-size: clamp(43px, 13vw, 66px); }
+    .brand-meta { line-height: 1.9; letter-spacing: .09em; }
+    .brand-section { padding: 54px 26px; }
+    .brand-section-heading { align-items: flex-start; flex-direction: column; }
+    .brand-section-note { text-align: left; }
+    .brand-swatch-color { min-height: 120px; }
+    .brand-component-grid { grid-template-columns: 1fr; }
+    .brand-rules-grid { grid-template-columns: 1fr; }
+    .brand-page-footer { align-items: flex-start; flex-direction: column; padding-inline: 26px; }
+    .brand-page-footer p { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-page *, .brand-page *::before, .brand-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
