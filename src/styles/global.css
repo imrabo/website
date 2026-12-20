@@ -482,3 +482,60 @@
 .dark .product-editorial-page {
   color-scheme: dark;
 }
+
+
+/* ImRabo brand system: reusable design tokens and signature UI primitives. */
+:root {
+  --brand-warm-stone: #F7F6F3;
+  --brand-void-ink: #0B0D12;
+  --brand-primary-cobalt: #1646E5;
+  --brand-preview-pink: #FF6BB5;
+  --brand-border: rgb(11 13 18 / .22);
+  --brand-hard-shadow: 4px 4px 0 #0B0D12;
+  --brand-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --brand-display-weight: 800;
+  --brand-display-tracking: -.03em;
+  --brand-meta-tracking: .06em;
+}
+
+/* Canonical brand utility classes. Use these on new brand-facing surfaces. */
+.brand-wordmark { font-weight: 800; letter-spacing: -.03em; }
+.brand-meta, .brand-token, .brand-status, .brand-version, .brand-url-anchor {
+  font-family: var(--brand-mono);
+  font-weight: 600;
+  letter-spacing: var(--brand-meta-tracking);
+  text-transform: uppercase;
+}
+.brand-token, .brand-status, .brand-version {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--brand-void-ink);
+  padding: .55rem .75rem;
+  font-size: .6875rem;
+}
+.brand-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brand-void-ink);
+  border-radius: 14px;
+  background: var(--brand-warm-stone);
+  color: var(--brand-void-ink);
+  box-shadow: var(--brand-hard-shadow);
+  padding: .85rem 1rem;
+  font-family: var(--brand-mono);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: var(--brand-meta-tracking);
+  text-transform: uppercase;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.brand-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--brand-void-ink); }
+.brand-url-anchor { display: inline-flex; justify-content: space-between; gap: 1rem; }
+.brand-beta, .brand-preview { background: var(--brand-preview-pink); color: var(--brand-void-ink); }
+.brand-divider { font-family: var(--brand-mono); letter-spacing: .04em; }
+.brand-divider::before { content: "//"; color: var(--brand-primary-cobalt); margin-inline: .45em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cta { transition: none; }
+}
