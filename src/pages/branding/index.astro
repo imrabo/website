@@ -4,8 +4,8 @@ import { siteUrl } from "../../lib/urls";
 ---
 
 <WebsiteLayout
-  title="ImRabo Brand System — Visual Identity & Typography"
-  description="The ImRabo visual identity, color palette, typography, interface language and reusable brand treatments."
+  title="ImRabo Design System — Brand, Components & Guidelines"
+  description="The ImRabo design system: brand identity, design tokens, accessible UI components, AI and developer patterns, responsive behavior and implementation guidelines."
   path="branding/"
 >
   <main class="brand-page">
@@ -161,6 +161,95 @@ import { siteUrl } from "../../lib/urls";
       </div>
     </section>
 
+    <section class="brand-section brand-foundations" aria-labelledby="foundations-title">
+      <div class="brand-section-heading">
+        <div><p class="brand-index">06 // FOUNDATIONS</p><h2 id="foundations-title">[ DESIGN TOKENS ]</h2></div>
+        <p class="brand-section-note">ONE SOURCE OF TRUTH FOR EVERY SURFACE.</p>
+      </div>
+      <div class="brand-foundation-grid">
+        <article><span class="brand-component-index">COLOR ROLES</span><h3>Semantic tokens</h3><div class="brand-token-list">
+          <p><i class="token-dot token-bg"></i><b>Canvas</b><code>--background</code></p><p><i class="token-dot token-fg"></i><b>Text</b><code>--foreground</code></p><p><i class="token-dot token-primary"></i><b>Action</b><code>--primary</code></p><p><i class="token-dot token-muted"></i><b>Muted</b><code>--muted</code></p><p><i class="token-dot token-success"></i><b>Success</b><code>--status-success</code></p><p><i class="token-dot token-warning"></i><b>Warning</b><code>--status-warning</code></p><p><i class="token-dot token-danger"></i><b>Danger</b><code>--destructive</code></p><p><i class="token-dot token-info"></i><b>Information</b><code>--status-info</code></p>
+        </div></article>
+        <article><span class="brand-component-index">SPACING SCALE</span><h3>Predictable rhythm</h3><div class="brand-spacing-list"><p><code>04</code><i style="--bar:4px"></i></p><p><code>08</code><i style="--bar:8px"></i></p><p><code>12</code><i style="--bar:12px"></i></p><p><code>16</code><i style="--bar:16px"></i></p><p><code>24</code><i style="--bar:24px"></i></p><p><code>32</code><i style="--bar:32px"></i></p><p><code>48</code><i style="--bar:48px"></i></p><p><code>64</code><i style="--bar:64px"></i></p></div></article>
+        <article><span class="brand-component-index">SHAPE & DEPTH</span><h3>Surface language</h3><div class="brand-shape-row"><span>0</span><span>4</span><span>8</span><span>16</span><span>999</span></div><p class="brand-component-description">Use restrained radii for product interfaces. Reserve hard offset shadows for selected brand actions, not every card.</p><div class="brand-depth-row"><span>01</span><span>02</span><span>03</span></div></article>
+        <article><span class="brand-component-index">TYPE SCALE</span><h3>Readable at every size</h3><div class="brand-scale"><p class="scale-display">Aa <small>DISPLAY</small></p><p class="scale-h1">Aa <small>H1</small></p><p class="scale-h2">Aa <small>H2</small></p><p class="scale-body">Aa <small>BODY</small></p><p class="scale-caption">Aa <small>CAPTION / MONO</small></p></div></article>
+      </div>
+      <p class="brand-footnote">TOKENS MUST BE SEMANTIC. COMPONENTS SHOULD NOT HARDCODE BRAND HEX VALUES.</p>
+    </section>
+
+    <section class="brand-section brand-library" aria-labelledby="library-title">
+      <div class="brand-section-heading"><div><p class="brand-index">07 // COMPONENT LIBRARY</p><h2 id="library-title">[ REUSABLE UI ]</h2></div><p class="brand-section-note">DOCUMENT WHAT EXISTS. IDENTIFY WHAT IS MISSING.</p></div>
+      <p class="brand-intro">The website already ships a shared shadcn and Base UI component library. The branding page documents its intended variants and states; it does not create duplicate implementations.</p>
+      <div class="brand-library-grid">
+        <article><span>01 / ACTIONS</span><h3>Buttons & controls</h3><p>Button, icon button, button group, toggle, toggle group, badge, chip and link actions.</p><div class="brand-demo-actions"><span class="demo-button demo-primary">Primary action ↗</span><span class="demo-button demo-secondary">Secondary</span><span class="demo-button demo-outline">Outline</span><span class="demo-button demo-disabled">Disabled</span></div></article>
+        <article><span>02 / INPUT</span><h3>Forms & selection</h3><p>Input, textarea, label, field, select, combobox, checkbox, radio, switch, slider, calendar, OTP and attachment.</p><div class="brand-demo-field"><label for="brand-example-input">WORKSPACE NAME</label><input id="brand-example-input" type="text" value="My workspace" readonly /><small>Helper text / accessible field description</small></div></article>
+        <article><span>03 / NAVIGATION</span><h3>Wayfinding</h3><p>Breadcrumb, navigation menu, sidebar, tabs, pagination, command palette, dropdown and menubar.</p><div class="brand-demo-tabs"><span class="is-active">Overview</span><span>Activity</span><span>Settings</span></div></article>
+        <article><span>04 / DATA</span><h3>Information display</h3><p>Card, table, chart, avatar, item, marker, progress, skeleton, code block, trace and message components.</p><div class="brand-demo-data"><b>2,480 <small>REQUESTS</small></b><span class="brand-demo-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+        <article><span>05 / FEEDBACK</span><h3>System response</h3><p>Alert, toast, spinner, empty state, collapsible, accordion, tooltip, hover card and questionnaire.</p><div class="brand-demo-alert"><b>✓</b><span><strong>Changes saved</strong><small>Your workspace is up to date.</small></span></div></article>
+        <article><span>06 / OVERLAYS</span><h3>Focused interaction</h3><p>Dialog, alert dialog, drawer, sheet, popover, context menu, hover card and resizable panels.</p><div class="brand-demo-overlay"><span>Modal surface</span><span>Drawer panel →</span></div></article>
+      </div>
+      <div class="brand-state-panel"><span class="brand-component-index">INTERACTION STATES / REQUIRED</span><div class="brand-state-list"><span>DEFAULT</span><span>HOVER</span><span>FOCUS</span><span>ACTIVE</span><span>SELECTED</span><span>DISABLED</span><span>LOADING</span><span>ERROR</span><span>SUCCESS</span><span>EXPANDED</span></div></div>
+    </section>
+
+    <section class="brand-section brand-ai" aria-labelledby="ai-title">
+      <div class="brand-section-heading"><div><p class="brand-index">08 // AI WORKSPACE</p><h2 id="ai-title">[ AI INTERFACE PATTERNS ]</h2></div><p class="brand-section-note">BUILT FOR HUMAN + MODEL COLLABORATION.</p></div>
+      <div class="brand-pattern-grid">
+        <article><span>A / CONVERSATION</span><h3>Chat & prompts</h3><p>Message roles, composer, prompt suggestions, streaming state, history, search and response actions.</p></article>
+        <article><span>B / MODEL ROUTING</span><h3>Model & provider</h3><p>Provider selector, model capabilities, context window, token usage, latency and cost indicators.</p></article>
+        <article><span>C / AGENT EXECUTION</span><h3>Tools & approvals</h3><p>Tool call, execution timeline, pending approval, success, timeout, retry and structured result.</p></article>
+        <article><span>D / GENERATED OUTPUT</span><h3>Artifacts & citations</h3><p>Code response, diff viewer, artifact preview, file attachment, citation, copy and regenerate actions.</p></article>
+      </div>
+      <div class="brand-conversation-demo" aria-label="Illustrative AI conversation component">
+        <div class="brand-conversation-head"><span>IMRABO ASSISTANT</span><span class="brand-live"><i></i> READY</span></div>
+        <div class="brand-message brand-message-user"><small>YOU / 09:41</small><p>Summarise the latest deployment.</p></div>
+        <div class="brand-message brand-message-ai"><small>IMRABO / RESPONSE</small><p>Deployment completed successfully. All health checks passed.</p><div class="brand-tool-result"><b>✓ DEPLOYMENT CHECK</b><span>BUILD PASSED // 42s</span><span>HEALTH CHECKS // 5 OF 5</span></div><div class="brand-message-actions"><span>COPY</span><span>REGENERATE</span><span>GOOD RESPONSE</span></div></div>
+        <div class="brand-composer"><span>Ask anything about your project…</span><b>↑</b></div>
+      </div>
+    </section>
+
+    <section class="brand-section brand-dev" aria-labelledby="dev-title">
+      <div class="brand-section-heading"><div><p class="brand-index">09 // DEVELOPER TOOLING</p><h2 id="dev-title">[ TECHNICAL COMPONENTS ]</h2></div><p class="brand-section-note">PRECISION FOR TECHNICAL WORKFLOWS.</p></div>
+      <div class="brand-dev-grid">
+        <article><span>01</span><h3>Code surfaces</h3><p>Syntax-highlighted code, inline code, copy action, diff and line-numbered viewer.</p></article>
+        <article><span>02</span><h3>Terminal & logs</h3><p>Command output, streaming logs, timestamps, severity filters and empty/error states.</p></article>
+        <article><span>03</span><h3>API inspection</h3><p>HTTP method badge, endpoint card, request/response, headers and status code.</p></article>
+        <article><span>04</span><h3>Structured data</h3><p>JSON tree, key-value editor, environment selector and configuration forms.</p></article>
+      </div>
+      <pre class="brand-code-sample"><code><span class="code-muted">// Example: API response treatment</span>
+<span class="code-key">const</span> response = <span class="code-key">await</span> client.models.list();
+
+<span class="code-key">return</span> {
+  status: <span class="code-string">"success"</span>,
+  count: response.data.length
+};</code></pre>
+    </section>
+
+    <section class="brand-section brand-responsive" aria-labelledby="responsive-title">
+      <div class="brand-section-heading"><div><p class="brand-index">10 // RESPONSIVE BEHAVIOR</p><h2 id="responsive-title">[ EVERY SCREEN. ONE SYSTEM. ]</h2></div><p class="brand-section-note">CONTENT FIRST. ADAPTIVE LAYOUTS.</p></div>
+      <div class="brand-breakpoint-grid"><article><span>MOBILE</span><strong>360—639</strong><p>Single column, compact navigation, stacked controls, no page-level horizontal overflow.</p></article><article><span>TABLET</span><strong>640—1023</strong><p>Adaptive two-column grids, collapsible navigation, scrollable data where necessary.</p></article><article><span>DESKTOP</span><strong>1024—1439</strong><p>Full navigation, multi-column workspace and readable content measure.</p></article><article><span>WIDE</span><strong>1440+</strong><p>Constrained content width, balanced whitespace and no stretched reading lines.</p></article></div>
+      <p class="brand-footnote">BREAKPOINTS ARE GUIDANCE, NOT DEVICE DETECTION. LAYOUTS MUST RESPOND TO AVAILABLE SPACE.</p>
+    </section>
+
+    <section class="brand-section brand-accessibility" aria-labelledby="accessibility-title">
+      <div class="brand-section-heading"><div><p class="brand-index">11 // ACCESSIBILITY</p><h2 id="accessibility-title">[ USABLE BY EVERYONE ]</h2></div><p class="brand-section-note">ACCESSIBILITY IS A PRODUCT REQUIREMENT.</p></div>
+      <div class="brand-access-grid">
+        <article><strong>4.5:1</strong><span>Normal text contrast / WCAG AA</span></article><article><strong>3:1</strong><span>Large text and meaningful UI graphics</span></article><article><strong>24px</strong><span>Minimum WCAG 2.2 AA target size, subject to exceptions</span></article><article><strong>100%</strong><span>Core functionality available by keyboard</span></article>
+      </div>
+      <ul class="brand-check-list"><li>Visible focus indicator and logical focus order.</li><li>Programmatic labels, descriptions and validation for form fields.</li><li>Dialog focus management, Escape handling and focus restoration.</li><li>Meaningful image alternatives; decorative graphics hidden from assistive technology.</li><li>Reduced-motion support and no information conveyed by color alone.</li><li>Responsive reflow, text zoom and usable touch targets.</li></ul>
+      <p class="brand-footnote">REFERENCE: WCAG 2.2 AA // TEST WITH KEYBOARD, SCREEN READERS AND AUTOMATED TOOLS.</p>
+    </section>
+
+    <section class="brand-section brand-assets" aria-labelledby="assets-title">
+      <div class="brand-section-heading"><div><p class="brand-index">12 // 3D & MOTION</p><h2 id="assets-title">[ VISUAL EXPRESSION WITH PURPOSE ]</h2></div><p class="brand-section-note">DECORATION MUST NEVER COMPETE WITH TASKS.</p></div>
+      <div class="brand-asset-grid"><article><span>HERO</span><h3>Signature 3D objects</h3><p>Use cobalt geometry and consistent material, scale, light direction and shadow for major brand moments.</p></article><article><span>FEATURE</span><h3>Supporting illustrations</h3><p>Use lightweight objects to explain models, agents and connectors. Keep text and controls unobstructed.</p></article><article><span>PRODUCT</span><h3>Functional interfaces first</h3><p>Dashboards, code editors and dense data views should prioritize clarity over decorative 3D elements.</p></article><article><span>MOTION</span><h3>Purposeful transitions</h3><p>Animate state changes only when helpful. Respect reduced motion and avoid continuous decorative movement.</p></article></div>
+      <div class="brand-asset-rules"><b>ASSET RULES</b><span>ONE LIGHTING LANGUAGE</span><span>CONSISTENT MATERIALS</span><span>NO TEXT OVER BUSY ART</span><span>OPTIMIZED FALLBACKS</span><span>REDUCED MOTION</span></div>
+    </section>
+
+    <section class="brand-section brand-guidelines" aria-labelledby="guidelines-title">
+      <div class="brand-section-heading"><div><p class="brand-index">13 // IMPLEMENTATION</p><h2 id="guidelines-title">[ ENGINEERING GUIDELINES ]</h2></div><p class="brand-section-note">DESIGN AND CODE MUST STAY IN SYNC.</p></div>
+      <div class="brand-guideline-grid"><article><h3>Token naming</h3><p>Prefer semantic names such as surface, text, action, border and status roles. Avoid component-specific hex values.</p></article><article><h3>Component API</h3><p>Document purpose, variants, sizes, props, slots, keyboard behavior and controlled/uncontrolled states.</p></article><article><h3>Composition</h3><p>Reuse shared primitives. Avoid one-off controls and styling overrides that bypass design tokens.</p></article><article><h3>Quality checks</h3><p>Run type checks, responsive review, accessibility checks and visual regression before release.</p></article><article><h3>Contribution</h3><p>Include examples, states, accessibility notes and screenshots when adding or changing a component.</p></article><article><h3>Versioning</h3><p>Record additions, behavior changes, deprecations and migration notes in the changelog.</p></article></div>
+    </section>
+
     <section class="brand-section brand-rules" aria-labelledby="rules-title">
       <div class="brand-section-heading">
         <div>
@@ -303,6 +392,41 @@ import { siteUrl } from "../../lib/urls";
   .brand-page-footer p { margin: 9px 0 0 60px; font-size: 8px; color: rgb(255 255 255 / .72); }
   .brand-footer-link { display: inline-flex; min-width: 145px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / .7); text-decoration: none; }
   .brand-footer-link span { font-size: 16px; }
+  .brand-foundations,.brand-library,.brand-ai,.brand-dev,.brand-responsive,.brand-accessibility,.brand-assets,.brand-guidelines { background: var(--brand-stone); color: var(--brand-ink); }
+  .brand-foundation-grid,.brand-library-grid,.brand-pattern-grid,.brand-dev-grid,.brand-breakpoint-grid,.brand-asset-grid,.brand-guideline-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--brand-ink); border-left:1px solid var(--brand-ink); }
+  .brand-foundation-grid article,.brand-library-grid article,.brand-pattern-grid article,.brand-dev-grid article,.brand-breakpoint-grid article,.brand-asset-grid article,.brand-guideline-grid article { min-width:0; padding:24px; border-right:1px solid var(--brand-ink); border-bottom:1px solid var(--brand-ink); }
+  .brand-foundation-grid h3,.brand-library-grid h3,.brand-pattern-grid h3,.brand-dev-grid h3,.brand-breakpoint-grid h3,.brand-asset-grid h3,.brand-guideline-grid h3 { margin:14px 0 9px; font-size:18px; font-weight:800; letter-spacing:-.04em; }
+  .brand-foundation-grid article > p,.brand-library-grid article > p,.brand-pattern-grid article > p,.brand-dev-grid article > p,.brand-breakpoint-grid article > p,.brand-asset-grid article > p,.brand-guideline-grid article > p { color:rgb(11 13 18 / .7); font-size:13px; line-height:1.7; }
+  .brand-component-index,.brand-library-grid article > span,.brand-pattern-grid article > span,.brand-dev-grid article > span,.brand-breakpoint-grid article > span,.brand-asset-grid article > span { display:block; color:var(--brand-cobalt); font:650 10px var(--brand-mono); letter-spacing:.08em; }
+  .brand-token-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px; margin-top:18px; }
+  .brand-token-list p { display:flex; align-items:center; gap:8px; margin:0; font-size:11px; }
+  .brand-token-list code { margin-left:auto; color:rgb(11 13 18 / .55); font-size:9px; }
+  .token-dot { width:11px; height:11px; border:1px solid rgb(11 13 18 / .18); border-radius:50%; }
+  .token-bg { background:#F7F6F3; }.token-fg { background:#0B0D12; }.token-primary { background:#1646E5; }.token-muted { background:#dededb; }.token-success { background:#087443; }.token-warning { background:#8A4B08; }.token-danger { background:#B42318; }.token-info { background:#165DAD; }
+  .brand-spacing-list { display:grid; gap:8px; margin-top:18px; }.brand-spacing-list p { display:flex; align-items:center; gap:12px; margin:0; }.brand-spacing-list code { width:22px; font-size:10px; }.brand-spacing-list i { display:block; width:var(--bar); height:9px; background:var(--brand-cobalt); }
+  .brand-shape-row,.brand-depth-row { display:flex; align-items:center; gap:10px; margin:25px 0; }.brand-shape-row span { display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--brand-ink); background:white; font:10px var(--brand-mono); }.brand-shape-row span:nth-child(2){border-radius:4px}.brand-shape-row span:nth-child(3){border-radius:8px}.brand-shape-row span:nth-child(4){border-radius:16px}.brand-shape-row span:nth-child(5){border-radius:50%}.brand-depth-row span { display:grid; width:44px; height:44px; place-items:center; background:var(--brand-stone); border:1px solid var(--brand-ink); box-shadow:3px 3px 0 var(--brand-ink); font:10px var(--brand-mono); }.brand-depth-row span:nth-child(2){box-shadow:5px 5px 0 var(--brand-ink)}.brand-depth-row span:nth-child(3){box-shadow:8px 8px 0 var(--brand-ink)}
+  .brand-scale { margin-top:14px; }.brand-scale p { display:flex; align-items:baseline; gap:15px; margin:6px 0; line-height:1.1; }.brand-scale small { font:9px var(--brand-mono); color:#656565; }.scale-display{font-size:32px;font-weight:850}.scale-h1{font-size:26px;font-weight:800}.scale-h2{font-size:21px;font-weight:750}.scale-body{font-size:16px}.scale-caption{font:11px var(--brand-mono)}
+  .brand-intro { max-width:740px; margin:-10px 0 26px; color:rgb(11 13 18 / .72); font-size:14px; line-height:1.8; }
+  .brand-demo-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }.demo-button { display:inline-flex; align-items:center; min-height:36px; padding:8px 12px; border:1px solid var(--brand-ink); font:650 10px var(--brand-mono); }.demo-primary{background:var(--brand-cobalt);color:white;border-color:var(--brand-cobalt)}.demo-secondary{background:#e8e7e3}.demo-outline{background:transparent}.demo-disabled{opacity:.42;cursor:not-allowed}
+  .brand-demo-field { display:grid; gap:7px; margin-top:18px; max-width:360px; }.brand-demo-field label { font:650 9px var(--brand-mono); letter-spacing:.07em; }.brand-demo-field input { width:100%; min-height:40px; padding:9px 11px; border:1px solid #777; border-radius:4px; background:white; color:#0B0D12; font-size:13px; }.brand-demo-field small { color:#595959; font-size:10px; }
+  .brand-demo-tabs { display:flex; gap:18px; margin-top:24px; border-bottom:1px solid rgb(11 13 18 / .25); font-size:12px; }.brand-demo-tabs span { padding:9px 0; color:#666; }.brand-demo-tabs .is-active { border-bottom:2px solid var(--brand-cobalt); color:var(--brand-cobalt); font-weight:700; }
+  .brand-demo-data { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:24px; }.brand-demo-data b { font-size:28px; letter-spacing:-.06em; }.brand-demo-data small { display:block; font:9px var(--brand-mono); letter-spacing:.08em; }.brand-demo-chart { display:flex; height:42px; align-items:end; gap:4px; }.brand-demo-chart i { width:8px; height:var(--h,20px); background:var(--brand-cobalt); }.brand-demo-chart i:nth-child(1){--h:13px}.brand-demo-chart i:nth-child(2){--h:22px}.brand-demo-chart i:nth-child(3){--h:17px}.brand-demo-chart i:nth-child(4){--h:34px}.brand-demo-chart i:nth-child(5){--h:26px}.brand-demo-chart i:nth-child(6){--h:40px}.brand-demo-chart i:nth-child(7){--h:31px}.brand-demo-chart i:nth-child(8){--h:42px}
+  .brand-demo-alert { display:flex; gap:12px; align-items:center; margin-top:22px; padding:12px; border:1px solid #087443; background:#eef8f1; color:#075b34; }.brand-demo-alert > b { display:grid; width:24px; height:24px; place-items:center; border-radius:50%; background:#087443; color:white; }.brand-demo-alert strong,.brand-demo-alert small { display:block; }.brand-demo-alert strong{font-size:12px}.brand-demo-alert small{font-size:10px}
+  .brand-demo-overlay { display:flex; gap:8px; margin-top:24px; }.brand-demo-overlay span { padding:11px; border:1px solid var(--brand-ink); background:white; font-size:10px; }
+  .brand-state-panel { margin-top:28px; padding:20px; border:1px solid var(--brand-ink); }.brand-state-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }.brand-state-list span,.brand-asset-rules span { padding:8px 10px; border:1px solid rgb(11 13 18 / .4); font:600 9px var(--brand-mono); letter-spacing:.06em; }
+  .brand-ai { background:var(--brand-ink); color:var(--brand-stone); }.brand-ai .brand-index {color:var(--brand-pink)}.brand-ai .brand-section-note {color:rgb(247 246 243 / .6)}.brand-pattern-grid {border-color:rgb(247 246 243 / .3)}.brand-pattern-grid article {border-color:rgb(247 246 243 / .3)}.brand-pattern-grid article > span {color:var(--brand-pink)}.brand-pattern-grid article > p {color:rgb(247 246 243 / .66)}
+  .brand-conversation-demo { max-width:760px; margin:30px auto 0; padding:18px; border:1px solid rgb(247 246 243 / .3); background:#151820; }.brand-conversation-head {display:flex;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid rgb(247 246 243 / .16);font:600 9px var(--brand-mono);letter-spacing:.08em}.brand-live{color:#76ddb0}.brand-live i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#76ddb0}.brand-message{max-width:90%;margin-top:18px;padding:13px;border:1px solid rgb(247 246 243 / .18);}.brand-message small{font:9px var(--brand-mono);letter-spacing:.07em;color:#aeb5c4}.brand-message p{margin:8px 0 0;font-size:13px;line-height:1.6;color:#f7f6f3}.brand-message-user{margin-left:auto;background:#202a45}.brand-message-ai{background:#191d25}.brand-tool-result{display:grid;gap:7px;margin-top:14px;padding:12px;border-left:2px solid #76ddb0;background:#11151c;color:#d5e7dd;font:9px var(--brand-mono)}.brand-tool-result b{color:#76ddb0}.brand-message-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;color:#aeb5c4;font:8px var(--brand-mono)}.brand-composer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:12px;border:1px solid rgb(247 246 243 / .3);color:#8f96a3;font-size:12px}.brand-composer b{display:grid;width:27px;height:27px;place-items:center;background:var(--brand-cobalt);color:white}
+  .brand-dev {background:#e9e8e4}.brand-code-sample{max-width:780px;margin:28px 0 0;padding:22px;overflow:auto;border:1px solid var(--brand-ink);background:#0B0D12;color:#f7f6f3;font:12px/1.8 var(--brand-mono)}.code-muted{color:#9299a8}.code-key{color:#91b3ff}.code-string{color:#85d8ab}
+  .brand-breakpoint-grid article strong {display:block;margin:15px 0 8px;font-size:26px;letter-spacing:-.05em}.brand-breakpoint-grid article p{margin-bottom:0}
+  .brand-access-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--brand-ink)}.brand-access-grid article{padding:20px;border-right:1px solid var(--brand-ink)}.brand-access-grid article:last-child{border-right:0}.brand-access-grid strong{display:block;font-size:30px;letter-spacing:-.05em;color:var(--brand-cobalt)}.brand-access-grid span{display:block;margin-top:8px;font-size:11px;line-height:1.6}.brand-check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:25px 0 0;padding-left:18px;color:rgb(11 13 18 / .78);font-size:13px;line-height:1.7}
+  .brand-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-asset-rules{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}.brand-asset-rules b{margin-right:10px;font:650 10px var(--brand-mono)}
+  .brand-guideline-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .brand-library .brand-section-heading,.brand-foundations .brand-section-heading,.brand-responsive .brand-section-heading,.brand-accessibility .brand-section-heading,.brand-assets .brand-section-heading,.brand-guidelines .brand-section-heading,.brand-dev .brand-section-heading { align-items:end; }
+  .brand-section :is(a,button,input):focus-visible {outline:3px solid var(--brand-cobalt);outline-offset:3px}
+  .brand-section :is(input,button,a) {max-width:100%}
+  @media (max-width:850px) { .brand-guideline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-access-grid article:nth-child(2){border-right:0}.brand-access-grid article:nth-child(-n+2){border-bottom:1px solid var(--brand-ink)} }
+  @media (max-width:560px) { .brand-foundation-grid,.brand-library-grid,.brand-pattern-grid,.brand-dev-grid,.brand-breakpoint-grid,.brand-asset-grid,.brand-guideline-grid{grid-template-columns:1fr}.brand-token-list{grid-template-columns:1fr}.brand-check-list{grid-template-columns:1fr}.brand-access-grid{grid-template-columns:1fr}.brand-access-grid article{border-right:0;border-bottom:1px solid var(--brand-ink)}.brand-access-grid article:last-child{border-bottom:0}.brand-demo-data{align-items:flex-start;flex-direction:column}.brand-message{max-width:100%}.brand-state-list span{font-size:8px}.brand-foundation-grid article,.brand-library-grid article,.brand-pattern-grid article,.brand-dev-grid article,.brand-breakpoint-grid article,.brand-asset-grid article,.brand-guideline-grid article{padding:20px} }
+  @media (prefers-reduced-motion: reduce) { .brand-page *, .brand-page *::before, .brand-page *::after { animation:none!important;transition:none!important;scroll-behavior:auto!important } }
   @media (max-width: 850px) {
     .brand-hero { min-height: 560px; }
     .brand-hero-top { align-items: flex-start; flex-direction: column; }
