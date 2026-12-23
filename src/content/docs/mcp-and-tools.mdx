@@ -1,0 +1,33 @@
+---
+title: MCP and tools
+description: Understand Model Context Protocol configuration and current connector limitations.
+order: 7
+category: Developer guides
+draft: false
+---
+
+## What MCP provides
+
+The Model Context Protocol (MCP) is a protocol for connecting AI applications to external tools and resources. An MCP server may expose tools, resources or prompts according to its implementation.
+
+## ImRabo configuration scope
+
+ImRabo documents local/catalog-backed MCP server configuration. The current backend does not expose complete customer CRUD endpoints for MCP server configurations or connector management. A public connector registry or listing does not prove that a connector is installable or remotely managed from an ImRabo account.
+
+## Configure safely
+
+- Use trusted server implementations and review their source.
+- Grant only the permissions required for the task.
+- Understand whether a tool reads data, writes data or triggers an external action.
+- Keep credentials in the supported local secret/configuration mechanism.
+- Review tool output before acting on it.
+
+## Troubleshooting
+
+Confirm that the server is compatible with the installed client, that its process can start, and that required environment variables are present. Do not publish environment values or credentials in logs or issues.
+
+## References
+
+- [Model Context Protocol documentation](https://modelcontextprotocol.io/)
+- [ImRabo application repository](https://github.com/imrabo/app)
+- [ImRabo backend repository](https://github.com/imrabo/backend)

@@ -1,69 +1,28 @@
 ---
 import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
 import { getApplicationReleases, formatAssetSize, formatReleaseDate, findAsset } from "../../lib/releases";
-
+import { Download, Monitor, Smartphone, Terminal, Apple, ArrowUpRight } from "lucide-react";
 const { android, desktop } = await getApplicationReleases();
 const androidApk = findAsset(android, ".apk");
-const hasLinux = Boolean(findAsset(desktop, ".appimage") || findAsset(desktop, ".deb") || findAsset(desktop, ".rpm"));
-const hasWindows = Boolean(findAsset(desktop, ".exe"));
+const windows = findAsset(desktop, ".exe");
+const appImage = findAsset(desktop, ".appimage");
+const deb = findAsset(desktop, ".deb");
+const rpm = findAsset(desktop, ".rpm");
 ---
-
-<WebsiteLayout title="Download ImRabo applications" description="Download the latest published ImRabo desktop release and Android preview APK directly from official GitHub Releases." path="download/">
-  <div class="space-y-14">
-    <section class="border-b border-border bg-muted/30">
-      <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
-        <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">IMRABO DOWNLOADS</p>
-        <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">Get ImRabo on your devices<span class="text-primary">.</span></h1>
-        <p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">Release information is read directly from the official ImRabo GitHub repositories. Stable releases and preview builds are labelled separately.</p>
-      </div>
+<WebsiteLayout title="Download ImRabo" description="One place for official ImRabo application downloads, platform availability and release verification." path="download/">
+  <div class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+    <header class="max-w-3xl"><p class="text-xs font-semibold uppercase tracking-[.18em] text-primary">IMRABO APPLICATIONS</p><h1 class="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">Get ImRabo for your devices.</h1><p class="mt-5 text-base leading-8 text-muted-foreground">Official release links, supported platforms and installation status in one place. Stable desktop releases and mobile previews are labelled separately.</p></header>
+    <section id="desktop" class="mt-12 scroll-mt-24 rounded-xl border border-border bg-card p-6 md:p-8"><div class="flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-wider text-primary">DESKTOP APPLICATION</p><h2 class="mt-2 text-2xl font-semibold">ImRabo Desktop</h2><p class="mt-2 text-sm text-muted-foreground">Windows x64 and Linux x86_64 release packages.</p></div>{desktop && <span class="rounded-md border border-border bg-muted px-3 py-1.5 text-xs">{desktop.tag} · {formatReleaseDate(desktop.publishedAt)}</span>}</div>
+      <div class="mt-7 grid gap-4 md:grid-cols-2">
+        <article class="rounded-lg border border-border p-5"><h3 class="flex items-center gap-2 font-semibold"><Monitor size={18}/> Windows</h3>{windows ? <><p class="mt-2 text-sm text-muted-foreground">Windows x64 installer · {formatAssetSize(windows.size)}</p><a href={windows.downloadUrl} class="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Download installer <Download size={15}/></a></> : <p class="mt-2 text-sm text-muted-foreground">No Windows installer found in the latest stable release.</p>}</article>
+        <article class="rounded-lg border border-border p-5"><h3 class="flex items-center gap-2 font-semibold"><Terminal size={18}/> Linux x86_64</h3><p class="mt-2 text-sm text-muted-foreground">Choose the package supported by your distribution.</p><div class="mt-5 flex flex-wrap gap-2">{appImage && <a href={appImage.downloadUrl} class="rounded-md border border-border px-3 py-2 text-sm hover:bg-accent">AppImage · {formatAssetSize(appImage.size)}</a>}{deb && <a href={deb.downloadUrl} class="rounded-md border border-border px-3 py-2 text-sm hover:bg-accent">DEB · {formatAssetSize(deb.size)}</a>}{rpm && <a href={rpm.downloadUrl} class="rounded-md border border-border px-3 py-2 text-sm hover:bg-accent">RPM · {formatAssetSize(rpm.size)}</a>}{!appImage && !deb && !rpm && <span class="text-sm text-muted-foreground">No Linux packages found in the latest stable release.</span>}</div></article>
+      </div><p class="mt-5 text-xs leading-6 text-muted-foreground">Verify downloaded packages using the checksum files attached to the official release. Compatibility depends on operating system version, architecture and distribution dependencies.</p><a href={desktop?.url ?? "https://github.com/imrabo/desktop/releases"} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">All desktop releases <ArrowUpRight size={14}/></a>
     </section>
-
-    <section class="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-2 md:px-10 lg:px-12">
-      <article class="flex flex-col rounded-2xl border border-border bg-card p-7">
-        <p class="text-xs font-semibold uppercase tracking-widest text-primary">MOBILE · ANDROID PREVIEW</p>
-        <h2 class="mt-4 text-2xl font-bold text-foreground">ImRabo for Android</h2>
-        <p class="mt-3 flex-1 text-sm leading-7 text-muted-foreground">The latest Android APK published by the app repository. The current automated Android channel is a prerelease, not a stable Play Store release.</p>
-        {android && androidApk ? (
-          <>
-            <div class="mt-7 rounded-xl bg-muted/50 p-4">
-              <p class="text-xs text-muted-foreground">Latest Android preview · {android.tag}</p>
-              <p class="mt-1 text-sm font-semibold text-foreground">{android.name}</p>
-              <p class="mt-1 text-xs text-muted-foreground">Published {formatReleaseDate(android.publishedAt)} · {formatAssetSize(androidApk.size)} · Preview</p>
-            </div>
-            <a href={androidApk.downloadUrl} class="mt-6 inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-85">Download Android APK</a>
-            <a href="/download/mobile/" class="mt-4 text-center text-sm font-semibold text-primary hover:underline">Mobile release details <span aria-hidden="true">→</span></a>\n            <a href={android.url} target="_blank" rel="noopener noreferrer" class="mt-2 text-center text-sm font-semibold text-primary hover:underline">GitHub release notes and assets <span aria-hidden="true">→</span></a>
-          </>
-        ) : (
-          <p class="mt-7 rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">No Android APK release is currently available. Check the <a class="font-semibold text-primary hover:underline" href="https://github.com/imrabo/app/releases">Android release history</a>.</p>
-        )}
-      </article>
-
-      <article class="flex flex-col rounded-2xl border border-border bg-card p-7">
-        <p class="text-xs font-semibold uppercase tracking-widest text-primary">DESKTOP · WINDOWS AND LINUX</p>
-        <h2 class="mt-4 text-2xl font-bold text-foreground">ImRabo Desktop</h2>
-        <p class="mt-3 flex-1 text-sm leading-7 text-muted-foreground">The latest stable desktop release, with available packages determined from the release assets published by GitHub Actions.</p>
-        {desktop ? (
-          <>
-            <div class="mt-7 rounded-xl bg-muted/50 p-4">
-              <p class="text-xs text-muted-foreground">Latest stable desktop release</p>
-              <p class="mt-1 text-sm font-semibold text-foreground">{desktop.tag}</p>
-              <p class="mt-1 text-xs text-muted-foreground">Published {formatReleaseDate(desktop.publishedAt)} · Stable</p>
-              <p class="mt-1 text-xs text-muted-foreground">{hasWindows ? "Windows x64" : "Windows installer not in this release"} · {hasLinux ? "Linux x86_64" : "Linux packages not in this release"}</p>
-            </div>
-            <a href="/download/desktop/" class="mt-6 inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-85">Choose desktop package</a>
-            <a href={desktop.url} target="_blank" rel="noopener noreferrer" class="mt-4 text-center text-sm font-semibold text-primary hover:underline">View {desktop.tag} release assets <span aria-hidden="true">→</span></a>
-          </>
-        ) : (
-          <p class="mt-7 rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">No stable desktop release is currently available. Check the <a class="font-semibold text-primary hover:underline" href="https://github.com/imrabo/desktop/releases">desktop release history</a>.</p>
-        )}
-      </article>
+    <section id="mobile" class="mt-6 scroll-mt-24 rounded-xl border border-border bg-card p-6 md:p-8"><div class="flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-wider text-primary">MOBILE APPLICATION</p><h2 class="mt-2 text-2xl font-semibold">ImRabo for Android</h2><p class="mt-2 text-sm text-muted-foreground">Android APK distribution through GitHub Releases.</p></div><span class="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-700">Preview</span></div>
+      {android && androidApk ? <div class="mt-6 rounded-lg bg-muted/40 p-5"><p class="text-sm font-semibold">{android.name} · {android.tag}</p><p class="mt-1 text-xs text-muted-foreground">Published {formatReleaseDate(android.publishedAt)} · {formatAssetSize(androidApk.size)}</p><a href={androidApk.downloadUrl} class="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Download Android APK <Download size={15}/></a><a href={android.url} target="_blank" rel="noopener noreferrer" class="ml-4 inline-flex text-sm font-semibold text-primary hover:underline">Release notes ↗</a></div> : <p class="mt-5 text-sm text-muted-foreground">No Android APK is currently available in the latest release records. Check the <a class="text-primary underline" href="https://github.com/imrabo/app/releases">official releases</a>.</p>}
+      <p class="mt-4 text-xs leading-6 text-muted-foreground">This is a preview channel, not a stable Google Play release. No public iOS App Store release is currently listed.</p>
     </section>
-
-    <section class="mx-auto max-w-7xl px-6 md:px-10 lg:px-12">
-      <div class="rounded-2xl border border-border bg-muted/30 p-6 md:p-8">
-        <h2 class="text-lg font-semibold text-foreground">Other platforms</h2>
-        <p class="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">An iOS App Store build and macOS installer are not currently listed as published releases. Release availability can change as new production builds are published.</p>
-      </div>
-    </section>
+    <section class="mt-6 grid gap-4 sm:grid-cols-2"><div class="rounded-lg border border-border p-5"><h3 class="flex items-center gap-2 font-semibold"><Apple size={18}/> macOS</h3><p class="mt-2 text-sm leading-6 text-muted-foreground">No public macOS installer is currently listed in the official desktop releases.</p></div><div class="rounded-lg border border-border p-5"><h3 class="flex items-center gap-2 font-semibold"><Smartphone size={18}/> iOS</h3><p class="mt-2 text-sm leading-6 text-muted-foreground">No public iOS App Store release is currently listed.</p></div></section>
+    <section class="mt-12 border-t border-border pt-8"><h2 class="text-xl font-semibold">Installation and troubleshooting</h2><p class="mt-2 text-sm leading-7 text-muted-foreground">Follow the <a href="/docs/installation/" class="font-medium text-primary hover:underline">installation guide</a> for package-specific steps, checksum verification and safe upgrade guidance. Read <a href="/docs/" class="font-medium text-primary hover:underline">the documentation</a> for setup and product information.</p></section>
   </div>
 </WebsiteLayout>

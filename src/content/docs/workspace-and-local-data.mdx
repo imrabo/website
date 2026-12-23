@@ -1,0 +1,29 @@
+---
+title: Workspace and local data
+description: Understand local-first data, project context and cross-device synchronization boundaries.
+order: 5
+category: Core concepts
+draft: false
+---
+
+## Local-first behavior
+
+The ImRabo application repositories describe local-first data stores for working context and application resources. Exact data stored locally depends on the installed client and release.
+
+## Do not assume cloud synchronization
+
+The current backend does not expose complete customer APIs for all local resources. Provider configurations, model profiles, MCP server settings and memory documents should not be assumed to synchronize to a cloud account.
+
+A local record visible in one installation does not prove that it is available on another device.
+
+## Identifier contracts
+
+The documented backend contract includes numeric workspace, agent and conversation IDs, while team IDs are MongoDB ObjectId strings. Do not interchange these identifiers or coerce them into a common type without following the API schema.
+
+## Backups and data safety
+
+Before reinstalling or removing an application, identify the current release data directory and make a backup using supported operating-system procedures. Public documentation does not currently define one universal cross-platform backup and restore workflow.
+
+## Verify
+
+Check the README and source for the exact application release: [ImRabo app](https://github.com/imrabo/app) and [ImRabo Desktop](https://github.com/imrabo/desktop).

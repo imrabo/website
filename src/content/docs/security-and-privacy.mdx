@@ -1,0 +1,29 @@
+---
+title: Security and privacy
+description: Apply safe credential, data and tool-use practices when using ImRabo.
+order: 11
+category: Trust and security
+draft: false
+---
+
+## Protect credentials
+
+Keep account credentials, provider API keys and access tokens out of source code, screenshots, logs, prompts and public issue reports. Use the supported application configuration mechanism and rotate credentials after suspected exposure.
+
+## Review tool permissions
+
+Before connecting a tool or MCP server, inspect its source, permissions and side effects. Limit access to the minimum required and require human review for consequential external actions.
+
+## Local data
+
+ImRabo clients are documented as local-first in relevant application repositories. Local storage behavior and backup procedures vary by client and release. Do not assume local data is encrypted, synchronized or backed up unless the relevant implementation documents those guarantees.
+
+## Production integrations
+
+Use HTTPS, validate inputs, handle authorization errors, and avoid logging secrets. Follow the backend current authentication and authorization contract.
+
+## Security reports
+
+Do not publish exploitable vulnerabilities or sensitive information in public issues. Use the security reporting instructions in the relevant official repository.
+
+For legal information, review the [Privacy Policy](/privacy/) and [Terms](/terms/).

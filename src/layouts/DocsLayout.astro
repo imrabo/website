@@ -1,102 +1,37 @@
 ---
 import WebsiteLayout from "./WebsiteLayout.astro";
+import { getCollection } from "astro:content";
 import { siteUrl } from "../lib/urls";
-
-interface Props {
-  title?: string;
-  description?: string;
-  path?: string;
-}
-
-const {
-  title = "Documentation",
-  description = "ImRabo developer documentation.",
-  path = "docs/",
-} = Astro.props;
-
-const currentPath = Astro.url.pathname.replace(/\/+$/, "");
-
-const sidebarLinks = [
-  { label: "Overview", href: "docs/" },
-  { label: "Getting started", href: "docs/getting-started/" },
-  { label: "Installation", href: "docs/installation/" },
-];
-
-const isActive = (href: string) => {
-  const targetPath = new URL(siteUrl(href), Astro.url).pathname.replace(
-    /\/+$/,
-    "",
-  );
-  return currentPath === targetPath;
-};
+interface Props { title?: string; description?: string; path?: string; }
+const { title = "Documentation", description = "ImRabo product and developer documentation.", path = "docs/" } = Astro.props;
+const entries = (await getCollection("docs", ({ data }) => !data.draft)).sort((a,b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const groups = [...new Set(entries.map((entry) => entry.data.category ?? "Guides"))].map((category) => ({ category, items: entries.filter((entry) => (entry.data.category ?? "Guides") === category) }));
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/docs";
+const activeSlug = path.replace(/^docs\/?/, "").replace(/\/$/, "");
 ---
-
-<WebsiteLayout title={title} description={description} path={path}>
-  <div class="docs-layout">
-  <section class="border-b border-border bg-muted/30">
-    <div class="mx-auto max-w-[1120px] px-6 py-12 md:px-8 md:py-14">
-      <p class="mb-4 text-sm font-semibold tracking-widest text-primary">
-        DEVELOPER CENTER
-      </p>
-
-      <h1 class="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-        {title}
-        <span class="text-primary">.</span>
-      </h1>
-
-      <p class="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-        {description}
-      </p>
-    </div>
-  </section>
-
-  <section class="bg-background">
-    <div class="mx-auto grid max-w-[1120px] grid-cols-1 gap-8 px-6 py-10 md:px-8 lg:grid-cols-[200px_minmax(0,760px)] lg:gap-12">
-      <aside class="lg:sticky lg:top-8 lg:h-fit">
-        <div class="rounded-md border border-border bg-background p-4">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Documentation
-          </h2>
-
-          <nav
-            aria-label="Documentation navigation"
-            class="flex flex-col gap-1"
-          >
-            {sidebarLinks.map((link) => (
-              <a
-                href={siteUrl(link.href)}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                class:list={[
-                  "rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
-                  isActive(link.href)
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-                ]}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </aside>
-
-      <article class="min-w-0">
-        <div
-          class="prose prose-neutral max-w-none dark:prose-invert
-          prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground
-          prose-p:leading-7 prose-p:text-muted-foreground
-          prose-a:font-medium prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-          prose-strong:text-foreground
-          prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-1 prose-code:text-foreground
-          prose-pre:overflow-x-auto prose-pre:rounded-md prose-pre:border prose-pre:border-border prose-pre:bg-muted
-          prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground
-          prose-th:text-foreground prose-td:text-muted-foreground
-          prose-hr:border-border"
-        >
-          <slot />
-        </div>
-      </article>
-    </div>
-  </section>
+<WebsiteLayout title={title + " — ImRabo Docs"} description={description} path={path}>
+  <div class="border-b border-border bg-background"><div class="mx-auto flex max-w-[1440px] items-center gap-2 px-5 py-3 text-xs text-muted-foreground md:px-8"><a href={siteUrl("")} class="hover:text-foreground">ImRabo</a><span>/</span><a href={siteUrl("docs/")} class="hover:text-foreground">Docs</a>{activeSlug && <><span>/</span><span class="truncate text-foreground">{title}</span></>}</div></div>
+  <div class="mx-auto grid min-h-[75vh] max-w-[1440px] grid-cols-1 lg:grid-cols-[260px_minmax(0,760px)_220px] lg:gap-10 xl:gap-14">
+    <aside class="border-b border-border px-5 py-6 lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-6 lg:py-8">
+      <a href={siteUrl("docs/")} class="mb-5 block text-sm font-semibold text-foreground">Documentation home</a>
+      <label class="mb-5 block"><span class="sr-only">Filter documentation</span><input type="search" placeholder="Filter documentation..." data-doc-search class="w-full rounded-md border border-border bg-muted/40 px-3 py-2.5 text-sm outline-none placeholder:text-muted-foreground focus:border-primary" /></label>
+      <nav aria-label="Documentation sidebar" class="space-y-6" data-doc-nav>
+        {groups.map((group) => <section><h2 class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-[.14em] text-muted-foreground">{group.category}</h2><div class="space-y-0.5">{group.items.map((entry) => { const href = siteUrl("docs/" + entry.id + "/"); const active = currentPath === new URL(href, Astro.url).pathname.replace(/\/$/, ""); return <a href={href} data-doc-link class:list={["block rounded-md px-3 py-2 text-[13px] transition-colors", active ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:bg-accent hover:text-foreground"]} aria-current={active ? "page" : undefined}>{entry.data.title}</a>; })}</div></section>)}
+      </nav>
+      <p class="mt-8 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">Documentation is version-aware. Confirm release-specific behavior before applying instructions to production systems.</p>
+    </aside>
+    <main class="min-w-0 px-5 py-9 md:px-8 lg:px-0 lg:py-12">
+      <header class="mb-9 border-b border-border pb-8"><p class="text-[11px] font-semibold uppercase tracking-[.16em] text-primary">IMRABO DOCUMENTATION</p><h1 class="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{title}</h1><p class="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">{description}</p></header>
+      <article class="docs-prose prose prose-neutral max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-p:leading-7 prose-p:text-muted-foreground prose-a:font-medium prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-1 prose-code:text-foreground prose-pre:overflow-x-auto prose-pre:rounded-lg prose-pre:border prose-pre:border-border prose-pre:bg-muted prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-th:text-foreground prose-td:text-muted-foreground prose-hr:border-border"><slot /></article>
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm"><a href={siteUrl("docs/")} class="font-medium text-muted-foreground hover:text-primary">← Documentation home</a><a href="https://github.com/imrabo" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Edit or report an issue ↗</a></div>
+    </main>
+    <aside class="hidden px-4 py-12 lg:block"><div class="sticky top-24"><p class="mb-4 text-[11px] font-semibold uppercase tracking-[.14em] text-muted-foreground">On this page</p><nav data-doc-toc class="space-y-2 border-l border-border pl-3 text-xs text-muted-foreground"><p>Headings will appear here</p></nav></div></aside>
   </div>
 </WebsiteLayout>
+<script>
+const search = document.querySelector<HTMLInputElement>("[data-doc-search]");
+const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-doc-link]"));
+search?.addEventListener("input", () => { const q = search.value.trim().toLowerCase(); links.forEach((link) => { link.hidden = !link.textContent?.toLowerCase().includes(q); }); });
+const article = document.querySelector(".docs-prose"); const toc = document.querySelector<HTMLElement>("[data-doc-toc]");
+if (article && toc) { const headings = Array.from(article.querySelectorAll<HTMLElement>("h2, h3")); if (headings.length) { toc.innerHTML = ""; headings.forEach((heading, index) => { if (!heading.id) heading.id = heading.textContent?.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "section-" + (index+1); const link = document.createElement("a"); link.href = "#" + heading.id; link.textContent = heading.textContent ?? "Section"; link.className = "block hover:text-primary " + (heading.tagName === "H3" ? "pl-3" : "font-medium"); toc.append(link); }); } else toc.innerHTML = "<p>No section headings</p>"; }
+</script>

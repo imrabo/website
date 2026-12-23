@@ -1,0 +1,38 @@
+---
+title: Model provider configuration
+description: Configure supported model providers and Bring Your Own Key credentials safely.
+order: 4
+category: Configuration
+draft: false
+---
+
+## Provider configuration
+
+ImRabo applications support local provider configuration and Bring Your Own Key (BYOK) workflows. Provider catalogs, supported model identifiers, authentication requirements and request parameters vary by application release.
+
+## Configure a provider
+
+1. Open provider or model configuration in the installed application.
+2. Select a provider supported by that release.
+3. Enter the API key directly into the application configuration UI.
+4. Select a model identifier documented by the provider.
+5. Save the configuration and run a minimal test request.
+6. Review provider usage and billing in the provider account.
+
+## Credential handling
+
+Treat provider API keys as secrets. Do not put keys in source code, public issue reports, screenshots, shared project files or website forms. Rotate a key if it is exposed.
+
+## Billing
+
+BYOK model inference is billed by the model provider. An ImRabo subscription, if applicable, is separate from provider usage charges.
+
+## Current limitations
+
+Provider configuration and model profiles are documented as local-first application resources. Do not assume they synchronize to an ImRabo cloud account or are available through a customer cloud API unless the current backend contract confirms it.
+
+## References
+
+- [ImRabo application repository](https://github.com/imrabo/app)
+- [ImRabo desktop repository](https://github.com/imrabo/desktop)
+- [ImRabo backend repository](https://github.com/imrabo/backend)

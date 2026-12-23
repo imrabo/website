@@ -1,0 +1,32 @@
+---
+title: Command-line interface
+description: Install and validate the published ImRabo CLI package.
+order: 8
+category: Developer guides
+draft: false
+---
+
+## Package
+
+The CLI package name referenced by the project is @imrabo/cli. Verify that the package is public and that the latest release supports your runtime before installing it.
+
+## Before installing
+
+Check current npm package metadata for its Node.js engine range, operating-system support and release version. Do not assume the CLI supports the same features as desktop or mobile applications.
+
+## Install
+
+If the package is publicly available and its current README recommends a global npm installation, the command is:
+
+    npm install --global @imrabo/cli
+
+If the package README specifies a different installation method or runtime requirement, follow that source instead.
+
+## Verify
+
+Check the installed package version and invoke the CLI help command documented by the package. If a command is unavailable, consult the matching package release rather than relying on examples for another version.
+
+## Source of truth
+
+- [ImRabo CLI on npm](https://www.npmjs.com/package/@imrabo/cli)
+- [ImRabo GitHub organization](https://github.com/imrabo)

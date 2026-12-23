@@ -1,0 +1,34 @@
+---
+title: API reference and integration boundaries
+description: Find the authoritative API schema and understand current backend coverage.
+order: 9
+category: Developer references
+draft: false
+---
+
+## API source of truth
+
+The backend repository is the authoritative source for customer API routes, request and response schemas, authentication requirements and error behavior. Use its current OpenAPI specification or route definitions when implementing a client.
+
+## Authentication
+
+The documented customer authentication lifecycle includes registration, verification, login, refresh and logout. Consult the backend schema for exact paths, payloads, status codes and token behavior.
+
+## Resource identifiers
+
+Workspace, agent and conversation identifiers are numeric in the documented backend contract. Team identifiers are MongoDB ObjectId strings. Preserve the declared types end-to-end.
+
+## Coverage limitations
+
+Do not infer API support from a UI feature or a public registry. Current backend documentation notes incomplete customer APIs for provider configurations, model profiles, MCP server settings, memory documents and connector CRUD.
+
+## Integration checklist
+
+- Read the current OpenAPI schema.
+- Confirm authentication and required scopes.
+- Use exact identifier types.
+- Handle pagination, rate limits and errors as specified.
+- Never log credentials or sensitive payloads.
+- Test against the intended environment.
+
+[Open the ImRabo backend repository](https://github.com/imrabo/backend).

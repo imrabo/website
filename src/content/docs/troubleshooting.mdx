@@ -1,0 +1,30 @@
+---
+title: Troubleshooting
+description: Diagnose installation, application, provider and connectivity issues.
+order: 10
+category: Support
+draft: false
+---
+
+## Start with the basics
+
+Record the installed application version, operating system, CPU architecture and exact steps that reproduce the issue. Check release notes for known limitations.
+
+## Installation problems
+
+- Confirm that the package matches your operating system and architecture.
+- Verify the download using the checksum published with the release.
+- For Linux, confirm the package format and required system libraries.
+- For Android previews, review release notes and installation permissions.
+
+## Provider request failures
+
+Check provider status, API key validity, account quota, model identifier and network connectivity. Provider errors and usage limits are managed by the provider; do not assume they indicate an ImRabo subscription issue.
+
+## Authentication problems
+
+Check the current backend authentication contract and token refresh behavior. Sign out and re-authenticate if appropriate. Never include tokens or passwords in a public issue.
+
+## Report a reproducible issue
+
+Open the relevant repository at [github.com/imrabo](https://github.com/imrabo). Include version, operating system, expected behavior, actual behavior and redacted error output. Remove API keys, access tokens, personal data and private project content before sharing.

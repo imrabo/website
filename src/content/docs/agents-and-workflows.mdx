@@ -1,0 +1,32 @@
+---
+title: Agents and workflows
+description: Understand agent concepts, execution boundaries and workflow configuration.
+order: 6
+category: Application guides
+draft: false
+---
+
+## Agent concepts
+
+An agent is a configured assistant workflow that may combine model access, instructions, context and tools. Available controls and execution behavior depend on the installed ImRabo application version.
+
+## Configure an agent
+
+1. Review the agent creation options available in your installed release.
+2. Give the agent a narrow purpose and explicit instructions.
+3. Select only the model and tools required for that purpose.
+4. Define expected inputs and output format.
+5. Test with representative, low-risk tasks.
+6. Review tool permissions and outputs before consequential use.
+
+## Sub-agents and delegation
+
+Sub-agent workflows are application-version dependent. Do not assume hosted delegation, background execution, team sharing or cross-device availability unless release documentation and the backend contract confirm them.
+
+## Workflow design
+
+Prefer small, observable steps. Make tool side effects explicit, require confirmation for destructive actions, and provide a clear failure path. Keep secrets out of prompts and logs.
+
+## References
+
+See the [ImRabo application repository](https://github.com/imrabo/app) and its release notes for supported agent and workflow behavior.

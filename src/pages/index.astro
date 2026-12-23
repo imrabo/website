@@ -2,15 +2,13 @@
 import WebsiteLayout from "../layouts/WebsiteLayout.astro";
 import { siteUrl } from "../lib/urls";
 import { ASSETS } from "../config/assets";
-import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpen, Monitor, Smartphone, Apple, Terminal } from "lucide-react";
+import { ArrowUpRight, Paperclip, BrainCircuit, Bot, Wrench, FolderOpen } from "lucide-react";
 ---
 <WebsiteLayout title="ImRabo — One AI workspace for your tools, models and work" description="Bring AI models, agents, files, projects and connected tools into one workspace. Explore ImRabo desktop and mobile applications." path="">
   <div class="imrabo-home">
     <section class="relative isolate min-h-[760px] overflow-hidden border-b border-[#0B0D12]/15 bg-[#F7F6F3] text-[#0B0D12]">
-      <div class="pointer-events-none absolute inset-0 -z-10">
-        <div class="absolute left-1/2 top-[-20rem] h-[44rem] w-[60rem] -translate-x-1/2 rounded-sm bg-[#1646E5]/10 blur-[150px]"></div>
-        <div class="absolute bottom-[-22rem] left-[-10rem] h-[38rem] w-[38rem] rounded-sm bg-[#FF6BB5]/10 blur-[140px]"></div>
-        <div class="absolute inset-0 opacity-[.12]" style="background-image:radial-gradient(#9ca3af 1px,transparent 1px);background-size:28px 28px"></div>
+      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <img src="/images/633811347577327145.jpeg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover object-center" fetchpriority="high" decoding="async" />
       </div>
       <div class="mx-auto max-w-7xl px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <div class="mx-auto max-w-4xl text-center">
@@ -19,7 +17,7 @@ import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpe
           <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#0B0D12]/65 md:text-lg"><span data-i18n="home.description">Bring your models, tools, files and agent workflows together. Keep your work in context and choose how you connect.</span></p>
         </div>
 
-        <div class="relative mx-auto mt-16 max-w-3xl">
+        <div class="relative mx-auto mt-16 max-w-5xl">
           <div class="pointer-events-none absolute -inset-16 rounded-sm bg-gradient-to-r from-[#1646E5]/15 via-[#1646E5]/8 to-[#FF6BB5]/10 blur-3xl"></div>
           <div class="relative rounded-sm border border-[#0B0D12]/25 bg-[#0B0D12] p-3 text-white shadow-[0_18px_48px_rgba(11,13,18,.22)] md:p-5">
             <div class="flex items-center gap-2 border-b border-white/15 px-3 pb-4"><span class="h-2 w-2 rounded-sm bg-red-400/80"></span><span class="h-2 w-2 rounded-sm bg-yellow-400/80"></span><span class="h-2 w-2 rounded-sm bg-green-400/80"></span><span class="ml-3 text-[10px] font-medium uppercase tracking-[.18em] text-white/55">IMRABO // WORKSPACE</span></div>
@@ -42,7 +40,7 @@ import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpe
           <div class="pointer-events-none absolute -left-20 bottom-10 hidden rotate-3 rounded-sm border border-[#0B0D12]/20 bg-white px-4 py-3 text-xs text-[#0B0D12] shadow-[4px_4px_0_#0B0D12] lg:block"><FolderOpen size={14} strokeWidth={1.8} aria-hidden="true" /> Files & projects</div>
           <div class="pointer-events-none absolute -right-20 bottom-8 hidden -rotate-3 rounded-sm border border-[#0B0D12]/20 bg-white px-4 py-3 text-xs text-[#0B0D12] shadow-[4px_4px_0_#0B0D12] lg:block"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> Connected tools</div>
         </div>
-        <div class="mt-10 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-sm bg-[#1646E5] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/85"><span data-i18n="home.exploreApps">Explore applications</span> <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a><a href={siteUrl("docs/")} class="rounded-sm border border-[#0B0D12]/30 px-6 py-3.5 text-sm font-semibold text-[#0B0D12] transition hover:bg-white/10"><span data-i18n="home.readDocs">Read the docs</span></a></div>
+        <div class="mt-10 flex flex-wrap justify-center gap-3"><a href={siteUrl("download/")} class="rounded-sm bg-[#1646E5] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/85"><span data-i18n="home.exploreApps">Download ImRabo</span> <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a><a href={siteUrl("docs/")} class="rounded-sm border border-[#0B0D12]/30 px-6 py-3.5 text-sm font-semibold text-[#0B0D12] transition hover:bg-white/10"><span data-i18n="home.readDocs">Read the docs</span></a></div>
         <div class="home-mascot-callout mx-auto mt-8 flex max-w-3xl items-center justify-center gap-4 border-t border-[#0B0D12]/15 pt-5 sm:justify-end">
           <span class="bracket-label text-[#1646E5]">[ YOUR WORKSPACE // YOUR RULES ]</span>
           <img src={siteUrl(ASSETS.mascot.waving)} alt="ImRabo bunny mascot waving" class="h-20 w-20 object-contain" loading="lazy" />
@@ -56,11 +54,11 @@ import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpe
         <div class="mx-auto max-w-3xl text-center"><p class="bracket-label text-[#1646E5]">[ ONE WORKSPACE // TWO WAYS TO WORK ]</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Your work moves with you.</h2><p class="mt-5 text-sm leading-7 text-[#0B0D12]/65 md:text-base">Use the full workspace on desktop or take your AI conversations and tasks with you on mobile.</p></div>
         <div class="mt-14 grid gap-5 lg:grid-cols-2">
           <article class="overflow-hidden rounded-sm border border-[#0B0D12]/15 bg-white">
-            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">01 / DESKTOP APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.desktop">A focused workspace for your computer.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-[#0B0D12]/65">Keep your local files, model configuration and project work close. Available for Windows and Linux, with macOS marked as coming soon.</p><a href={siteUrl("platforms/desktop/")} class="mt-6 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Explore desktop <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
+            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">01 / DESKTOP APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.desktop">A focused workspace for your computer.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-[#0B0D12]/65">Keep your local files, model configuration and project work close. Available for Windows and Linux, with macOS marked as coming soon.</p><a href={siteUrl("download/#desktop")} class="mt-6 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Download desktop <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
             <div class="px-4 pb-4 md:px-6 md:pb-6"><div class="overflow-hidden rounded-xl border border-[#0B0D12]/15 bg-black"><img src="/screenshots/desktop-home.png" alt="ImRabo Desktop application interface" class="w-full object-cover object-top" loading="lazy"/></div></div>
           </article>
           <article class="overflow-hidden rounded-sm border border-[#0B0D12]/15 bg-white">
-            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">02 / MOBILE APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.mobile">Your AI workspace. In your pocket.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-[#0B0D12]/65">Take conversations and mobile workflows on the go. Android preview is available; iOS is not yet listed as a public release.</p><a href={siteUrl("apps/")} class="mt-6 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Explore mobile <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
+            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">02 / MOBILE APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.mobile">Your AI workspace. In your pocket.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-[#0B0D12]/65">Take conversations and mobile workflows on the go. Android preview is available; iOS is not yet listed as a public release.</p><a href={siteUrl("download/")} class="mt-6 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Android availability <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
             <div class="flex justify-center px-6 pb-6"><div class="w-[min(75%,280px)] overflow-hidden rounded-[2rem] border border-[#0B0D12]/25 bg-black p-2 shadow-2xl"><img src="/screenshots/mobile-home.jpeg" alt="ImRabo mobile application home screen" class="w-full rounded-[1.5rem]" loading="lazy"/></div></div>
           </article>
         </div>
@@ -98,7 +96,7 @@ import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpe
       </div>
     </section>
 
-    <section class="px-5 py-24 md:px-10 md:py-32"><div class="mx-auto max-w-5xl text-center"><img src={siteUrl(ASSETS.mascot.thumbsUp)} alt="" class="mx-auto mb-8 h-20 w-20 object-contain" loading="lazy"/><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-[#0B0D12]/50">YOUR NEXT WORKFLOW STARTS HERE</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Make room for better work.</h2><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#0B0D12]/55">Explore the applications, check the current platform status and get started with ImRabo.</p><div class="mt-8 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-sm bg-[#1646E5] px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/85">Explore applications</a><a href={siteUrl("docs/")} class="rounded-sm border border-[#0B0D12]/30 px-6 py-3.5 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Read documentation</a></div></div></section>
+    <section class="px-5 py-24 md:px-10 md:py-32"><div class="mx-auto max-w-5xl text-center"><img src={siteUrl(ASSETS.mascot.thumbsUp)} alt="" class="mx-auto mb-8 h-20 w-20 object-contain" loading="lazy"/><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-[#0B0D12]/50">YOUR NEXT WORKFLOW STARTS HERE</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Make room for better work.</h2><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#0B0D12]/55">Explore the applications, check the current platform status and get started with ImRabo.</p><div class="mt-8 flex flex-wrap justify-center gap-3"><a href={siteUrl("download/")} class="rounded-sm bg-[#1646E5] px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/85">Download ImRabo</a><a href={siteUrl("docs/")} class="rounded-sm border border-[#0B0D12]/30 px-6 py-3.5 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Read documentation</a></div></div></section>
   </div>
     <button
       type="button"

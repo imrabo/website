@@ -1,0 +1,33 @@
+---
+title: Accounts and authentication
+description: Understand the documented customer authentication flow and its current scope.
+order: 3
+category: Core concepts
+draft: false
+---
+
+## Authentication overview
+
+ImRabo account authentication is handled by the backend customer-authentication API. The documented flow includes registration, email verification, login, token refresh and logout.
+
+The exact request and response schema is owned by the backend implementation. Check its current OpenAPI schema before relying on request fields or token claims.
+
+## Typical lifecycle
+
+1. Create an account using the currently supported registration endpoint.
+2. Complete the verification step required by the backend.
+3. Sign in and retain credentials only in application-managed secure storage.
+4. Refresh an access token using the supported refresh flow.
+5. Sign out and invalidate or discard credentials according to the backend contract.
+
+## Security requirements
+
+- Never commit access tokens, refresh tokens, passwords or API keys.
+- Do not put credentials in query strings or analytics events.
+- Avoid logging authorization headers.
+- Use HTTPS for production requests.
+- Follow the backend token expiry and refresh behavior.
+
+## Source of truth
+
+See the [ImRabo backend repository](https://github.com/imrabo/backend) for current endpoint definitions and OpenAPI documentation. This guide describes the documented lifecycle, not a replacement API reference.
