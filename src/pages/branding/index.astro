@@ -1,6 +1,7 @@
 ---
 import WebsiteLayout from "../../layouts/WebsiteLayout.astro";
 import { siteUrl } from "../../lib/urls";
+import { ASSETS } from "../../config/assets";
 ---
 
 <WebsiteLayout
@@ -8,7 +9,7 @@ import { siteUrl } from "../../lib/urls";
   description="The ImRabo design system: brand identity, design tokens, accessible UI components, AI and developer patterns, responsive behavior and implementation guidelines."
   path="branding/"
 >
-  <main class="brand-page">
+  <div class="brand-page">
     <div class="brand-frame" aria-hidden="true">
       <span class="brand-cross brand-cross-tl">+</span>
       <span class="brand-cross brand-cross-tr">+</span>
@@ -20,7 +21,7 @@ import { siteUrl } from "../../lib/urls";
       <div class="brand-hero-top">
         <a class="brand-lockup" href={siteUrl("")} aria-label="ImRabo home">
           <span class="brand-mark" aria-hidden="true">
-            <img src={siteUrl("no-bg-mascot-face-only.png")} alt="" />
+            <img src={siteUrl(ASSETS.mascot.primary)} alt="" />
           </span>
           <span class="brand-wordmark">ImRabo<sup>.wtf</sup></span>
         </a>
@@ -114,9 +115,9 @@ import { siteUrl } from "../../lib/urls";
           <p class="brand-component-description">Dark status pills grouped in a single, thin-bordered container.</p>
         </article>
         <article class="brand-component-card">
-          <p class="brand-component-index">B // TACTILE CTA</p>
+          <p class="brand-component-index">B // FLAT CTA</p>
           <a class="brand-cta" href={siteUrl("apps/")}>[ BUILD // SHIP // AUTOMATE ] <span>↗</span></a>
-          <p class="brand-component-description">Warm stone fill, 2px ink border and a hard 4px offset shadow.</p>
+          <p class="brand-component-description">Warm stone fill, a clear 2px ink border and a flat, square-edged surface.</p>
         </article>
         <article class="brand-component-card">
           <p class="brand-component-index">C // URL ANCHOR</p>
@@ -145,7 +146,7 @@ import { siteUrl } from "../../lib/urls";
           <div class="brand-window">
             <div class="brand-window-bar"><span></span><span></span><span></span><b>IMRABO // WORKSPACE</b></div>
             <div class="brand-window-content">
-              <div class="brand-window-mark"><img src={siteUrl("no-bg-mascot-face-only.png")} alt="ImRabo rabbit mascot mark" /></div>
+              <div class="brand-window-mark"><img src={siteUrl(ASSETS.mascot.primary)} alt="ImRabo rabbit mascot mark" /></div>
               <div class="brand-window-lines"><i></i><i></i><i></i><i></i></div>
               <span class="brand-window-tag">[ CONNECTED AI WORKSPACE ]</span>
             </div>
@@ -171,7 +172,7 @@ import { siteUrl } from "../../lib/urls";
           <p><i class="token-dot token-bg"></i><b>Canvas</b><code>--background</code></p><p><i class="token-dot token-fg"></i><b>Text</b><code>--foreground</code></p><p><i class="token-dot token-primary"></i><b>Action</b><code>--primary</code></p><p><i class="token-dot token-muted"></i><b>Muted</b><code>--muted</code></p><p><i class="token-dot token-success"></i><b>Success</b><code>--status-success</code></p><p><i class="token-dot token-warning"></i><b>Warning</b><code>--status-warning</code></p><p><i class="token-dot token-danger"></i><b>Danger</b><code>--destructive</code></p><p><i class="token-dot token-info"></i><b>Information</b><code>--status-info</code></p>
         </div></article>
         <article><span class="brand-component-index">SPACING SCALE</span><h3>Predictable rhythm</h3><div class="brand-spacing-list"><p><code>04</code><i style="--bar:4px"></i></p><p><code>08</code><i style="--bar:8px"></i></p><p><code>12</code><i style="--bar:12px"></i></p><p><code>16</code><i style="--bar:16px"></i></p><p><code>24</code><i style="--bar:24px"></i></p><p><code>32</code><i style="--bar:32px"></i></p><p><code>48</code><i style="--bar:48px"></i></p><p><code>64</code><i style="--bar:64px"></i></p></div></article>
-        <article><span class="brand-component-index">SHAPE & DEPTH</span><h3>Surface language</h3><div class="brand-shape-row"><span>0</span><span>4</span><span>8</span><span>16</span><span>999</span></div><p class="brand-component-description">Use restrained radii for product interfaces. Reserve hard offset shadows for selected brand actions, not every card.</p><div class="brand-depth-row"><span>01</span><span>02</span><span>03</span></div></article>
+        <article><span class="brand-component-index">SHAPE & GEOMETRY</span><h3>Flat surface language</h3><div class="brand-shape-row"><span>0</span><span>2</span><span>4</span><span>8</span></div><p class="brand-component-description">Use square corners, thin borders and consistent spacing. Avoid elevation, offset shadows and depth effects.</p></article>
         <article><span class="brand-component-index">TYPE SCALE</span><h3>Readable at every size</h3><div class="brand-scale"><p class="scale-display">Aa <small>DISPLAY</small></p><p class="scale-h1">Aa <small>H1</small></p><p class="scale-h2">Aa <small>H2</small></p><p class="scale-body">Aa <small>BODY</small></p><p class="scale-caption">Aa <small>CAPTION / MONO</small></p></div></article>
       </div>
       <p class="brand-footnote">TOKENS MUST BE SEMANTIC. COMPONENTS SHOULD NOT HARDCODE BRAND HEX VALUES.</p>
@@ -240,8 +241,8 @@ import { siteUrl } from "../../lib/urls";
     </section>
 
     <section class="brand-section brand-assets" aria-labelledby="assets-title">
-      <div class="brand-section-heading"><div><p class="brand-index">12 // 3D & MOTION</p><h2 id="assets-title">[ VISUAL EXPRESSION WITH PURPOSE ]</h2></div><p class="brand-section-note">DECORATION MUST NEVER COMPETE WITH TASKS.</p></div>
-      <div class="brand-asset-grid"><article><span>HERO</span><h3>Signature 3D objects</h3><p>Use cobalt geometry and consistent material, scale, light direction and shadow for major brand moments.</p></article><article><span>FEATURE</span><h3>Supporting illustrations</h3><p>Use lightweight objects to explain models, agents and connectors. Keep text and controls unobstructed.</p></article><article><span>PRODUCT</span><h3>Functional interfaces first</h3><p>Dashboards, code editors and dense data views should prioritize clarity over decorative 3D elements.</p></article><article><span>MOTION</span><h3>Purposeful transitions</h3><p>Animate state changes only when helpful. Respect reduced motion and avoid continuous decorative movement.</p></article></div>
+      <div class="brand-section-heading"><div><p class="brand-index">12 // 2D & MOTION</p><h2 id="assets-title">[ FLAT VISUAL EXPRESSION WITH PURPOSE ]</h2></div><p class="brand-section-note">DECORATION MUST NEVER COMPETE WITH TASKS.</p></div>
+      <div class="brand-asset-grid"><article><span>HERO</span><h3>Flat brand graphics</h3><p>Use flat cobalt geometry, precise borders and typography for major brand moments.</p></article><article><span>FEATURE</span><h3>Supporting 2D illustrations</h3><p>Use lightweight 2D illustrations to explain models, agents and connectors. Keep text and controls unobstructed.</p></article><article><span>PRODUCT</span><h3>Functional interfaces first</h3><p>Dashboards, code editors and dense data views use flat surfaces, clear hierarchy and no decorative depth.</p></article><article><span>MOTION</span><h3>Purposeful transitions</h3><p>Animate state changes only when helpful. Respect reduced motion and avoid continuous decorative movement.</p></article></div>
       <div class="brand-asset-rules"><b>ASSET RULES</b><span>ONE LIGHTING LANGUAGE</span><span>CONSISTENT MATERIALS</span><span>NO TEXT OVER BUSY ART</span><span>OPTIMIZED FALLBACKS</span><span>REDUCED MOTION</span></div>
     </section>
 
@@ -250,10 +251,47 @@ import { siteUrl } from "../../lib/urls";
       <div class="brand-guideline-grid"><article><h3>Token naming</h3><p>Prefer semantic names such as surface, text, action, border and status roles. Avoid component-specific hex values.</p></article><article><h3>Component API</h3><p>Document purpose, variants, sizes, props, slots, keyboard behavior and controlled/uncontrolled states.</p></article><article><h3>Composition</h3><p>Reuse shared primitives. Avoid one-off controls and styling overrides that bypass design tokens.</p></article><article><h3>Quality checks</h3><p>Run type checks, responsive review, accessibility checks and visual regression before release.</p></article><article><h3>Contribution</h3><p>Include examples, states, accessibility notes and screenshots when adding or changing a component.</p></article><article><h3>Versioning</h3><p>Record additions, behavior changes, deprecations and migration notes in the changelog.</p></article></div>
     </section>
 
+    <section class="brand-section brand-mascot-library" aria-labelledby="mascot-title">
+      <div class="brand-section-heading">
+        <div>
+          <p class="brand-index">05 // MASCOT ASSET LIBRARY</p>
+          <h2 id="mascot-title">[ THE IMRABO BUNNY ]</h2>
+        </div>
+        <p class="brand-section-note">TRANSPARENT PNG // EXPRESSION-LED BRANDING</p>
+      </div>
+      <p class="brand-mascot-intro">Use the mascot as a recognisable brand character, not as a replacement for the product interface. Keep the original proportions, transparent backgrounds and pose-specific intent.</p>
+      <div class="brand-mascot-grid">
+        <article class="brand-mascot-card">
+          <div class="brand-mascot-art"><img src={siteUrl(ASSETS.mascot.primary)} alt="ImRabo bunny mascot with a mischievous expression" loading="lazy" /></div>
+          <div><strong>PRIMARY // BRAND CHARACTER</strong><p>Header identity, brand pages and product welcome moments.</p></div>
+        </article>
+        <article class="brand-mascot-card">
+          <div class="brand-mascot-art"><img src={siteUrl(ASSETS.mascot.waving)} alt="ImRabo bunny mascot waving" loading="lazy" /></div>
+          <div><strong>WAVE // GREETING</strong><p>Onboarding, empty states and friendly help prompts.</p></div>
+        </article>
+        <article class="brand-mascot-card">
+          <div class="brand-mascot-art"><img src={siteUrl(ASSETS.mascot.handshake)} alt="ImRabo bunny mascot offering a handshake" loading="lazy" /></div>
+          <div><strong>HANDSHAKE // CONNECT</strong><p>Integrations, partnerships and connection success states.</p></div>
+        </article>
+        <article class="brand-mascot-card">
+          <div class="brand-mascot-art"><img src={siteUrl(ASSETS.mascot.heart)} alt="ImRabo bunny mascot holding a heart" loading="lazy" /></div>
+          <div><strong>HEART // COMMUNITY</strong><p>Community, appreciation and user-support moments.</p></div>
+        </article>
+        <article class="brand-mascot-card">
+          <div class="brand-mascot-art"><img src={siteUrl(ASSETS.mascot.thumbsUp)} alt="ImRabo bunny mascot giving a thumbs up" loading="lazy" /></div>
+          <div><strong>THUMBS-UP // SUCCESS</strong><p>Completion, positive feedback and next-step prompts.</p></div>
+        </article>
+        <article class="brand-mascot-card">
+          <div class="brand-mascot-art"><img src={siteUrl(ASSETS.mascot.bow)} alt="ImRabo bunny mascot with a pink bow" loading="lazy" /></div>
+          <div><strong>BOW // PREVIEW ACCENT</strong><p>Use selectively for campaign or preview-led storytelling.</p></div>
+        </article>
+      </div>
+    </section>
+
     <section class="brand-section brand-rules" aria-labelledby="rules-title">
       <div class="brand-section-heading">
         <div>
-          <p class="brand-index">05 // APPLICATION RULES</p>
+          <p class="brand-index">06 // APPLICATION RULES</p>
           <h2 id="rules-title">[ SYSTEM RULES ]</h2>
         </div>
         <p class="brand-section-note">CONSISTENCY OVER DECORATION.</p>
@@ -262,21 +300,21 @@ import { siteUrl } from "../../lib/urls";
         <article><span>01</span><h3>TYPE WITH INTENT</h3><p>Use heavy geometric sans for display headlines, clean UI sans for supporting copy and monospace for metadata and controls.</p></article>
         <article><span>02</span><h3>SLASHES FOR SEPARATION</h3><p>Use double slashes for related metadata, capability groups and status pairs instead of decorative bullets or middots.</p></article>
         <article><span>03</span><h3>BRACKETS FOR ACTIONS</h3><p>Enclose pills, version tags, buttons and URL anchors in square brackets with one space inside each side.</p></article>
-        <article><span>04</span><h3>KEEP ACCENTS DISCIPLINED</h3><p>Cobalt is the structural accent. Pink is reserved for preview and beta states. Ink defines text, borders and shadows.</p></article>
+        <article><span>04</span><h3>KEEP ACCENTS DISCIPLINED</h3><p>Cobalt is the structural accent. Pink is reserved for preview and beta states. Ink defines text, borders and flat component surfaces.</p></article>
       </div>
     </section>
 
     <footer class="brand-page-footer">
       <div>
         <a class="brand-lockup" href={siteUrl("")} aria-label="ImRabo home">
-          <span class="brand-mark" aria-hidden="true"><img src={siteUrl("no-bg-mascot-face-only.png")} alt="" /></span>
+          <span class="brand-mark" aria-hidden="true"><img src={siteUrl(ASSETS.mascot.waving)} alt="" /></span>
           <span class="brand-wordmark">ImRabo<sup>.wtf</sup></span>
         </a>
         <p>CONNECTED AI WORKSPACE // BRAND SYSTEM</p>
       </div>
       <a class="brand-footer-link" href={siteUrl("")}>[ imrabo.wtf ] <span>→]</span></a>
     </footer>
-  </main>
+  </div>
 </WebsiteLayout>
 
 <style>
@@ -348,8 +386,8 @@ import { siteUrl } from "../../lib/urls";
   .brand-status-card { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid rgb(11 13 18 / .45); }
   .brand-status-pill { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; background: var(--brand-ink); color: white; font: 600 9px ui-monospace, monospace; letter-spacing: .06em; }
   .brand-status-pill.brand-status-pink { background: var(--brand-pink); color: var(--brand-ink); }
-  .brand-cta { display: inline-flex; align-items: center; gap: 22px; padding: 16px 18px; border: 2px solid var(--brand-ink); border-radius: 14px; background: var(--brand-stone); box-shadow: 4px 4px 0 var(--brand-ink); font: 700 10px ui-monospace, monospace; letter-spacing: .06em; text-decoration: none; transition: transform .14s ease, box-shadow .14s ease; }
-  .brand-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--brand-ink); }
+  .brand-cta { display: inline-flex; align-items: center; gap: 22px; padding: 16px 18px; border: 1px solid var(--brand-ink); border-radius: 0; background: var(--brand-stone); color: var(--brand-ink); font: 700 10px ui-monospace, monospace; letter-spacing: .06em; text-decoration: none; transition: background-color .14s ease, color .14s ease; }
+  .brand-cta:hover { background: var(--brand-ink); color: var(--brand-stone); }
   .brand-cta span, .brand-url strong, .brand-window-url strong { color: var(--brand-cobalt); font-size: 17px; }
   .brand-url, .brand-window-url { display: flex; width: min(100%, 390px); justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--brand-ink); font: 650 11px ui-monospace, monospace; letter-spacing: .04em; }
   .brand-component-description { max-width: 380px; margin: 22px 0 0; color: rgb(11 13 18 / .65); font-size: 12px; line-height: 1.7; }
@@ -361,7 +399,7 @@ import { siteUrl } from "../../lib/urls";
   .brand-motif-grid { display: grid; grid-template-columns: 1.15fr .85fr; border: 1px solid rgb(247 246 243 / .42); }
   .brand-blueprint { min-width: 0; padding: clamp(20px, 4vw, 42px); background-color: var(--brand-cobalt); background-image: radial-gradient(rgb(255 255 255 / .23) .7px, transparent .7px); background-size: 11px 11px; }
   .brand-blueprint-label { display: inline-block; margin-bottom: 28px; color: white; font: 600 9px ui-monospace, monospace; letter-spacing: .1em; }
-  .brand-window { overflow: hidden; border: 1.5px solid var(--brand-ink); background: var(--brand-stone); box-shadow: 8px 8px 0 var(--brand-ink); color: var(--brand-ink); }
+  .brand-window { overflow: hidden; border: 1.5px solid var(--brand-ink); background: var(--brand-stone); color: var(--brand-ink); }
   .brand-window-bar { display: flex; height: 40px; align-items: center; gap: 7px; padding: 0 13px; border-bottom: 1px solid var(--brand-ink); }
   .brand-window-bar > span { width: 7px; height: 7px; border: 1px solid var(--brand-ink); border-radius: 50%; }
   .brand-window-bar b { margin-left: 8px; font-size: 8px; }
@@ -404,7 +442,7 @@ import { siteUrl } from "../../lib/urls";
   .token-dot { width:11px; height:11px; border:1px solid rgb(11 13 18 / .18); border-radius:50%; }
   .token-bg { background:#F7F6F3; }.token-fg { background:#0B0D12; }.token-primary { background:#1646E5; }.token-muted { background:#dededb; }.token-success { background:#087443; }.token-warning { background:#8A4B08; }.token-danger { background:#B42318; }.token-info { background:#165DAD; }
   .brand-spacing-list { display:grid; gap:8px; margin-top:18px; }.brand-spacing-list p { display:flex; align-items:center; gap:12px; margin:0; }.brand-spacing-list code { width:22px; font-size:10px; }.brand-spacing-list i { display:block; width:var(--bar); height:9px; background:var(--brand-cobalt); }
-  .brand-shape-row,.brand-depth-row { display:flex; align-items:center; gap:10px; margin:25px 0; }.brand-shape-row span { display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--brand-ink); background:white; font:10px var(--brand-mono); }.brand-shape-row span:nth-child(2){border-radius:4px}.brand-shape-row span:nth-child(3){border-radius:8px}.brand-shape-row span:nth-child(4){border-radius:16px}.brand-shape-row span:nth-child(5){border-radius:50%}.brand-depth-row span { display:grid; width:44px; height:44px; place-items:center; background:var(--brand-stone); border:1px solid var(--brand-ink); box-shadow:3px 3px 0 var(--brand-ink); font:10px var(--brand-mono); }.brand-depth-row span:nth-child(2){box-shadow:5px 5px 0 var(--brand-ink)}.brand-depth-row span:nth-child(3){box-shadow:8px 8px 0 var(--brand-ink)}
+  .brand-shape-row { display:flex; align-items:center; gap:10px; margin:25px 0; }.brand-shape-row span { display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--brand-ink); background:white; font:10px var(--brand-mono); }.brand-shape-row span:nth-child(2){border-radius:4px}.brand-shape-row span:nth-child(3){border-radius:8px}.brand-shape-row span:nth-child(4){border-radius:16px}
   .brand-scale { margin-top:14px; }.brand-scale p { display:flex; align-items:baseline; gap:15px; margin:6px 0; line-height:1.1; }.brand-scale small { font:9px var(--brand-mono); color:#656565; }.scale-display{font-size:32px;font-weight:850}.scale-h1{font-size:26px;font-weight:800}.scale-h2{font-size:21px;font-weight:750}.scale-body{font-size:16px}.scale-caption{font:11px var(--brand-mono)}
   .brand-intro { max-width:740px; margin:-10px 0 26px; color:rgb(11 13 18 / .72); font-size:14px; line-height:1.8; }
   .brand-demo-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }.demo-button { display:inline-flex; align-items:center; min-height:36px; padding:8px 12px; border:1px solid var(--brand-ink); font:650 10px var(--brand-mono); }.demo-primary{background:var(--brand-cobalt);color:white;border-color:var(--brand-cobalt)}.demo-secondary{background:#e8e7e3}.demo-outline{background:transparent}.demo-disabled{opacity:.42;cursor:not-allowed}
@@ -427,6 +465,15 @@ import { siteUrl } from "../../lib/urls";
   @media (max-width:850px) { .brand-guideline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-access-grid article:nth-child(2){border-right:0}.brand-access-grid article:nth-child(-n+2){border-bottom:1px solid var(--brand-ink)} }
   @media (max-width:560px) { .brand-foundation-grid,.brand-library-grid,.brand-pattern-grid,.brand-dev-grid,.brand-breakpoint-grid,.brand-asset-grid,.brand-guideline-grid{grid-template-columns:1fr}.brand-token-list{grid-template-columns:1fr}.brand-check-list{grid-template-columns:1fr}.brand-access-grid{grid-template-columns:1fr}.brand-access-grid article{border-right:0;border-bottom:1px solid var(--brand-ink)}.brand-access-grid article:last-child{border-bottom:0}.brand-demo-data{align-items:flex-start;flex-direction:column}.brand-message{max-width:100%}.brand-state-list span{font-size:8px}.brand-foundation-grid article,.brand-library-grid article,.brand-pattern-grid article,.brand-dev-grid article,.brand-breakpoint-grid article,.brand-asset-grid article,.brand-guideline-grid article{padding:20px} }
   @media (prefers-reduced-motion: reduce) { .brand-page *, .brand-page *::before, .brand-page *::after { animation:none!important;transition:none!important;scroll-behavior:auto!important } }
+  .brand-mascot-library { background: #F7F6F3; }
+  .brand-mascot-intro { max-width: 760px; margin: -12px 0 28px; color: rgb(11 13 18 / .68); font-size: 13px; line-height: 1.8; }
+  .brand-mascot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .brand-mascot-card { min-width: 0; overflow: hidden; border: 1px solid rgb(11 13 18 / .26); background: #fff; }
+  .brand-mascot-art { display: grid; min-height: 230px; place-items: center; padding: 18px; background-color: #F7F6F3; background-image: radial-gradient(rgb(11 13 18 / .18) .7px, transparent .7px); background-size: 12px 12px; }
+  .brand-mascot-art img { display: block; width: 100%; height: 205px; object-fit: contain; }
+  .brand-mascot-card > div:last-child { padding: 14px 16px 17px; border-top: 1px solid rgb(11 13 18 / .2); }
+  .brand-mascot-card strong { font: 700 9px ui-monospace, monospace; letter-spacing: .07em; }
+  .brand-mascot-card p { margin: 8px 0 0; color: rgb(11 13 18 / .65); font-size: 11px; line-height: 1.65; }
   @media (max-width: 850px) {
     .brand-hero { min-height: 560px; }
     .brand-hero-top { align-items: flex-start; flex-direction: column; }
@@ -434,6 +481,7 @@ import { siteUrl } from "../../lib/urls";
     .brand-swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .brand-motif-grid { grid-template-columns: 1fr; }
     .brand-rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brand-mascot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
     .brand-frame { inset: 8px; }
@@ -448,6 +496,7 @@ import { siteUrl } from "../../lib/urls";
     .brand-swatch-color { min-height: 120px; }
     .brand-component-grid { grid-template-columns: 1fr; }
     .brand-rules-grid { grid-template-columns: 1fr; }
+    .brand-mascot-grid { grid-template-columns: 1fr; }
     .brand-page-footer { align-items: flex-start; flex-direction: column; padding-inline: 26px; }
     .brand-page-footer p { margin-left: 0; }
   }

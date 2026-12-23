@@ -1,5 +1,6 @@
 ---
 import { navigation } from "../../config/navigation";
+import { ASSETS } from "../../config/assets";
 import { siteUrl } from "../../lib/urls";
 import ThemeToggle from "../shared/ThemeToggle.astro";
 import LanguageSelector from "../shared/LanguageSelector.astro";
@@ -17,8 +18,8 @@ const getHref = (item: { href: string; external?: boolean }) => item.external ? 
 <header class="site-header sticky top-0 z-50 border-b border-border bg-background/95 text-foreground backdrop-blur">
   <div class="mx-auto flex min-h-16 w-full max-w-[1120px] items-center justify-between gap-3 px-5 sm:px-6">
     <a href={siteUrl("")} aria-label="ImRabo home" class="group flex min-w-0 shrink-0 items-center gap-2.5">
-      <img src={siteUrl("no-bg-mascot-face-only.png")} alt="" aria-hidden="true" class="h-8 w-8 object-contain sm:h-9 sm:w-9"/>
-      <span class="text-lg font-semibold tracking-[-.055em] text-foreground">ImRabo<span class="text-primary">.</span></span>
+      <img src={siteUrl(ASSETS.mascot.primary)} alt="" aria-hidden="true" class="h-9 w-9 object-contain sm:h-10 sm:w-10"/>
+      <span class="text-lg font-extrabold tracking-[-.065em] text-foreground">ImRabo<span class="text-primary">.</span></span>
     </a>
     <nav aria-label="Main navigation" class="hidden items-center gap-1 lg:flex">
       {navigation.map((item) => item.items ? (
@@ -28,8 +29,8 @@ const getHref = (item: { href: string; external?: boolean }) => item.external ? 
             <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
           </button>
           <div class="invisible absolute left-0 top-full z-50 w-72 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-            <div class="max-h-[min(70vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl">
-              {item.items.map((child) => <a href={getHref(child)} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} class:list={["block rounded-xl px-4 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground", !child.external && isActive(child.href) ? "bg-accent text-accent-foreground" : "text-muted-foreground"]} aria-current={!child.external && isActive(child.href) ? "page" : undefined}>{child.label}{child.external && <ArrowUpRight className="ml-1 inline h-3 w-3" aria-hidden="true" />}</a>)}
+            <div class="max-h-[min(70vh,34rem)] overflow-y-auto rounded-sm border border-border bg-popover p-2 text-popover-foreground shadow-xl">
+              {item.items.map((child) => <a href={getHref(child)} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} class:list={["block rounded-sm px-4 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground", !child.external && isActive(child.href) ? "bg-accent text-accent-foreground" : "text-muted-foreground"]} aria-current={!child.external && isActive(child.href) ? "page" : undefined}>{child.label}{child.external && <ArrowUpRight className="ml-1 inline h-3 w-3" aria-hidden="true" />}</a>)}
             </div>
           </div>
         </div>
@@ -50,16 +51,16 @@ const getHref = (item: { href: string; external?: boolean }) => item.external ? 
   <div class="mx-auto flex max-w-7xl flex-col gap-2">
     {navigation.map((item) => item.items ? (
       <details class="group rounded-lg border border-border bg-card" data-mobile-section>
-        <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-foreground marker:hidden hover:bg-accent [&::-webkit-details-marker]:hidden">
+        <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-sm px-4 py-3 text-sm font-semibold text-foreground marker:hidden hover:bg-accent [&::-webkit-details-marker]:hidden">
           {item.label}
           <ChevronDown aria-hidden="true" className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
         <div class="grid grid-cols-1 gap-1 px-2 pb-2 sm:grid-cols-2">
-          {item.items.map((child) => <a href={getHref(child)} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} aria-current={!child.external && isActive(child.href) ? "page" : undefined} class:list={["rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground", !child.external && isActive(child.href) ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground"]}>{child.label}{child.external && <ArrowUpRight className="ml-1 inline h-3 w-3" aria-hidden="true" />}</a>)}
+          {item.items.map((child) => <a href={getHref(child)} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} aria-current={!child.external && isActive(child.href) ? "page" : undefined} class:list={["rounded-sm px-3 py-2.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground", !child.external && isActive(child.href) ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground"]}>{child.label}{child.external && <ArrowUpRight className="ml-1 inline h-3 w-3" aria-hidden="true" />}</a>)}
         </div>
       </details>
     ) : <a href={getHref(item)} aria-current={!item.external && isActive(item.href) ? "page" : undefined} class:list={["rounded-lg border border-border px-4 py-3 text-sm font-semibold transition-colors hover:bg-accent", item.label === "Enterprise" ? "text-primary" : !item.external && isActive(item.href) ? "bg-primary/10 text-primary" : "text-foreground"]}>{item.label}</a>)}
-    <a href="https://workspace.imrabo.strix.website" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-semibold text-background"><span data-i18n="nav.openWorkspace">Open workspace</span> <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
+    <a href="https://workspace.imrabo.strix.website" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-sm border-2 border-foreground bg-primary px-4 py-3 shadow-[3px_3px_0_var(--foreground)] text-sm font-semibold text-background"><span data-i18n="nav.openWorkspace">Open workspace</span> <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
     <div class="flex items-center justify-between border-t border-border pt-4">
       <span class="text-sm font-medium text-muted-foreground" data-i18n="nav.language">Language</span>
       <LanguageSelector />

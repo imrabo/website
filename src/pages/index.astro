@@ -1,70 +1,75 @@
 ---
 import WebsiteLayout from "../layouts/WebsiteLayout.astro";
 import { siteUrl } from "../lib/urls";
+import { ASSETS } from "../config/assets";
 import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpen, Monitor, Smartphone, Apple, Terminal } from "lucide-react";
 ---
 <WebsiteLayout title="ImRabo — One AI workspace for your tools, models and work" description="Bring AI models, agents, files, projects and connected tools into one workspace. Explore ImRabo desktop and mobile applications." path="">
-  <main class="product-editorial-page">
-    <section class="relative isolate min-h-[760px] overflow-hidden border-b border-white/10 bg-[#050505]">
+  <div class="imrabo-home">
+    <section class="relative isolate min-h-[760px] overflow-hidden border-b border-[#0B0D12]/15 bg-[#F7F6F3] text-[#0B0D12]">
       <div class="pointer-events-none absolute inset-0 -z-10">
-        <div class="absolute left-1/2 top-[-20rem] h-[44rem] w-[60rem] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]"></div>
-        <div class="absolute bottom-[-22rem] left-[-10rem] h-[38rem] w-[38rem] rounded-full bg-cyan-500/10 blur-[140px]"></div>
+        <div class="absolute left-1/2 top-[-20rem] h-[44rem] w-[60rem] -translate-x-1/2 rounded-sm bg-[#1646E5]/10 blur-[150px]"></div>
+        <div class="absolute bottom-[-22rem] left-[-10rem] h-[38rem] w-[38rem] rounded-sm bg-[#FF6BB5]/10 blur-[140px]"></div>
         <div class="absolute inset-0 opacity-[.12]" style="background-image:radial-gradient(#9ca3af 1px,transparent 1px);background-size:28px 28px"></div>
       </div>
       <div class="mx-auto max-w-7xl px-5 pb-20 pt-24 md:px-10 md:pt-28">
         <div class="mx-auto max-w-4xl text-center">
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.22em] text-white/60"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> <span data-i18n="home.eyebrow">YOUR AI WORKSPACE</span></p>
-          <h1 class="mt-8 text-5xl font-semibold leading-[.98] tracking-[-.055em] md:text-7xl lg:text-[5.8rem]"><span data-i18n="home.title">One place for</span><br/><span class="text-white/45" data-i18n="home.titleAccent">everything you do with AI.</span></h1>
-          <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-white/55 md:text-lg"><span data-i18n="home.description">Bring your models, tools, files and agent workflows together. Keep your work in context and choose how you connect.</span></p>
+          <p class="inline-flex items-center gap-2 bracket-label rounded-sm border border-[#0B0D12]/25 bg-white/[.04] px-4 py-2 text-[10px] font-semibold uppercase tracking-[.22em] text-[#0B0D12]/65"><span class="h-1.5 w-1.5 rounded-sm bg-emerald-400"></span> <span data-i18n="home.eyebrow">CONNECTED AI WORKSPACE // LOCAL-FIRST</span></p>
+          <h1 class="mt-8 text-5xl font-semibold leading-[.98] tracking-[-.055em] md:text-7xl lg:text-[5.8rem]"><span data-i18n="home.title">One place for</span><br/><span class="text-[#0B0D12]/55" data-i18n="home.titleAccent">everything you do with AI.</span></h1>
+          <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#0B0D12]/65 md:text-lg"><span data-i18n="home.description">Bring your models, tools, files and agent workflows together. Keep your work in context and choose how you connect.</span></p>
         </div>
 
         <div class="relative mx-auto mt-16 max-w-3xl">
-          <div class="pointer-events-none absolute -inset-16 rounded-full bg-gradient-to-r from-violet-500/15 via-sky-400/10 to-orange-400/10 blur-3xl"></div>
-          <div class="relative rounded-[1.8rem] border border-white/15 bg-[#111214] p-3 shadow-[0_30px_100px_rgba(0,0,0,.6)] md:p-5">
-            <div class="flex items-center gap-2 border-b border-white/10 px-3 pb-4"><span class="h-2 w-2 rounded-full bg-red-400/80"></span><span class="h-2 w-2 rounded-full bg-yellow-400/80"></span><span class="h-2 w-2 rounded-full bg-green-400/80"></span><span class="ml-3 text-[10px] font-medium uppercase tracking-[.18em] text-white/35">IMRABO WORKSPACE</span></div>
+          <div class="pointer-events-none absolute -inset-16 rounded-sm bg-gradient-to-r from-[#1646E5]/15 via-[#1646E5]/8 to-[#FF6BB5]/10 blur-3xl"></div>
+          <div class="relative rounded-sm border border-[#0B0D12]/25 bg-[#0B0D12] p-3 text-white shadow-[0_18px_48px_rgba(11,13,18,.22)] md:p-5">
+            <div class="flex items-center gap-2 border-b border-white/15 px-3 pb-4"><span class="h-2 w-2 rounded-sm bg-red-400/80"></span><span class="h-2 w-2 rounded-sm bg-yellow-400/80"></span><span class="h-2 w-2 rounded-sm bg-green-400/80"></span><span class="ml-3 text-[10px] font-medium uppercase tracking-[.18em] text-white/55">IMRABO // WORKSPACE</span></div>
             <div class="px-3 pb-3 pt-7 md:px-5 md:pt-9">
-              <p class="text-sm font-medium text-white/45"><span data-i18n="home.workspacePrompt">What are we working on?</span></p>
-              <div class="mt-4 flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/50 px-4 py-4 md:px-5">
-                <span class="text-base text-white/35 md:text-lg"><span data-i18n="home.askAnything">Ask anything. Build something useful...</span></span>
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black"><ArrowUpRight size={19} strokeWidth={1.8} aria-hidden="true" /></span>
+              <p class="text-sm font-medium text-white/60"><span data-i18n="home.workspacePrompt">What are we working on?</span></p>
+              <div class="mt-4 flex min-h-[76px] items-center justify-between gap-4 rounded-sm border border-white/15 bg-[#141720] px-4 py-4 md:px-5">
+                <span class="text-base text-white/45 md:text-lg"><span data-i18n="home.askAnything">Ask anything. Build something useful...</span></span>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1646E5] text-white"><ArrowUpRight size={19} strokeWidth={1.8} aria-hidden="true" /></span>
               </div>
               <div class="mt-5 flex flex-wrap items-center gap-2">
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><Paperclip size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.attachFiles">Attach files</span></span>
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><BrainCircuit size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.chooseModel">Choose model</span></span>
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><Bot size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.agent">Agent</span></span>
-                <span class="rounded-full border border-white/10 bg-white/[.05] px-3 py-2 text-[11px] text-white/65"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.tools">Tools</span></span>
+                <span class="rounded-sm border border-white/15 bg-white/[.05] px-3 py-2 text-[11px] text-white/75"><Paperclip size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.attachFiles">Attach files</span></span>
+                <span class="rounded-sm border border-white/15 bg-white/[.05] px-3 py-2 text-[11px] text-white/75"><BrainCircuit size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.chooseModel">Choose model</span></span>
+                <span class="rounded-sm border border-white/15 bg-white/[.05] px-3 py-2 text-[11px] text-white/75"><Bot size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.agent">Agent</span></span>
+                <span class="rounded-sm border border-white/15 bg-white/[.05] px-3 py-2 text-[11px] text-white/75"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> <span data-i18n="home.tools">Tools</span></span>
               </div>
             </div>
           </div>
-          <div class="pointer-events-none absolute -left-16 top-10 hidden -rotate-6 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><BrainCircuit size={14} strokeWidth={1.8} aria-hidden="true" /> Models</div>
-          <div class="pointer-events-none absolute -right-16 top-16 hidden rotate-6 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><Bot size={14} strokeWidth={1.8} aria-hidden="true" /> Agents</div>
-          <div class="pointer-events-none absolute -left-20 bottom-10 hidden rotate-3 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><FolderOpen size={14} strokeWidth={1.8} aria-hidden="true" /> Files & projects</div>
-          <div class="pointer-events-none absolute -right-20 bottom-8 hidden -rotate-3 rounded-xl border border-white/10 bg-[#17181b] px-4 py-3 text-xs text-white/70 shadow-xl lg:block"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> Connected tools</div>
+          <div class="pointer-events-none absolute -left-16 top-10 hidden -rotate-6 rounded-sm border border-[#0B0D12]/20 bg-white px-4 py-3 text-xs text-[#0B0D12] shadow-[4px_4px_0_#0B0D12] lg:block"><BrainCircuit size={14} strokeWidth={1.8} aria-hidden="true" /> Models</div>
+          <div class="pointer-events-none absolute -right-16 top-16 hidden rotate-6 rounded-sm border border-[#0B0D12]/20 bg-white px-4 py-3 text-xs text-[#0B0D12] shadow-[4px_4px_0_#0B0D12] lg:block"><Bot size={14} strokeWidth={1.8} aria-hidden="true" /> Agents</div>
+          <div class="pointer-events-none absolute -left-20 bottom-10 hidden rotate-3 rounded-sm border border-[#0B0D12]/20 bg-white px-4 py-3 text-xs text-[#0B0D12] shadow-[4px_4px_0_#0B0D12] lg:block"><FolderOpen size={14} strokeWidth={1.8} aria-hidden="true" /> Files & projects</div>
+          <div class="pointer-events-none absolute -right-20 bottom-8 hidden -rotate-3 rounded-sm border border-[#0B0D12]/20 bg-white px-4 py-3 text-xs text-[#0B0D12] shadow-[4px_4px_0_#0B0D12] lg:block"><Wrench size={14} strokeWidth={1.8} aria-hidden="true" /> Connected tools</div>
         </div>
-        <div class="mt-10 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-white/85"><span data-i18n="home.exploreApps">Explore applications</span> <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a><a href={siteUrl("docs/")} class="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"><span data-i18n="home.readDocs">Read the docs</span></a></div>
-        <p class="mt-5 text-center text-[11px] leading-5 text-white/35">A product concept preview. The composer above is illustrative; use the published applications for available functionality.</p>
+        <div class="mt-10 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-sm bg-[#1646E5] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/85"><span data-i18n="home.exploreApps">Explore applications</span> <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a><a href={siteUrl("docs/")} class="rounded-sm border border-[#0B0D12]/30 px-6 py-3.5 text-sm font-semibold text-[#0B0D12] transition hover:bg-white/10"><span data-i18n="home.readDocs">Read the docs</span></a></div>
+        <div class="home-mascot-callout mx-auto mt-8 flex max-w-3xl items-center justify-center gap-4 border-t border-[#0B0D12]/15 pt-5 sm:justify-end">
+          <span class="bracket-label text-[#1646E5]">[ YOUR WORKSPACE // YOUR RULES ]</span>
+          <img src={siteUrl(ASSETS.mascot.waving)} alt="ImRabo bunny mascot waving" class="h-20 w-20 object-contain" loading="lazy" />
+        </div>
+        <p class="mt-2 text-center text-[11px] leading-5 text-[#0B0D12]/50">A product concept preview. The composer above is illustrative; use the published applications for available functionality.</p>
       </div>
     </section>
 
-    <section class="border-b border-white/10 px-5 py-20 md:px-10 md:py-28">
+    <section class="border-b border-[#0B0D12]/15 px-5 py-20 md:px-10 md:py-28">
       <div class="mx-auto max-w-7xl">
-        <div class="mx-auto max-w-3xl text-center"><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-sky-300">ONE WORKSPACE · TWO WAYS TO WORK</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Your work moves with you.</h2><p class="mt-5 text-sm leading-7 text-white/50 md:text-base">Use the full workspace on desktop or take your AI conversations and tasks with you on mobile.</p></div>
+        <div class="mx-auto max-w-3xl text-center"><p class="bracket-label text-[#1646E5]">[ ONE WORKSPACE // TWO WAYS TO WORK ]</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Your work moves with you.</h2><p class="mt-5 text-sm leading-7 text-[#0B0D12]/65 md:text-base">Use the full workspace on desktop or take your AI conversations and tasks with you on mobile.</p></div>
         <div class="mt-14 grid gap-5 lg:grid-cols-2">
-          <article class="overflow-hidden rounded-[1.7rem] border border-white/10 bg-[#101113]">
-            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-sky-300">01 / DESKTOP APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.desktop">A focused workspace for your computer.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-white/50">Keep your local files, model configuration and project work close. Available for Windows and Linux, with macOS marked as coming soon.</p><a href={siteUrl("platforms/desktop/")} class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore desktop <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
-            <div class="px-4 pb-4 md:px-6 md:pb-6"><div class="overflow-hidden rounded-xl border border-white/10 bg-black"><img src="https://raw.githubusercontent.com/imrabo/desktop/main/public/screenshots/HomePage.png" alt="ImRabo Desktop application interface" class="w-full object-cover object-top" loading="lazy"/></div></div>
+          <article class="overflow-hidden rounded-sm border border-[#0B0D12]/15 bg-white">
+            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">01 / DESKTOP APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.desktop">A focused workspace for your computer.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-[#0B0D12]/65">Keep your local files, model configuration and project work close. Available for Windows and Linux, with macOS marked as coming soon.</p><a href={siteUrl("platforms/desktop/")} class="mt-6 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Explore desktop <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
+            <div class="px-4 pb-4 md:px-6 md:pb-6"><div class="overflow-hidden rounded-xl border border-[#0B0D12]/15 bg-black"><img src="/screenshots/desktop-home.png" alt="ImRabo Desktop application interface" class="w-full object-cover object-top" loading="lazy"/></div></div>
           </article>
-          <article class="overflow-hidden rounded-[1.7rem] border border-white/10 bg-[#101113]">
-            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-orange-300">02 / MOBILE APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.mobile">Your AI workspace. In your pocket.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-white/50">Take conversations and mobile workflows on the go. Android preview is available; iOS is not yet listed as a public release.</p><a href={siteUrl("apps/")} class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore mobile <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
-            <div class="flex justify-center px-6 pb-6"><div class="w-[min(75%,280px)] overflow-hidden rounded-[2rem] border border-white/15 bg-black p-2 shadow-2xl"><img src="https://raw.githubusercontent.com/imrabo/app/main/assets/screenshots/HomeScreen.jpeg" alt="ImRabo mobile application home screen" class="w-full rounded-[1.5rem]" loading="lazy"/></div></div>
+          <article class="overflow-hidden rounded-sm border border-[#0B0D12]/15 bg-white">
+            <div class="p-7 md:p-9"><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">02 / MOBILE APPLICATION</p><h3 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><span data-i18n="home.mobile">Your AI workspace. In your pocket.</span></h3><p class="mt-4 max-w-lg text-sm leading-7 text-[#0B0D12]/65">Take conversations and mobile workflows on the go. Android preview is available; iOS is not yet listed as a public release.</p><a href={siteUrl("apps/")} class="mt-6 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Explore mobile <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
+            <div class="flex justify-center px-6 pb-6"><div class="w-[min(75%,280px)] overflow-hidden rounded-[2rem] border border-[#0B0D12]/25 bg-black p-2 shadow-2xl"><img src="/screenshots/mobile-home.jpeg" alt="ImRabo mobile application home screen" class="w-full rounded-[1.5rem]" loading="lazy"/></div></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="border-b border-white/10 bg-[#090a0b] px-5 py-20 md:px-10 md:py-28">
+    <section class="border-b border-[#0B0D12]/15 bg-[#1646E5] text-white px-5 py-20 md:px-10 md:py-28">
       <div class="mx-auto max-w-7xl">
-        <div class="max-w-3xl"><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-violet-300">BUILT TO CONNECT YOUR WORK</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">The pieces of your workflow, together.</h2><p class="mt-5 max-w-2xl text-sm leading-7 text-white/50 md:text-base">Bring the building blocks of AI work into one place. Configure what you use, keep context organized and build repeatable ways of working.</p></div>
+        <div class="max-w-3xl"><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-[#FF6BB5]">[ BUILT TO CONNECT // YOUR WORK ]</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl text-white">The pieces of your workflow, together.</h2><p class="mt-5 max-w-2xl text-sm leading-7 text-white/80 md:text-base">Bring the building blocks of AI work into one place. Configure what you use, keep context organized and build repeatable ways of working.</p></div>
         <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["01","Models","Connect supported model providers using your own API keys."],
@@ -75,36 +80,36 @@ import { ArrowUpRight, Download, Paperclip, BrainCircuit, Bot, Wrench, FolderOpe
             ["06","Workflows","Structure repeatable steps for recurring work."],
             ["07","Local-first data","Understand and control where supported local data is stored."],
             ["08","Cross-platform","Choose the published desktop or mobile application."],
-          ].map(([n,t,d])=><article class="rounded-2xl border border-white/10 bg-white/[.035] p-6"><p class="text-xs font-mono text-white/30">{n}</p><h3 class="mt-5 text-xl font-semibold">{t}</h3><p class="mt-3 text-sm leading-6 text-white/45">{d}</p></article>)}
+          ].map(([n,t,d])=><article class="rounded-sm border border-[#0B0D12]/15 bg-white p-6 text-[#0B0D12]"><p class="text-xs font-mono text-[#0B0D12]/45">{n}</p><h3 class="mt-5 text-xl font-semibold">{t}</h3><p class="mt-3 text-sm leading-6 text-[#0B0D12]/55">{d}</p></article>)}
         </div>
       </div>
     </section>
 
-    <section class="border-b border-white/10 px-5 py-20 md:px-10 md:py-28">
+    <section class="border-b border-[#0B0D12]/15 px-5 py-20 md:px-10 md:py-28">
       <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-emerald-300">SIMPLE PRICING</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl"><span data-i18n="home.startFree">Start free. Grow from there.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-white/50">Choose the plan that matches your workflow. Model-provider usage is billed separately by your provider.</p></div><a href={siteUrl("pricing/")} class="text-sm font-semibold text-white/70 hover:text-white">Full pricing details <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
-        <div class="mt-10 rounded-2xl border border-white/10 bg-[#111214] p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8"><div><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-300">FREE FOREVER</p><div class="mt-2 flex items-baseline gap-3"><h3 class="text-2xl font-semibold">Free</h3><span class="text-2xl font-semibold">₹0</span></div><p class="mt-2 text-sm text-white/45">Local-first essentials, BYOK and local data storage.</p></div><a href={siteUrl("docs/")} class="mt-5 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold hover:bg-white/10 md:mt-0"><span data-i18n="home.getStarted">Get started free</span></a></div>
+        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-[#1646E5]">SIMPLE PRICING</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl"><span data-i18n="home.startFree">Start free. Grow from there.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-[#0B0D12]/65">Choose the plan that matches your workflow. Model-provider usage is billed separately by your provider.</p></div><a href={siteUrl("pricing/")} class="text-sm font-semibold text-[#0B0D12]/75 hover:text-[#1646E5]">Full pricing details <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" /></a></div>
+        <div class="mt-10 rounded-sm border border-[#0B0D12]/15 bg-white p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8"><div><p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#1646E5]">FREE FOREVER</p><div class="mt-2 flex items-baseline gap-3"><h3 class="text-2xl font-semibold">Free</h3><span class="text-2xl font-semibold">₹0</span></div><p class="mt-2 text-sm text-[#0B0D12]/55">Local-first essentials, BYOK and local data storage.</p></div><a href={siteUrl("docs/")} class="mt-5 inline-flex rounded-sm border border-[#0B0D12]/30 px-5 py-3 text-sm font-semibold hover:bg-white/10 md:mt-0"><span data-i18n="home.getStarted">Get started free</span></a></div>
         <div class="mt-4 grid gap-4 md:grid-cols-3">
-          <article class="rounded-2xl border border-white/10 bg-[#111214] p-6"><p class="text-xs uppercase tracking-[.18em] text-white/40">INDIVIDUAL</p><h3 class="mt-4 text-xl font-semibold">Solo</h3><p class="mt-3 text-3xl font-semibold">₹499<span class="ml-1 text-xs font-normal text-white/40">/month</span></p><p class="mt-3 text-sm text-white/45">For individual professionals and developers.</p></article>
-          <article class="rounded-2xl border border-white/15 bg-[#15171a] p-6"><p class="text-xs uppercase tracking-[.18em] text-sky-300">COLLABORATION</p><h3 class="mt-4 text-xl font-semibold">Team</h3><p class="mt-3 text-3xl font-semibold">₹1,499<span class="ml-1 text-xs font-normal text-white/40">/month</span></p><p class="mt-3 text-sm text-white/45">For small teams coordinating shared workflows.</p></article>
-          <article class="rounded-2xl border border-white/10 bg-[#111214] p-6"><p class="text-xs uppercase tracking-[.18em] text-white/40">ORGANIZATIONS</p><h3 class="mt-4 text-xl font-semibold">Custom</h3><p class="mt-3 text-3xl font-semibold">Let’s talk</p><p class="mt-3 text-sm text-white/45">For tailored enterprise deployment and licensing.</p></article>
+          <article class="rounded-sm border border-[#0B0D12]/15 bg-white p-6"><p class="text-xs uppercase tracking-[.18em] text-[#0B0D12]/55">INDIVIDUAL</p><h3 class="mt-4 text-xl font-semibold">Solo</h3><p class="mt-3 text-3xl font-semibold">₹499<span class="ml-1 text-xs font-normal text-[#0B0D12]/55">/month</span></p><p class="mt-3 text-sm text-[#0B0D12]/55">For individual professionals and developers.</p></article>
+          <article class="rounded-sm border border-[#0B0D12]/25 bg-[#F7F6F3] p-6"><p class="text-xs uppercase tracking-[.18em] text-[#1646E5]">COLLABORATION</p><h3 class="mt-4 text-xl font-semibold">Team</h3><p class="mt-3 text-3xl font-semibold">₹1,499<span class="ml-1 text-xs font-normal text-[#0B0D12]/55">/month</span></p><p class="mt-3 text-sm text-[#0B0D12]/55">For small teams coordinating shared workflows.</p></article>
+          <article class="rounded-sm border border-[#0B0D12]/15 bg-white p-6"><p class="text-xs uppercase tracking-[.18em] text-[#0B0D12]/55">ORGANIZATIONS</p><h3 class="mt-4 text-xl font-semibold">Custom</h3><p class="mt-3 text-3xl font-semibold">Let’s talk</p><p class="mt-3 text-sm text-[#0B0D12]/55">For tailored enterprise deployment and licensing.</p></article>
         </div>
-        <p class="mt-5 text-center text-[11px] leading-5 text-white/30">Indicative India monthly prices. Paid-plan availability and entitlements require confirmation. BYOK provider charges are separate.</p>
+        <p class="mt-5 text-center text-[11px] leading-5 text-[#0B0D12]/45">Indicative India monthly prices. Paid-plan availability and entitlements require confirmation. BYOK provider charges are separate.</p>
       </div>
     </section>
 
-    <section class="px-5 py-24 md:px-10 md:py-32"><div class="mx-auto max-w-5xl text-center"><img src={siteUrl("no-bg-mascot-face-only.png")} alt="" class="mx-auto mb-8 h-20 w-20 object-contain" loading="lazy"/><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-white/35">YOUR NEXT WORKFLOW STARTS HERE</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Make room for better work.</h2><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/45">Explore the applications, check the current platform status and get started with ImRabo.</p><div class="mt-8 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black hover:bg-white/85">Explore applications</a><a href={siteUrl("docs/")} class="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10">Read documentation</a></div></div></section>
-  </main>
+    <section class="px-5 py-24 md:px-10 md:py-32"><div class="mx-auto max-w-5xl text-center"><img src={siteUrl(ASSETS.mascot.thumbsUp)} alt="" class="mx-auto mb-8 h-20 w-20 object-contain" loading="lazy"/><p class="text-[10px] font-semibold uppercase tracking-[.24em] text-[#0B0D12]/50">YOUR NEXT WORKFLOW STARTS HERE</p><h2 class="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Make room for better work.</h2><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#0B0D12]/55">Explore the applications, check the current platform status and get started with ImRabo.</p><div class="mt-8 flex flex-wrap justify-center gap-3"><a href={siteUrl("apps/")} class="rounded-sm bg-[#1646E5] px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/85">Explore applications</a><a href={siteUrl("docs/")} class="rounded-sm border border-[#0B0D12]/30 px-6 py-3.5 text-sm font-semibold text-[#0B0D12] hover:bg-[#0B0D12]/5">Read documentation</a></div></div></section>
+  </div>
     <button
       type="button"
-      class="fixed bottom-6 right-6 z-[100] inline-flex min-h-14 items-center gap-3 rounded-full border border-white/20 bg-gradient-to-r from-violet-500 to-violet-700 px-5 text-sm font-semibold text-white shadow-[0_12px_38px_rgba(104,72,223,.42)] transition hover:-translate-y-1 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
+      class="fixed bottom-6 right-6 z-[100] inline-flex min-h-14 items-center gap-3 rounded-sm border border-[#0B0D12]/30 bg-gradient-to-r from-[#1646E5] to-[#1646E5] px-5 text-sm font-semibold text-white shadow-[0_12px_38px_rgba(22,70,229,.24)] transition hover:-translate-y-1 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1646E5]"
       data-tally-open="QoAOGl"
       data-tally-emoji-text="👋"
       data-tally-emoji-animation="wave"
       aria-label="Open IMRABO early access registration"
     >
       <span aria-hidden="true">↗</span>
-      <span>Get early access</span>
+      <span>[ GET EARLY ACCESS ]</span>
     </button>
 
 </WebsiteLayout>
